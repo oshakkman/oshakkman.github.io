@@ -592,7 +592,7 @@ sizeTails();D.fonts?.ready.then(()=>{sizeTails();portal()});addEventListener('re
 
 
 /* ---------- contact form: FormSubmit (free). Put the receiving address, or FormSubmit's private code for it, in FORM_TO ---------- */
-const FORM_TO='';
+const FORM_TO='omarshaqman@outlook.com';
 const f=$('#f'),st=$('#st'),btn=$('#fs'),KEY='oos-draft';
 try{const dr=JSON.parse(localStorage.getItem(KEY)||'null');if(dr)for(const k of['name','email','company','message'])if(dr[k])f.elements[k].value=dr[k]}catch(e){}
 f.addEventListener('input',e=>{try{const d=Object.fromEntries(new FormData(f));delete d.website;localStorage.setItem(KEY,JSON.stringify(d))}catch(_){}if(e.target.getAttribute('aria-invalid')==='true')check(e.target.name)});
