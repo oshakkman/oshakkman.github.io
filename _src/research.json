@@ -1,0 +1,366 @@
+[
+ {
+  "n": 1,
+  "id": "r01",
+  "date": "2027-01-03",
+  "title_en": "Could your business run two weeks without you?",
+  "title_ar": "البزنس بيمشي أسبوعين بدونكم؟",
+  "num": "23%",
+  "en": "Only 23% of family businesses had a robust succession plan.",
+  "ar": "بس 23% من الـ family businesses عندها succession plan واضحة.",
+  "do_en": [
+   "List everything that stops if you are away 14 days.",
+   "Mark what only you know how to do.",
+   "Fix the one that costs money first."
+  ],
+  "do_ar": [
+   "اكتبوا كل إشي بيوقف لو غبتوا 14 يوم.",
+   "علّموا اللي بس إنتو بتعرفوه.",
+   "ابدأوا باللي بيكلّف مصاري."
+  ],
+  "src": "PwC family business survey (reported 2017)",
+  "url": "https://www.accountingtoday.com/news/most-family-businesses-lack-succession-plans"
+ },
+ {
+  "n": 2,
+  "id": "r02",
+  "date": "2027-01-10",
+  "title_en": "Low team energy? Look at the manager first.",
+  "title_ar": "الفريق مش متحمّس؟ شوفوا المدير أول.",
+  "num": "70%",
+  "en": "Managers account for at least 70% of the difference in team engagement.",
+  "ar": "على الأقل 70% من الفرق بالـ engagement بين الفرق سببه المدير.",
+  "do_en": [
+   "Written expectations for each person.",
+   "A 15-minute weekly one-to-one.",
+   "One number per person."
+  ],
+  "do_ar": [
+   "توقّعات مكتوبة لكل شخص.",
+   "1:1 أسبوعي، 15 دقيقة.",
+   "رقم واحد لكل شخص."
+  ],
+  "src": "Gallup, 2015 and 2016",
+  "url": "https://news.gallup.com/businessjournal/182792/managers-account-variance-employee-engagement.aspx"
+ },
+ {
+  "n": 3,
+  "id": "r03",
+  "date": "2027-01-17",
+  "title_en": "Where does the week go?",
+  "title_ar": "وين بيروح الأسبوع؟",
+  "num": "60%",
+  "en": "About 60% of time goes on work about work: updates, searching, switching apps.",
+  "ar": "من الوقت بيروح على work about work: updates، ملفات، تطبيقات.",
+  "do_en": [
+   "Two fixed times for messages.",
+   "No agenda, no meeting.",
+   "One place for updates."
+  ],
+  "do_ar": [
+   "وقتين ثابتين للرسائل.",
+   "No agenda؟ No meeting.",
+   "مكان واحد للـ updates."
+  ],
+  "src": "Asana Anatomy of Work Index, 2021",
+  "url": "https://asana.com/resources/anatomy-of-work-summary"
+ },
+ {
+  "n": 4,
+  "id": "r04",
+  "date": "2027-01-24",
+  "title_en": "The fraud nobody notices.",
+  "title_ar": "الـ fraud اللي ما حدا منتبهله.",
+  "num": "12 months",
+  "en": "A typical fraud runs 12 months before it is caught.",
+  "ar": "هاي المدة اللي بيضل فيها الاحتيال عادةً قبل ما ينكشف.",
+  "do_en": [
+   "Whoever prepares a payment doesn’t approve it.",
+   "Surprise checks, now and then.",
+   "A simple, safe way to report."
+  ],
+  "do_ar": [
+   "اللي بيحضّر الدفعة مش هو اللي بيوافق.",
+   "Surprise check كل فترة.",
+   "طريقة إبلاغ بسيطة وآمنة."
+  ],
+  "src": "ACFE Report to the Nations, 2024",
+  "url": "https://www.ivey.uwo.ca/media/kjljj5cy/2024-report-to-the-nations.pdf"
+ },
+ {
+  "n": 5,
+  "id": "r05",
+  "date": "2027-01-31",
+  "title_en": "Read your business like a bank.",
+  "title_ar": "اقرأوا البزنس زي البنك.",
+  "num": "4",
+  "en": "questions a credit analyst asks before lending.",
+  "ar": "أسئلة بيسألها الـ credit analyst قبل أي قرض.",
+  "do_en": [
+   "Can cash cover the debt?",
+   "How fast does cash come back?",
+   "Who does the business depend on?",
+   "Can the numbers be trusted?"
+  ],
+  "do_ar": [
+   "الـ cash بيغطّي الدين؟",
+   "قديش بسرعة بيرجع الكاش؟",
+   "على مين البزنس معتمد؟",
+   "الأرقام موثوقة؟"
+  ],
+  "src": "Standard credit analysis practice",
+  "url": ""
+ },
+ {
+  "n": 6,
+  "id": "r06",
+  "date": "2027-02-07",
+  "title_en": "Your spreadsheet probably has an error.",
+  "title_ar": "الـ Excel تبعكم غالباً فيه غلط.",
+  "num": "49 / 54",
+  "en": "Of 54 real spreadsheets audited, 49 had errors.",
+  "ar": "54 شيت حقيقي انفحصوا، و49 منهم كان فيهم أغلاط.",
+  "do_en": [
+   "Inputs in one colour.",
+   "No typed numbers inside formulas.",
+   "One job per tab.",
+   "A check cell that must show zero.",
+   "A second pair of eyes each month."
+  ],
+  "do_ar": [
+   "الـ inputs بلون واحد.",
+   "ولا رقم مكتوب جوّا formula.",
+   "كل tab لشغلة وحدة.",
+   "خلية check لازم تطلع صفر.",
+   "عين تانية كل شهر."
+  ],
+  "src": "Panko, reported in Computerworld",
+  "url": "https://www.computerworld.com/article/1704893/sidebar-oops.html"
+ },
+ {
+  "n": 7,
+  "id": "r07",
+  "date": "2027-02-14",
+  "title_en": "The decision tax.",
+  "title_ar": "ضريبة القرار.",
+  "num": "37%",
+  "en": "of managers’ time goes on decisions. 61% say at least half of it is wasted.",
+  "ar": "من وقت المدراء على القرارات، و61% بيقولوا نصه على الأقل بيروح عالفاضي.",
+  "do_en": [
+   "Sort them: big, routine, everyday.",
+   "Routine ones get a written rule.",
+   "A decision log: what, who, why."
+  ],
+  "do_ar": [
+   "صنّفوا: كبير، روتيني، يومي.",
+   "الروتيني إله قاعدة مكتوبة.",
+   "Decision log: شو، مين، ليش."
+  ],
+  "src": "McKinsey, 2019",
+  "url": "https://www.mckinsey.com/capabilities/people-and-organizational-performance/our-insights/decision-making-in-the-age-of-urgency"
+ },
+ {
+  "n": 8,
+  "id": "r08",
+  "date": "2027-02-21",
+  "title_en": "Why change doesn’t stick.",
+  "title_ar": "ليش التغيير ما بيثبت؟",
+  "num": "66 days",
+  "en": "on average, for a new habit to become automatic.",
+  "ar": "بالمتوسط، لحتى الـ habit الجديدة تصير تلقائية.",
+  "do_en": [
+   "One owner for the change.",
+   "A weekly check-in for two months.",
+   "Remove the old way."
+  ],
+  "do_ar": [
+   "Owner واحد للتغيير.",
+   "Check-in أسبوعي لشهرين.",
+   "شيلوا الطريقة القديمة."
+  ],
+  "src": "Lally et al., UCL 2009",
+  "url": "https://www.ucl.ac.uk/news/2009/aug/how-long-does-it-take-form-habit"
+ },
+ {
+  "n": 9,
+  "id": "r09",
+  "date": "2027-02-28",
+  "title_en": "The first week decides a lot.",
+  "title_ar": "أول أسبوع بيقرّر كثير.",
+  "num": "12%",
+  "en": "of employees say their company onboards new people well.",
+  "ar": "بس من الموظفين بيقولوا إنه شركتهم بتعمل onboarding منيح.",
+  "do_en": [
+   "Only 29% of new hires felt fully prepared.",
+   "Great onboarding: 2.6× as likely to be extremely satisfied.",
+   "The fix: a 90-day plan, not a welcome lunch."
+  ],
+  "do_ar": [
+   "29% بس من الجداد حسّوا إنهم جاهزين تماماً.",
+   "الـ onboarding الممتاز = 2.6× احتمال رضا عالي.",
+   "الحل: خطة لأول 90 يوم، مش غدا ترحيب."
+  ],
+  "src": "Gallup, 2021",
+  "url": "https://www.gallup.com/workplace/353096/practices-better-employee-onboarding.aspx"
+ },
+ {
+  "n": 10,
+  "id": "r10",
+  "date": "2027-03-07",
+  "title_en": "One number per person.",
+  "title_ar": "رقم واحد لكل شخص.",
+  "num": "1",
+  "en": "weekly number each person can move themselves.",
+  "ar": "رقم أسبوعي، الشخص بيقدر يحرّكه بنفسه.",
+  "do_en": [
+   "Calls made, orders on time, invoices sent same day.",
+   "Review it together in the weekly one-to-one.",
+   "One number, not a dashboard."
+  ],
+  "do_ar": [
+   "مكالمات، طلبات عالوقت، فواتير بنفس اليوم.",
+   "شوفوه سوا بالـ weekly 1:1.",
+   "رقم واحد، مش dashboard."
+  ],
+  "src": "Gallup, 2016",
+  "url": "https://news.gallup.com/businessjournal/195803/employees-really-know-expected.aspx"
+ },
+ {
+  "n": 11,
+  "id": "r11",
+  "date": "2027-03-14",
+  "title_en": "What building RAFIQ taught me.",
+  "title_ar": "شو علّمني بناء RAFIQ.",
+  "num": "4",
+  "en": "lessons from building a system for my own money.",
+  "ar": "دروس، من بناء نظام لمصاريي الشخصية.",
+  "do_en": [
+   "One number beats a full dashboard.",
+   "Rules beat willpower.",
+   "Early warning turns a crisis into a plan.",
+   "A system you can lose isn’t a system."
+  ],
+  "do_ar": [
+   "رقم واحد أحسن من dashboard كاملة.",
+   "القواعد أقوى من الإرادة.",
+   "الإنذار المبكر بيحوّل الأزمة لخطة.",
+   "نظام ممكن يضيع، مش نظام."
+  ],
+  "src": "From building RAFIQ",
+  "url": ""
+ },
+ {
+  "n": 12,
+  "id": "r12",
+  "date": "2027-03-21",
+  "title_en": "The Order Check in 10 questions.",
+  "title_ar": "Order Check بعشر أسئلة.",
+  "num": "10",
+  "en": "yes-or-no questions that sum up the series.",
+  "ar": "أسئلة، آه أو لا، بتلخّص السلسلة كلها.",
+  "do_en": [
+   "8 to 10: strong. Keep it running.",
+   "5 to 7: a good base. Fix gaps one by one.",
+   "0 to 4: start with the two-week test."
+  ],
+  "do_ar": [
+   "8 لـ 10: قوي، كمّلوا.",
+   "5 لـ 7: أساس منيح، صلّحوا وحدة وحدة.",
+   "0 لـ 4: ابدأوا باختبار الأسبوعين."
+  ],
+  "src": "The OOS series, weeks 1 to 11",
+  "url": ""
+ },
+ {
+  "n": 13,
+  "id": "f01",
+  "date": "2027-01-07",
+  "title_en": "A hospital in Amman. One sheet of paper.",
+  "title_ar": "مستشفى بعمّان، وورقة وحدة.",
+  "num": "1.5% → 0.8%",
+  "en": "A one-page surgical checklist in 8 hospitals, one in Amman: deaths fell from 1.5% to 0.8%.",
+  "ar": "ورقة checklist وحدة نزّلت الوفيات بثماني مستشفيات، منها وحدة بعمّان.",
+  "do_en": [
+   "Surgeons didn’t get smarter. The basics stopped being forgotten.",
+   "What in your work deserves a checklist?"
+  ],
+  "do_ar": [
+   "الجرّاحين ما صاروا أشطر. الأساسيات بطّلت تنتسى.",
+   "شو بشغلكم بيستاهل checklist؟"
+  ],
+  "src": "Haynes et al., NEJM 2009",
+  "url": "https://news.harvard.edu/gazette/story/2009/01/surgical-safety-checklist-drops-deaths-and-complications-by-more-than-one-third/"
+ },
+ {
+  "n": 14,
+  "id": "f02",
+  "date": "2027-01-21",
+  "title_en": "Focus isn’t personality. It’s a setting.",
+  "title_ar": "الـ focus مش شخصية. هو setting.",
+  "num": "275×",
+  "en": "The average worker is interrupted every 2 minutes: about 275 times a day.",
+  "ar": "الموظف بينقطع كل دقيقتين، يعني حوالي 275 مرة باليوم.",
+  "do_en": [
+   "Protect 90 minutes. Tell people when you reply."
+  ],
+  "do_ar": [
+   "احموا 90 دقيقة، وقولوا للناس إمتى بتردّوا."
+  ],
+  "src": "Microsoft Work Trend Index, 2025",
+  "url": "https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday"
+ },
+ {
+  "n": 15,
+  "id": "f03",
+  "date": "2027-02-04",
+  "title_en": "More than three times the effect of +1% in sales.",
+  "title_ar": "أكثر من 3 أضعاف أثر +1% بالمبيعات.",
+  "num": "+1% → +8%",
+  "en": "Raise price 1% with volume steady: operating profit rises about 8%.",
+  "ar": "رفع السعر 1%، والكمية ثابتة، بيرفع الـ operating profit حوالي 8%.",
+  "do_en": [
+   "When did you last review your prices?"
+  ],
+  "do_ar": [
+   "إمتى آخر مرة راجعتوا أسعاركم؟"
+  ],
+  "src": "McKinsey Quarterly, 2003",
+  "url": "https://www.mckinsey.com/business-functions/growth-marketing-and-sales/our-insights/the-power-of-pricing"
+ },
+ {
+  "n": 16,
+  "id": "f04",
+  "date": "2027-02-18",
+  "title_en": "Even their worst-case guess was too optimistic.",
+  "title_ar": "حتى أسوأ تقدير كان متفائل.",
+  "num": "34 → 56",
+  "en": "days: how long students guessed their thesis would take, and how long it really took.",
+  "ar": "يوم: قديش قدّر الطلاب إنه الرسالة بتاخد، وقديش أخدت فعلياً.",
+  "do_en": [
+   "Plan from the last similar project, not from hope."
+  ],
+  "do_ar": [
+   "خططوا حسب آخر مشروع شبهه، مش حسب الأمل."
+  ],
+  "src": "Buehler, Griffin & Ross, 1994",
+  "url": "https://en.wikipedia.org/wiki/Planning_fallacy"
+ },
+ {
+  "n": 17,
+  "id": "f05",
+  "date": "2027-03-04",
+  "title_en": "Same tool. Different result.",
+  "title_ar": "نفس الأداة. نتيجة مختلفة.",
+  "num": "88% vs 13%",
+  "en": "of projects met their objectives with excellent change management, vs poor.",
+  "ar": "من المشاريع حققت أهدافها: مع change management ممتاز، مقابل ضعيف.",
+  "do_en": [
+   "The difference: who owns the change after launch."
+  ],
+  "do_ar": [
+   "الفرق: مين ماسك التغيير بعد الـ launch."
+  ],
+  "src": "Prosci, Best Practices in Change Management",
+  "url": "https://www.prosci.com/blog/the-ultimate-case-maker-connecting-change-management-and-project-results"
+ }
+]

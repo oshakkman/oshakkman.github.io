@@ -556,6 +556,33 @@ def start(lang):
 <script src="/assets/site.js?v={V}" defer></script></body></html>
 '''
 
+RS = json.load(open(os.path.join(ROOT, '_src/research.json'), encoding='utf-8'))
+RT = {'en': {'k': 'Research', 'h': 'Numbers worth knowing', 'p': 'Sourced facts behind our posts, and what to do about each one this week. Every number links to where it comes from.',
+             'do': 'Do this week', 'src': 'Source', 'lib': 'Research facts', 'lib_p': 'The numbers behind our posts, each with its source and one thing to do.', 'cta': 'See the research'},
+      'ar': {'k': 'أبحاث', 'h': 'أرقام بتستاهل تعرفوها', 'p': 'الأرقام اللي ورا بوستاتنا، مع مصدر كل رقم، وشو تعملوا فيه هالأسبوع.',
+             'do': 'اعملوها هالأسبوع', 'src': 'المصدر', 'lib': 'أرقام من الأبحاث', 'lib_p': 'الأرقام اللي ورا بوستاتنا، كل رقم مع مصدره وخطوة وحدة تعملوها.', 'cta': 'شوفوا الأرقام'}}
+
+_LT = re.compile(r"[A-Za-z0-9$][A-Za-z0-9$%+×→:/\-–.,'’ ]*[A-Za-z0-9%$):]|[0-9]")
+def arx(t):  # Arabic with English words: isolate each Latin/number run so it never flips
+    return _LT.sub(lambda m: f'<bdi dir="ltr">{m.group(0)}</bdi>', e(t))
+
+def research(lang):
+    R = RT[lang]; ar = lang == 'ar'
+    E = arx if ar else e
+    def item(f):
+        src = (f'<a href="{e(f["url"])}" target="_blank" rel="noopener">{e(f["src"])}</a>' if f['url'] else e(f['src']))
+        do = ''.join(f'<li>{E(x)}</li>' for x in (f['do_ar'] if ar else f['do_en']))
+        return (f'<article class="rf" id="r{f["n"]:02d}"><p class="rf-k">{f["n"]:02d}</p><p class="rf-n" dir="ltr">{e(f["num"])}</p>'
+                f'<h2>{E(f["title_ar"] if ar else f["title_en"])}</h2><p class="rf-l">{E(f["ar"] if ar else f["en"])}</p>'
+                + (f'<p class="rf-d">{R["do"]}</p><ul>{do}</ul>' if do else '') + f'<p class="rf-s">{R["src"]}: {src}</p></article>')
+    css = '<style>.rfs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin-top:34px}.rf{background:rgba(var(--ln),.04);border:1px solid rgba(var(--ln),.1);border-radius:16px;padding:22px;scroll-margin-top:90px}.rf:target{outline:2px solid #E2A811}.rf-k{font:500 11px/1 Unbounded,sans-serif;letter-spacing:.14em;opacity:.6}.rf-n{font:600 clamp(30px,3.2vw,42px)/1.05 Unbounded,sans-serif;letter-spacing:-.03em;margin:12px 0 10px;color:#1A7AA3;text-align:start}.rf h2{font-size:18px;line-height:1.35}.rf-l{font-size:15px;opacity:.8;margin-top:8px}.rf-d{font-weight:600;font-size:13px;margin-top:14px}.rf ul{margin:6px 0 0;padding-inline-start:18px;font-size:14.5px;line-height:1.55}.rf-s{font-size:12.5px;opacity:.7;margin-top:14px}.rf-s a{color:inherit}</style>'
+    return head(lang, R['h'], R['p'], '/research/', css) + header(lang, 'lib', '/research/') + f'''
+<section class="sec t-soft" data-name="{R['k']}"><div class="wrap">
+  <p class="kick">{R['k']}</p><h1 style="font-size:clamp(30px,4vw,48px)">{dot(R['h'])}</h1><p class="lede mut" style="max-width:62ch">{R['p']}</p>
+  <div class="rfs">{''.join(item(f) for f in RS)}</div>
+</div></section>
+''' + footer(lang)
+
 def notfound():
     T = L['en']
     return head('en', 'Page not found', T['nf_p'], '/404.html') + header('en', '', '/') + f'''
@@ -568,14 +595,18 @@ def notfound():
 
 def redirect(to, pid):
     # short link used in captions: keeps any tracking tags, or adds a default one so visits from posts are counted
-    return f'<!doctype html><meta charset="utf-8"><title>OOS</title><meta name="robots" content="noindex"><link rel="canonical" href="{to}"><script>location.replace("{to}"+(location.search||"?utm_source=social&utm_medium=shortlink&utm_campaign=community&utm_content={pid}")+location.hash)</script><meta http-equiv="refresh" content="0;url={to}"><a href="{to}">{to}</a>'
+    base, _, frag = to.partition('#'); frag = ('#' + frag) if frag else ''
+    return f'<!doctype html><meta charset="utf-8"><title>OOS</title><meta name="robots" content="noindex"><link rel="canonical" href="{base}"><script>location.replace("{base}"+(location.search||"?utm_source=social&utm_medium=shortlink&utm_campaign=community&utm_content={pid}")+(location.hash||"{frag}"))</script><meta http-equiv="refresh" content="0;url={to}"><a href="{to}">{to}</a>'
 
 def main():
     for lang in ('en', 'ar'):
         pre = L[lang]['pre']
         # English home is the approved hand-made design (index.html); keep it.
         if lang != 'en': write(pre + '/', home(lang))
-        write(pre + '/library/', library(lang))
+        _lib = library(lang); R = RT[lang]
+        _lib = _lib.replace('</main>', f'<section class="sec t-soft" data-name="{R["k"]}"><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px"><div><p class="kick">{R["k"]}</p><h2 style="font-size:clamp(24px,2.6vw,34px)">{dot(R["lib"])}</h2><p class="mut" style="max-width:56ch">{R["lib_p"]}</p></div><a class="btn" href="{href(lang, "/research/")}">{R["cta"]}</a></div></section></main>', 1)
+        write(pre + '/library/', _lib)
+        write(pre + '/research/', research(lang))
         # The portfolio page is retired: project cards on the home link straight to each project.
         write(pre + '/portfolio/', f'<!doctype html><meta charset="utf-8"><title>OOS</title><meta name="robots" content="noindex"><link rel="canonical" href="{A(lang, "port")}"><script>location.replace("{A(lang, "port")}")</script><a href="{A(lang, "port")}">OOS</a>')
         write(pre + '/tools/', tools_index(lang))
@@ -597,13 +628,16 @@ def main():
         for d, pre in (('t', ''), ('ta', '/ar')):
             u = f'{pre}/kit/'
             write(f'/{d}/{n:02d}/', f'<!doctype html><meta charset="utf-8"><title>OOS Starter Kit</title><meta name="robots" content="noindex"><link rel="canonical" href="{u}"><script>location.replace("{u}"+(location.search||"?utm_source=social&utm_medium=shortlink&utm_campaign=community&utm_content=t{n:02d}")+"#{it["slug"]}")</script><meta http-equiv="refresh" content="0;url={u}#{it["slug"]}"><a href="{u}#{it["slug"]}">{u}</a>')
+    for f in RS:
+        write(f'/r/{f["n"]:02d}/', redirect(f'/research/#r{f["n"]:02d}', 'r%02d' % f['n']))
+        write(f'/ra/{f["n"]:02d}/', redirect(f'/ar/research/#r{f["n"]:02d}', 'r%02d' % f['n']))
     write('/library/latest.json', latest_feed())
     write('/404.html', notfound())
     # sitemap
     urls = []
     for lang in ('en', 'ar'):
         pre = L[lang]['pre']
-        urls += [pre + '/', pre + '/library/', pre + '/tools/', pre + '/tools/systems-check/', pre + '/tools/risk-list/', pre + '/kit/', pre + '/space/'] + [pre + f"/notes/{p['slug']}/" for p in POSTS]
+        urls += [pre + '/', pre + '/library/', pre + '/tools/', pre + '/tools/systems-check/', pre + '/tools/risk-list/', pre + '/kit/', pre + '/space/', pre + '/research/'] + [pre + f"/notes/{p['slug']}/" for p in POSTS]
     write('/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls) + '</urlset>\n')
     write('/robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
     print('built', 2 * (6 + len(POSTS)) + 2 * len(POSTS) + 1, 'pages')
