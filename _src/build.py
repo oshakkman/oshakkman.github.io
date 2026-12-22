@@ -11,7 +11,7 @@ from strings import L, OFFERS, Q_AREA, AREA_NOTES, AREA_OFFER, STARTER, NOTE_TOO
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://oshakkman.github.io'
-V = '7'  # bump to make browsers fetch new css/js
+V = '8'  # bump to make browsers fetch new css/js
 D = json.load(open(os.path.join(ROOT, '_src/posts.json'), encoding='utf-8'))
 POSTS, SERIES = D['posts'], D['series']
 SLUG_I = {p['slug']: i for i, p in enumerate(POSTS)}

@@ -81,3 +81,8 @@ h1,h2,h3,h4{font-weight:500!important;letter-spacing:-.02em}
   .cap{font-size:7.5px;letter-spacing:.2em}
   .pb{padding:14px 14px 16px;gap:4px}.pd{font-size:13.5px}
 }
+
+/* Footer: always solid ink, so the white logo and text are readable on every page and tone. */
+.foot,.tone .foot,footer.foot{background:#111214!important;color:#F4F2ED!important;border-top:0!important;position:relative;z-index:2}
+.foot a{color:inherit}
+.foot .mut{color:rgba(244,242,237,.62)!important}
