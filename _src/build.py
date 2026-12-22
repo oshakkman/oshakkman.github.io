@@ -5,6 +5,7 @@ Every post in posts.json becomes a note page in English (/notes/<slug>/) and Ara
 Notes go live on their posting day (set CAMPAIGN_START in config.js); the page checks the date itself."""
 import json, os, re, html, shutil, sys
 sys.path.insert(0, os.path.dirname(__file__))
+from portfolio import PF
 from strings import L, OFFERS, Q_AREA, AREA_NOTES, AREA_OFFER, STARTER, NOTE_TOOL
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -43,8 +44,8 @@ def href(lang, path):
     return (L[lang]['pre'] + path) if path != '/' else (L[lang]['pre'] + '/' if lang == 'ar' else '/')
 
 
-ANCH = {'en': {'talk': '/#start', 'offer': '/#places', 'port': '/#portfolio', 'join': '/library/#join'},
-        'ar': {'talk': '/ar/#talk', 'offer': '/ar/#offerings', 'port': '/ar/#portfolio', 'join': '/ar/#join'}}
+ANCH = {'en': {'talk': '/#start', 'port': '/portfolio/', 'join': '/library/#join'},
+        'ar': {'talk': '/ar/#talk', 'port': '/ar/portfolio/', 'join': '/ar/#join'}}
 def A(lang, k): return ANCH[lang][k]
 NM = {'en': {'lib': 'Library', 'all': 'All notes', 'chk': 'Systems check', 'join': 'Join', 'note': 'The note', 'read': 'Read', 'tools': 'Tools',
              'week': "This week's note", 'stats': [('30', 'notes'), ('6', 'series'), ('2', 'languages'), ('0 JOD', 'to read')], 'port': 'Portfolio', 'brand': 'Order of Systems',
@@ -81,7 +82,7 @@ def header(lang, active, path, dark=False):
     T = L[lang]; N = NM[lang]
     def a(label, p, cur, cls='lk'):
         return f'<a class="{cls}" href="{p}"{' aria-current="true"' if cur == active else ''}>{label}</a>'
-    links = a(T['nav_library'], href(lang, '/library/'), 'lib') + a(T['nav_tools'], href(lang, '/tools/'), 'tools') + a(T['nav_offer'], A(lang, 'offer'), 'x') + a(N['port'], A(lang, 'port'), 'x')
+    links = a(T['nav_library'], href(lang, '/library/'), 'lib') + a(T['nav_tools'], href(lang, '/tools/'), 'tools') + a(N['port'], A(lang, 'port'), 'port')
     other = f'<a class="hw" href="{href(T['other'], path)}" lang="{T['other']}" data-lang="{T['other']}">{T['other_label']}</a>'
     return f'''<body data-tone="ink">
 <a class="skip" href="#main">{T['skip']}</a>
@@ -144,9 +145,6 @@ def home(lang):
     T = L[lang]; path = '/'
     dots = ''.join(f'<i class="{"g" if (r*7+c) in (17, 23, 31) else ""}" style="top:{r*12.5}%;left:{c*12.5}%"></i>' for r in range(8) for c in range(8) if (r + c) % 2 == 0)
     cards = ''.join(card(p, lang, feat=True) for p in POSTS)
-    offers = ''.join(f'<button class="otab" type="button" role="tab" id="ot{k}" aria-controls="opan" aria-selected="{"true" if k == 0 else "false"}" tabindex="{0 if k == 0 else -1}" data-k="{k}"><span class="n">0{k+1}</span><span>{e(o[0])}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' for k, o in enumerate(OFFERS[lang]))
-    off_rel = {0: 'risk-list-15-min', 1: 'decision-map', 2: 'why-new-tools-fail', 3: 'map-a-workflow'}
-    odata = [{'h': o[0], 'lead': o[1], 'items': o[2], 'rel': title_of(POSTS[SLUG_I[off_rel[k]]], lang), 'url': href(lang, f"/notes/{off_rel[k]}/")} for k, o in enumerate(OFFERS[lang])]
     prin = ''.join(f'<li><span class="n">0{k+1}</span><b>{e(x)}</b></li>' for k, x in enumerate(T['pr']))
     return head(lang, 'OOS — Order of Systems', T['site_desc'], path) + header(lang, 'home', path, dark=True) + f'''
 <section class="hero t-ink"><div class="dots" aria-hidden="true">{dots}</div><div class="wrap">
@@ -171,18 +169,9 @@ def home(lang):
   <div class="btns" style="margin-top:18px"><a class="btn arrow" href="{href(lang, '/tools/systems-check/')}">{T['chk_cta']} </a><a class="btn line" href="{href(lang, '/tools/risk-list/')}">{T['risk_title']}</a></div>
 </div></section>
 
-<section class="sec t-ink" id="offerings"><div class="wrap">
-  <div class="hd"><p class="kick">{T['off_k']}</p><h2>{dot(T['off_h'])}</h2><p>{e(T['off_p'])}</p></div>
-  <div class="offers"><div class="otabs" role="tablist" aria-label="{T['off_k']}">{offers}</div><div class="opan" id="opan" role="tabpanel" aria-live="polite"></div></div>
-  <script type="application/json" id="odata">{json.dumps({'o': odata, 'typ': T['typ'], 'look': T['look'], 'sf': T['start_free']}, ensure_ascii=False)}</script>
-</div></section>
-
 <section class="sec t-white" id="portfolio"><div class="wrap">
   <div class="hd"><p class="kick">{T['port_k']}</p><h2>{dot(T['port_h'])}</h2><p>{e(T['port_p'])}</p></div>
-  <div class="grid g2">
-    <div class="card pf raf"><span class="tag">{T['app']}</span><h3 class="wm ltr">rafiq<i class="d">.</i></h3><p>{e(T['raf_d'])}</p><a class="btn sm" href="https://oshakkman.github.io/Rafiq-by-OOS/guide/{'ar.html' if lang == 'ar' else ''}" target="_blank" rel="noopener">{T['raf_b']} ↗</a></div>
-    <div class="card pf osa"><span class="tag">{T['web']}</span><h3 class="wm ltr">osamashakman.<wbr>net</h3><p>{e(T['osa_d'])}</p><a class="btn sm" href="https://osamashakman.net" target="_blank" rel="noopener">{T['osa_b']} ↗</a></div>
-  </div>
+  <div class="btns"><a class="btn arrow" href="{A(lang, 'port')}">{NM[lang]['port']} </a></div>
 </div></section>
 
 <section class="sec tight t-soft"><div class="wrap">
@@ -217,6 +206,47 @@ def join_form(lang, where):
     <div data-wa hidden><a class="btn line" target="_blank" rel="noopener">{T['join_wa']} ↗</a></div>
     <div data-follow hidden><p class="mut" style="font-size:14px">{T['join_follow']}</p><div class="socials" data-socials></div></div>
   </div>'''
+
+
+# ---------------- portfolio ----------------
+def portfolio(lang):
+    T = L[lang]; P = PF[lang]; path = '/portfolio/'
+    stats = ''.join(f'<li><b>{e(v)}</b><span>{e(k)}</span></li>' for v, k in P['stats'])
+    idx = ''.join(f'<a href="#{c["id"]}"><span class="n">0{i+1}</span><b class="ltr" lang="en">{e(c["wm"])}</b><span>{e(c["sub"])}</span></a>' for i, c in enumerate(P['cases']))
+    out = ''
+    for i, c in enumerate(P['cases']):
+        links = ''.join(f'<a class="btn{" gp" if c["tone"] == "ink" else ""}" href="{u}" target="_blank" rel="noopener">{e(t)} ↗</a>' for t, u in c['links'])
+        top = (f'<p class="kick">0{i+1} · {e(c["tag"])}</p>'
+               f'<h2 class="wmk ltr" lang="en">{e(c["wm"])}<i class="d">.</i></h2>'
+               f'<p class="csub ltr" lang="en">{e(c["sub"])}</p>'
+               f'<p class="lede2">{e(c["lead"])}</p><div class="btns">{links}</div>')
+        if 'dec' not in c:
+            out += f'<section class="sec case short t-{c["tone"]}" id="{c["id"]}" data-name="{e(c["wm"])}"><div class="wrap"><div class="cl">{top}</div></div></section>\n'
+            continue
+        dec = ''.join(f'<li><span class="n">0{k+1}</span><div><b>{e(h)}<i class="d">.</i></b><p>{e(t)}</p></div></li>' for k, (h, t) in enumerate(c['dec']))
+        chips = ''.join(f'<li>{e(x)}</li>' for x in c['inside'])
+        note = f'<p class="cnote">{e(c["note"])}</p>' if c.get('note') else ''
+        out += (f'<section class="sec case t-{c["tone"]}" id="{c["id"]}" data-name="{e(c["wm"])}"><div class="wrap cgrid">\n'
+                f'  <div class="cl">{top}<p class="kick" style="margin-top:28px">{P["inside"]}</p><ul class="chips">{chips}</ul>{note}</div>\n'
+                f'  <div class="cr"><div class="cprob"><p class="kick">{P["problem"]}</p><p>{e(c["problem"])}</p></div>'
+                f'<p class="kick" style="margin-top:30px">{P["thinking"]}</p><ol class="dec">{dec}</ol></div>\n</div></section>\n')
+    how = ''.join(f'<li><span class="n">0{k+1}</span><b>{e(h)}<i class="d">.</i></b><p class="mut">{e(t)}</p></li>' for k, (h, t) in enumerate(P['how']))
+    return head(lang, P['title'], P['desc'], path) + header(lang, 'port', path) + f'''
+<section class="sec lhero t-ink" data-name="{P['title']}"><div class="wrap">
+  <p class="kick">{P['kick']}</p>
+  <h1 class="lt">{dot(P['h1'])}</h1>
+  <p class="lede2">{e(P['lede'])}</p>
+  <ul class="stats">{stats}</ul>
+  <nav class="pidx" aria-label="{P['idx']}">{idx}</nav>
+</div></section>
+{out}<section class="sec tight t-white" data-name="{P['how_h']}"><div class="wrap">
+  <div class="hd"><h2>{dot(P['how_h'])}</h2></div><ol class="prin p3 p4">{how}</ol>
+</div></section>
+<section class="sec t-gold" data-name="{P['cta_k']}"><div class="wrap" style="display:grid;gap:14px">
+  <p class="kick">{P['cta_k']}</p><h2 class="big-q">{dot(P['cta_h'])}</h2><p style="font-size:clamp(17px,1.5vw,20px);max-width:56ch">{e(P['cta_p'])}</p>
+  <div class="btns" style="margin-top:12px"><a class="btn arrow" href="{A(lang, 'talk')}">{P['cta_b']} </a><a class="btn line" href="{href(lang, '/library/')}">{P['lib_b']}</a></div>
+</div></section>
+''' + footer(lang)
 
 # ---------------- library ----------------
 def library(lang):
@@ -425,6 +455,7 @@ def main():
         # English home is the approved hand-made design (index.html); keep it.
         if lang != 'en': write(pre + '/', home(lang))
         write(pre + '/library/', library(lang))
+        write(pre + '/portfolio/', portfolio(lang))
         write(pre + '/tools/', tools_index(lang))
         write(pre + '/tools/systems-check/', check(lang))
         write(pre + '/tools/risk-list/', risk(lang))
@@ -439,7 +470,7 @@ def main():
     urls = []
     for lang in ('en', 'ar'):
         pre = L[lang]['pre']
-        urls += [pre + '/', pre + '/library/', pre + '/tools/', pre + '/tools/systems-check/', pre + '/tools/risk-list/'] + [pre + f"/notes/{p['slug']}/" for p in POSTS]
+        urls += [pre + '/', pre + '/library/', pre + '/portfolio/', pre + '/tools/', pre + '/tools/systems-check/', pre + '/tools/risk-list/'] + [pre + f"/notes/{p['slug']}/" for p in POSTS]
     write('/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls) + '</urlset>\n')
     write('/robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
     print('built', 2 * (6 + len(POSTS)) + 2 * len(POSTS) + 1, 'pages')
