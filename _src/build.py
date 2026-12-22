@@ -6,6 +6,7 @@ Notes go live on their posting day (set CAMPAIGN_START in config.js); the page c
 import json, os, re, html, shutil, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from portfolio import PF
+from work_cards import work_cards
 from strings import L, OFFERS, Q_AREA, AREA_NOTES, AREA_OFFER, STARTER, NOTE_TOOL
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -44,11 +45,11 @@ def href(lang, path):
     return (L[lang]['pre'] + path) if path != '/' else (L[lang]['pre'] + '/' if lang == 'ar' else '/')
 
 
-ANCH = {'en': {'talk': '/#start', 'what': '/#what', 'port': '/portfolio/', 'join': '/library/#join'},
-        'ar': {'talk': '/ar/#talk', 'what': '/ar/#offerings', 'port': '/ar/portfolio/', 'join': '/ar/#join'}}
+ANCH = {'en': {'talk': '/#start', 'what': '/#what', 'port': '/#work', 'join': '/library/#join'},
+        'ar': {'talk': '/ar/#talk', 'what': '/ar/#offerings', 'port': '/ar/#portfolio', 'join': '/ar/#join'}}
 def A(lang, k): return ANCH[lang][k]
 NM = {'en': {'lib': 'Library', 'all': 'All notes', 'chk': 'Systems check', 'join': 'Join', 'note': 'The note', 'read': 'Read', 'tools': 'Tools',
-             'week': "This week's note", 'stats': [('30', 'notes'), ('6', 'series'), ('2', 'languages'), ('0 JOD', 'to read')], 'port': 'Portfolio', 'brand': 'Order of Systems',
+             'week': "This week's note", 'stats': [('30', 'notes'), ('6', 'series'), ('2', 'languages'), ('0 JOD', 'to read')], 'port': 'Work', 'brand': 'Order of Systems',
              'how': 'How it works', 'how3': [('Read', 'Three minutes, one idea, in plain words.'), ('Use', 'Tick the checklist. It remembers where you stopped.'), ('Share', 'Copy it, print it or send it to your team.')]},
       'ar': {'lib': 'المكتبة', 'all': 'كل الملاحظات', 'chk': 'فحص الأنظمة', 'join': 'انضموا', 'note': 'الملاحظة', 'read': 'اقرأوا', 'tools': 'أدوات',
              'week': 'ملاحظة هالأسبوع', 'stats': [('30', 'ملاحظة'), ('6', 'سلاسل'), ('2', 'لغتين'), ('ببلاش', 'للقراءة')], 'port': 'شغلنا', 'brand': 'ترتيب الأنظمة',
@@ -72,7 +73,7 @@ def head(lang, title, desc, path, extra=''):
 <link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&family=Readex+Pro:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v={V}">
+<link rel="stylesheet" href="/assets/site.css?v={V}"><link rel="stylesheet" href="/assets/corporate.css?v={V}">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/config.js?v={V}"></script>
 {extra}</head>
@@ -160,7 +161,7 @@ def home(lang):
     off_rel = {0: 'risk-list-15-min', 1: 'decision-map', 2: 'why-new-tools-fail', 3: 'map-a-workflow'}
     odata = [{'h': o[0], 'lead': o[1], 'items': o[2], 'rel': title_of(POSTS[SLUG_I[off_rel[k]]], lang), 'url': href(lang, f"/notes/{off_rel[k]}/")} for k, o in enumerate(OFFERS[lang])]
     W = WHO[lang]; how = ''.join(f'<li><span class="n">0{k+1}</span><b>{e(h)}<i class="d">.</i></b><p class="mut">{e(t)}</p></li>' for k, (h, t) in enumerate(PF[lang]['how']))
-    tiles = ''.join(home_tile(c, lang) for c in PF[lang]['cases'])
+    tiles = work_cards(lang)
     return head(lang, 'OOS — Order of Systems', T['site_desc'], path) + header(lang, 'home', path, dark=True) + f'''
 <section class="hero t-ink"><div class="dots" aria-hidden="true">{dots}</div><div class="wrap">
   <p class="kick">Amman · Jordan</p>
@@ -189,8 +190,7 @@ def home(lang):
 
 <section class="sec t-white" id="portfolio" data-name="{NM[lang]['port']}"><div class="wrap">
   <div class="hd"><p class="kick">{NM[lang]['port']}</p><h2>{dot(W['wh'])}</h2></div>
-  <div class="wgrid2">{tiles}</div>
-  <div class="btns" style="margin-top:22px"><a class="btn line arrow" href="{A(lang, 'port')}">{W['wb']} </a></div>
+  {tiles}
 </div></section>
 
 <section class="sec t-ocean" id="join"><div class="wrap join">
@@ -576,7 +576,8 @@ def main():
         # English home is the approved hand-made design (index.html); keep it.
         if lang != 'en': write(pre + '/', home(lang))
         write(pre + '/library/', library(lang))
-        write(pre + '/portfolio/', portfolio(lang))
+        # The portfolio page is retired: project cards on the home link straight to each project.
+        write(pre + '/portfolio/', f'<!doctype html><meta charset="utf-8"><title>OOS</title><meta name="robots" content="noindex"><link rel="canonical" href="{A(lang, "port")}"><script>location.replace("{A(lang, "port")}")</script><a href="{A(lang, "port")}">OOS</a>')
         write(pre + '/tools/', tools_index(lang))
         write(pre + '/tools/systems-check/', check(lang))
         write(pre + '/tools/risk-list/', risk(lang))
@@ -602,7 +603,7 @@ def main():
     urls = []
     for lang in ('en', 'ar'):
         pre = L[lang]['pre']
-        urls += [pre + '/', pre + '/library/', pre + '/portfolio/', pre + '/tools/', pre + '/tools/systems-check/', pre + '/tools/risk-list/', pre + '/kit/', pre + '/space/'] + [pre + f"/notes/{p['slug']}/" for p in POSTS]
+        urls += [pre + '/', pre + '/library/', pre + '/tools/', pre + '/tools/systems-check/', pre + '/tools/risk-list/', pre + '/kit/', pre + '/space/'] + [pre + f"/notes/{p['slug']}/" for p in POSTS]
     write('/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls) + '</urlset>\n')
     write('/robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
     print('built', 2 * (6 + len(POSTS)) + 2 * len(POSTS) + 1, 'pages')
