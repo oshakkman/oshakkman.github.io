@@ -48,6 +48,7 @@ p{margin:0}.mut{color:var(--mut)}a{color:inherit}
 body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.03;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<script src="/config.js"></script>
 </head>
 <body data-tone="ink">
 <a class="sk" href="#start">Skip to the contact form</a>
@@ -91,12 +92,13 @@ body[data-tone=ink] .lb,body[data-dark]:not([data-tone=gold]) .lb{display:none!i
   <div class="bar">
     <a class="brand" href="#hero" aria-label="OOS, Order of Systems, back to top"><img class="lb" src="logo-black.png" alt="OOS" width="96" height="26"><img class="lw" src="logo-white.png" alt="" width="96" height="26"><span>Order of Systems</span></a>
     <nav class="mid" aria-label="Sections">
-            <a class="lk" href="/portfolio/">Portfolio</a>
+            <a class="lk" href="#what">What we do</a>
       <a class="lk" href="/library/">Library</a>
+      <a class="lk" href="/portfolio/">Portfolio</a>
     </nav>
     <div class="rt"><a class="btn gp" href="#start">Let's talk</a><button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mm" aria-label="Open menu"><i></i><i></i></button></div>
   </div>
-  <nav class="mm" id="mm" aria-label="Menu" hidden><a href="/portfolio/">Portfolio</a><a href="/library/">Library</a><a class="btn gp" href="#start">Let's talk</a></nav>
+  <nav class="mm" id="mm" aria-label="Menu" hidden><a href="#what">What we do</a><a href="/library/">Library</a><a href="/portfolio/">Portfolio</a><a class="btn gp" href="#start">Let's talk</a></nav>
   <div class="prog" id="prog"></div>
 </header>
 
@@ -181,6 +183,18 @@ body[data-tone=ink] .lb,body[data-dark]:not([data-tone=gold]) .lb{display:none!i
 .strip a:hover{color:var(--soft)}
 .strip svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
 @media(max-width:760px){.meta.tl1,.meta.tr1,.hero .strip{display:none}.aft{top:calc(50% - 10svh)}.ctas{flex-direction:column;width:100%;max-width:360px}.ctas a{justify-content:center}.strip a{font-size:12px}.strip{padding-bottom:16px}}
+.cue{position:absolute;left:50%;bottom:26px;z-index:6;translate:-50% 0;opacity:calc(1 - 3*var(--p,0));pointer-events:none;color:rgba(244,242,237,.75)}
+.cue .ms{display:block;width:24px;height:38px;border:2px solid currentColor;border-radius:14px;position:relative}
+.cue .ms i{position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:cueM 1.8s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes cueM{0%{opacity:0;transform:translateY(-3px)}25%{opacity:1}75%{opacity:1;transform:translateY(12px)}100%{opacity:0;transform:translateY(14px)}}
+.cue .sw{display:none;width:30px;height:40px;position:relative}
+.cue .sw i{position:absolute;left:3px;width:24px;height:24px;border-left:2.5px solid currentColor;border-top:2.5px solid currentColor;border-radius:3px;transform:rotate(45deg);animation:cueS 1.6s ease-in-out infinite}
+.cue .sw i:first-child{top:4px;border-color:var(--gold)}.cue .sw i:last-child{top:16px;animation-delay:.18s}
+@keyframes cueS{0%,100%{opacity:.25;translate:0 6px}50%{opacity:1;translate:0 -4px}}
+@media(pointer:coarse){.cue .ms{display:none}.cue .sw{display:block}}
+@media(max-width:760px){.cue{bottom:92px}}
+.ghost2.dk{border-color:var(--fg);color:var(--fg)}
+.rm .cue i{animation:none}
 .rm .hero{height:auto}.rm .hero .hstg{position:relative}
 </style>
 <section class="hero" id="hero" data-tone="ink" data-f="0" data-name="Order of Systems" aria-labelledby="hT">
@@ -188,7 +202,7 @@ body[data-tone=ink] .lb,body[data-dark]:not([data-tone=gold]) .lb{display:none!i
     <div class="pnl l" aria-hidden="true"></div><div class="pnl r" aria-hidden="true"></div>
     <span class="adot g" aria-hidden="true"></span><span class="adot o" aria-hidden="true"></span>
     <div class="ttl"><h1 class="wm" id="hT" aria-label="OOS: Order of Systems"><span aria-hidden="true">O</span><span class="tl" aria-hidden="true"><b>r</b><b>d</b><b>e</b><b>r</b></span><span class="mo" aria-hidden="true"><span class="U">O</span><span class="L">o</span></span><span class="tl" aria-hidden="true"><b>f</b></span><span aria-hidden="true">S</span><span class="tl" aria-hidden="true"><b>y</b><b>s</b><b>t</b><b>e</b><b>m</b><b>s</b></span><i aria-hidden="true">.</i></h1></div>
-    <p class="meta tl1">Amman · Jordan</p><p class="meta tr1"><span style="text-transform:none;letter-spacing:.04em">engineering change</span> · Digital Clarity</p><p class="meta bl1" aria-hidden="true">Scroll to open</p>
+    <p class="meta tl1">Amman · Jordan</p><p class="meta tr1"><span style="text-transform:none;letter-spacing:.04em">engineering change</span> · Digital Clarity</p><div class="cue" aria-hidden="true"><span class="ms"><i></i></span><span class="sw"><i></i><i></i></span></div>
     <div class="aft" id="aft">
       <div class="dict">
         <p class="pos"><span class="ipa">/ˈɔːr·dər əv ˈsɪs·təmz/</span><em>noun</em><span class="arn" lang="ar" dir="rtl">ترتيب الأنظمة</span></p>
@@ -223,6 +237,158 @@ body[data-tone=ink] .lb,body[data-dark]:not([data-tone=gold]) .lb{display:none!i
 </section>
 
 
+
+<style>
+.kk{font:600 11px "Readex Pro",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.kk::before{content:"";width:18px;height:2px;background:var(--dot)}
+/* who we are */
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:center}
+.who h2{font-size:clamp(34px,4.6vw,64px);line-height:1.04}
+.who .lede{font-size:clamp(17px,1.5vw,21px);line-height:1.6;color:var(--mut);margin-top:22px;max-width:40ch}
+.who .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding:0;list-style:none}
+.who .facts li{border:1px solid rgba(var(--ln),.2);border-radius:99px;padding:8px 16px;font-size:14px}
+.meth{border:2px solid var(--fg);border-radius:24px;padding:clamp(22px,3vw,36px);box-shadow:8px 8px 0 0 var(--dot);background:var(--bg)}
+.meth .mbg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;min-height:150px;font:inherit;letter-spacing:0}
+.meth .num{font:700 clamp(54px,6vw,84px)/.9 Unbounded,sans-serif;color:var(--dot);letter-spacing:-.04em}
+.meth .txt{display:grid}
+.meth .txt>div{grid-area:1/1;opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s;pointer-events:none}
+.meth .txt>div.on{opacity:1;transform:none;pointer-events:auto}
+.meth h3{font:600 clamp(20px,2vw,26px)/1.2 Unbounded,sans-serif}
+.meth p{color:var(--mut);margin-top:10px;font-size:16px}
+.meth .bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:26px}
+.meth .bar button{all:unset;cursor:pointer;display:grid;gap:8px;font:600 11px "Readex Pro",sans-serif;letter-spacing:.08em;color:var(--mut)}
+.meth .bar button[aria-current=true]{color:var(--fg)}
+.meth .bar i{display:block;height:3px;border-radius:3px;background:rgba(var(--ln),.15);overflow:hidden}
+.meth .bar i::after{content:"";display:block;height:100%;background:var(--dot);transform:scaleX(0);transform-origin:left}
+.meth .bar button.done i::after{transform:scaleX(1)}
+.meth .bar button.run i::after{animation:mfill var(--mt,3.6s) linear forwards}
+@keyframes mfill{to{transform:scaleX(1)}}
+@media(max-width:860px){.who{grid-template-columns:minmax(0,1fr)}.meth .bar span{display:none}}
+/* library carousel */
+.lib .top2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.lib h2{font-size:clamp(34px,4.6vw,64px);line-height:1.04}
+.lib .top2 p.mut{max-width:46ch;margin-top:14px;font-size:clamp(16px,1.4vw,19px)}
+.lib .nav2{display:flex;gap:10px;align-items:center}
+.lib .nav2 button{width:48px;height:48px;border-radius:50%;border:2px solid var(--fg);background:none;color:var(--fg);display:grid;place-items:center;cursor:pointer}
+.lib .nav2 button:disabled{opacity:.3;cursor:default}
+.lib .nav2 svg{width:18px;height:18px}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,320px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:2px;padding:6px 2px 22px;margin-top:34px;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.lc{scroll-snap-align:start;display:grid;grid-template-rows:auto 1fr;border:2px solid var(--fg);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--fg);background:var(--bg);transition:transform .25s,box-shadow .25s}
+.lc:hover,.lc:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 0 var(--dot)}
+.lc svg{display:block;width:100%;height:auto;aspect-ratio:16/10}
+.lc .bd{display:grid;gap:8px;padding:16px 18px 18px;align-content:start}
+.lc .tp{display:flex;gap:8px;align-items:center;font:600 10.5px "Readex Pro",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.lc .tp b{color:var(--fg);background:rgba(var(--ln),.08);border-radius:99px;padding:3px 9px;letter-spacing:.1em}
+.lc .tp .nw{background:var(--dot);color:var(--ink)}
+.lc h3{font:600 17px/1.3 Unbounded,sans-serif;letter-spacing:-.01em}
+.lc p{font-size:14px;color:var(--mut)}
+.dots2{display:flex;gap:6px;justify-content:center}
+.dots2 i{width:6px;height:6px;border-radius:99px;background:rgba(var(--ln),.25);transition:width .3s,background .3s}
+.dots2 i.on{width:22px;background:var(--dot)}
+.lib .more{display:flex;justify-content:center;margin-top:26px}
+/* work, minimal */
+.work h2{font-size:clamp(34px,4.6vw,64px);line-height:1.04}
+.wgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(var(--ln),.16);border:1px solid rgba(var(--ln),.16);border-radius:22px;overflow:hidden;margin-top:36px}
+.wt{display:grid;gap:10px;align-content:space-between;min-height:250px;padding:24px;background:var(--bg);color:var(--fg);text-decoration:none;position:relative}
+a.wt:hover{background:rgba(var(--ln),.05)}
+.wt .tg2{font:600 10.5px "Readex Pro",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.wt h3{font:700 clamp(22px,2.2vw,30px)/1 Unbounded,sans-serif;letter-spacing:-.03em;word-break:break-word}
+.wt h3 i{font-style:normal;color:var(--dot)}
+.wt p{font-size:14px;color:var(--mut)}
+.wt .go2{font-weight:600;font-size:14px;display:flex;gap:6px;align-items:center}
+.wt .go2::after{content:"↗";transition:transform .2s}
+a.wt:hover .go2::after{transform:translate(2px,-2px)}
+.work .more{margin-top:26px}
+@media(max-width:1000px){.wgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.wgrid{grid-template-columns:1fr}.wt{min-height:0}}
+</style>
+
+<section class="band" id="who" data-tone="soft" data-f="2" data-name="Who we are" aria-labelledby="whoT">
+  <div class="who">
+    <div class="rv"><p class="kk">Who we are</p>
+      <h2 id="whoT">A systems studio in Amman<i class="d">.</i></h2>
+      <p class="lede">We bring order to the work behind a business: how decisions get made, how tasks move, how risk is handled, and which tools hold it all together. Then we hand it over, so it runs without us.</p>
+      <ul class="facts"><li>English and Arabic</li><li>Built to be owned, not rented</li><li>Real projects, running today</li></ul></div>
+    <div class="meth rv" id="meth" aria-label="How we work">
+      <div class="mbg"><span class="num" id="mNum" aria-hidden="true">01</span>
+        <div class="txt">
+          <div class="on"><h3>Listen to the work.</h3><p>We watch how things really run before we suggest anything.</p></div>
+          <div><h3>Find the one rule.</h3><p>Every good system has a rule people can repeat. We look for it first.</p></div>
+          <div><h3>Build the smallest thing that holds.</h3><p>Simple tools you own. Nothing you have to rent.</p></div>
+          <div><h3>Hand it over.</h3><p>Guides, training and a check-in, so it keeps running without us.</p></div>
+        </div></div>
+      <div class="bar"><button type="button" aria-current="true"><i></i><span>Listen</span></button><button type="button"><i></i><span>Rule</span></button><button type="button"><i></i><span>Build</span></button><button type="button"><i></i><span>Hand over</span></button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.env{display:grid;gap:clamp(28px,4vw,48px)}
+.env .hd p{margin-top:10px;font-size:13px;letter-spacing:.06em}
+.env .hd .hint{font-size:13px;letter-spacing:0;margin-top:4px}
+.ofx{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:start;border-top:1px solid rgba(var(--ln),.16)}
+.otabs{display:grid}
+.otab{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr) 18px;align-items:center;gap:12px;width:100%;padding:20px 0;background:none;border:0;border-bottom:1px solid rgba(var(--ln),.16);color:var(--mut);font:500 clamp(16px,1.5vw,20px)/1.3 Unbounded,sans-serif;letter-spacing:-.01em;text-align:start;cursor:pointer;transition:color .3s,padding .4s cubic-bezier(.2,.7,.2,1)}
+.otab::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:1.5px;background:var(--dot);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.otab:hover,.otab[aria-selected=true]{color:var(--fg)}
+.otab[aria-selected=true]{padding-inline-start:12px}.otab[aria-selected=true]::after{transform:scaleX(1)}
+.otab .n{font:500 11px Unbounded,sans-serif;letter-spacing:.08em;color:var(--dot)}
+.otab svg{width:16px;height:16px;opacity:.35;transition:opacity .3s,transform .4s}
+.otab[aria-selected=true] svg{opacity:1;transform:rotate(90deg)}
+.opan{perspective:1400px;padding-top:28px}
+.ocard{display:grid;gap:18px;padding:clamp(22px,2.6vw,36px);border-radius:22px;background:rgba(var(--ln),.045);border:1px solid rgba(var(--ln),.12);transform-origin:0 50%;animation:oflip .75s cubic-bezier(.2,.7,.2,1)}
+@keyframes oflip{from{opacity:0;transform:rotateY(-16deg) translateX(28px) scale(.97)}}
+.ocard svg.g{width:min(100%,200px);height:auto;aspect-ratio:5/3;overflow:visible}
+.ocard h3{font-size:clamp(22px,2.3vw,30px);font-weight:500}
+.ocard .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.ocard .lead{font-size:clamp(16px,1.35vw,18px);line-height:1.6;max-width:46ch}
+.ocard ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ocard li{display:flex;gap:12px;align-items:baseline;font-size:15px}
+.ocard li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--dot);flex:none;translate:0 -2px}
+@media(max-width:860px){.ofx{grid-template-columns:minmax(0,1fr)}.opan{padding:16px 0 8px}.otab{padding:20px 0}}
+.off{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid rgba(var(--ln),.16)}
+.off li{position:relative;display:grid;align-content:space-between;gap:28px;min-height:230px;padding:24px clamp(16px,2vw,28px) 26px;border-inline-start:1px solid rgba(var(--ln),.16)}
+.off li:first-child{border-inline-start:0;padding-inline-start:0}
+.off li::before{content:"";position:absolute;inset-inline:0;top:-1px;height:1px;background:var(--dot);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.off li:hover::before,.off li:focus-within::before{transform:scaleX(1)}
+.off .n{font:500 11px Unbounded,sans-serif;letter-spacing:.08em;color:var(--dot)}
+.off svg{width:min(100%,150px);height:auto;aspect-ratio:5/3;overflow:visible}
+.off h3{font-size:15px;line-height:1.4;max-width:16ch}
+.g .s{stroke:rgba(var(--ln),.4);stroke-width:1.5;fill:none}.g .n2{fill:var(--bg);stroke:rgba(var(--ln),.65);stroke-width:1.5}.g .a{stroke:var(--dot);stroke-width:2;fill:none}.g .na{fill:var(--dot)}
+.g .mv{fill:var(--dot);offset-rotate:0deg;animation:run 3.2s cubic-bezier(.5,0,.3,1) infinite;animation-play-state:paused}
+.g .sc{stroke:var(--dot);stroke-width:1.5;animation:scan 3.6s ease-in-out infinite alternate;animation-play-state:paused}
+.live .g .mv,.live .g .sc{animation-play-state:running}
+@keyframes run{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes scan{from{transform:translateX(0)}to{transform:translateX(150px)}}
+@media(max-width:900px){.off{grid-template-columns:repeat(2,minmax(0,1fr))}.off li:nth-child(3){border-inline-start:0;padding-inline-start:0}.off li:nth-child(n+3){border-top:1px solid rgba(var(--ln),.16)}.off li:nth-child(2n){padding-inline-end:0}}
+@media(max-width:560px){.off{grid-template-columns:minmax(0,1fr)}.off li{grid-template-columns:30px minmax(0,1fr) 78px;align-items:center;gap:12px;min-height:0;padding:18px 0!important;border-inline-start:0}.off li+li{border-top:1px solid rgba(var(--ln),.16)}.off svg{grid-column:3;grid-row:1;width:78px}.off h3{max-width:none}}
+</style>
+<section class="band env" id="what" data-tone="ink" data-f="4" data-name="What we do" aria-labelledby="envT">
+  <div class="hd rv"><p class="kk">What we do</p><h2 id="envT">Four ways we bring order<i class="d">.</i></h2><p class="mut">Diagnose · Govern · Systemise · Sustain</p><p class="mut hint">Select an area to see when it usually helps.</p></div>
+  <div class="ofx rv"><div class="otabs" role="tablist" aria-label="What we do" id="otabs"></div><div class="opan" id="opan" role="tabpanel" aria-live="polite"></div></div>
+</section>
+
+
+<section class="band lib" id="library" data-tone="soft" data-f="3" data-name="Library" aria-labelledby="libT">
+  <div class="top2 rv"><div><p class="kk">Library</p><h2 id="libT">Free systems, every week<i class="d">.</i></h2>
+    <p class="mut">The latest notes, templates, PDFs and tools. Read them in three minutes, use them the same day.</p></div>
+    <div class="nav2"><button type="button" id="lPrev" aria-label="Previous"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="lNext" aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+  <div class="track" id="track" tabindex="0" aria-label="Latest from the Library"></div>
+  <div class="dots2" id="ldots" aria-hidden="true"></div>
+  <div class="more"><a class="ghost2 dk" href="/library/">Open the Library <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</section>
+
+<section class="band work" id="work" data-tone="white" data-f="2" data-name="Portfolio" aria-labelledby="workT">
+  <div class="rv"><p class="kk">Portfolio</p><h2 id="workT">Real work, running today<i class="d">.</i></h2></div>
+  <div class="wgrid rv">
+    <a class="wt" href="/space/"><span class="tg2">Loyalty system · try it</span><div><h3>SPACE<i>.</i></h3><p style="margin-top:10px">Your loyalty system. Run it from the counter.</p></div><span class="go2">Try the demo</span></a>
+    <a class="wt" href="https://oshakkman.github.io/Rafiq-by-OOS/guide/" target="_blank" rel="noopener"><span class="tg2">App · live</span><div><h3>rafiq<i>.</i></h3><p style="margin-top:10px">Your money coach. Private, offline, free.</p></div><span class="go2">See the guide</span></a>
+    <a class="wt" href="https://osamashakman.net" target="_blank" rel="noopener"><span class="tg2">Website · live</span><div><h3>osama<wbr>shakman<i>.</i></h3><p style="margin-top:10px">A writer's digital library.</p></div><span class="go2">Visit</span></a>
+    <a class="wt" href="https://trasana.netlify.app" target="_blank" rel="noopener"><span class="tg2">Website · client</span><div><h3>tra.sana<i>.</i></h3><p style="margin-top:10px">A calm space for breath and practice.</p></div><span class="go2">Visit</span></a>
+  </div>
+  <div class="more"><a class="ghost2 dk" href="/portfolio/">How we built them <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</section>
 
 <style>
 .start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);align-items:start;min-height:100svh;align-content:center}
@@ -347,6 +513,82 @@ const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ez=x=>x<.5?2*x*x:1-(-2*x+2)**
 const NS='http://www.w3.org/2000/svg',sv=(t,a)=>{const e=D.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
 
 
+
+/* ---------- content (data-driven) ---------- */
+const PLACES=[
+ ["Risk Management",'<path class="s" d="M20 100L50 78L80 86L110 52L140 60L170 30"/><circle class="n2" cx="20" cy="100" r="5"/><circle class="n2" cx="50" cy="78" r="5"/><circle class="n2" cx="80" cy="86" r="5"/><circle class="n2" cx="110" cy="52" r="5"/><circle class="n2" cx="140" cy="60" r="5"/><circle class="na" cx="170" cy="30" r="6"/><line class="sc" x1="20" y1="12" x2="20" y2="112"/>'],
+ ["Operations &amp; Governance",'<path class="s" d="M24 60H100L170 28M100 60L170 92"/><path class="a" d="M100 60L170 28"/><circle class="n2" cx="24" cy="60" r="8"/><circle class="n2" cx="100" cy="60" r="8"/><circle class="na" cx="170" cy="28" r="8"/><circle class="n2" cx="170" cy="92" r="8"/><circle class="mv" r="4.5" style="offset-path:path(\'M24 60H100L170 28\')"/>'],
+ ["Digital Enablement &amp; Transformation",'<line class="s" x1="40" y1="60" x2="160" y2="60"/><circle class="n2" cx="40" cy="60" r="9"/><circle class="n2" cx="160" cy="60" r="9"/><circle class="mv" r="5" style="offset-path:path(\'M40 60 L160 60\')"/>'],
+ ["Workflow &amp; Systems Setup",'<circle class="s" cx="100" cy="60" r="42"/><circle class="n2" cx="100" cy="18" r="7"/><circle class="n2" cx="142" cy="60" r="7"/><circle class="n2" cx="100" cy="102" r="7"/><circle class="n2" cx="58" cy="60" r="7"/><circle class="mv" r="4.5" style="offset-path:path(\'M100 18A42 42 0 1 1 99.9 18\')"/>']];
+const ODESC=[
+ ["When the same surprises keep coming back, or big decisions rest on gut feeling alone.",["Where things can go wrong","How likely each one is, and what it would cost","Who keeps an eye on what, and how often"]],
+ ["When everything waits for one person, and nobody is quite sure who decides what.",["Roles, approvals and sign-offs","Policies people can actually follow","Reporting that shows what is really happening"]],
+ ["When the tools are already there, but the work still runs on paper, spreadsheets and chat threads.",["Tools that fit how the business works","Moving the work over, one step at a time","Helping the team use them day to day"]],
+ ["When the same task is done a different way each time, and things get lost at handover.",["How work flows today, end to end","Clear steps and checklists","Simple systems that keep it running"]]];
+const otabs=$('#otabs'),opan=$('#opan'),chev='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+otabs.innerHTML=PLACES.map(([h],i)=>`<button class="otab" type="button" role="tab" id="ot${i}" aria-controls="opan" aria-selected="false" tabindex="-1"><span class="n">0${i+1}</span><span>${h}</span>${chev}</button>`).join('');
+const obtn=[...otabs.children],omq=matchMedia('(max-width:860px)');
+function pickO(i,focus){obtn.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
+  const[h,g]=PLACES[i],[lead,items]=ODESC[i];
+  opan.setAttribute('aria-labelledby','ot'+i);
+  opan.innerHTML=`<div class="ocard"><svg class="g" viewBox="0 0 200 120" aria-hidden="true">${g}</svg><h3>${h}<i class="d">.</i></h3><div><p class="k">Typical situation</p><p class="lead">${lead}</p></div><div><p class="k">What we look at</p><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`;
+  if(omq.matches)obtn[i].after(opan);else if(opan.parentNode!==otabs.parentNode)otabs.after(opan);
+  if(focus)obtn[i].focus()}
+obtn.forEach((b,i)=>{b.onclick=()=>pickO(i);b.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pickO((i+d+4)%4,true)}}});
+omq.addEventListener?.('change',()=>pickO(obtn.findIndex(b=>b.getAttribute('aria-selected')==='true')));
+pickO(0);
+
+/* ---------- who we are: method steps advance by themselves while in view ---------- */
+{const box=$('#meth'),steps=[...box.querySelectorAll('.txt>div')],btns=[...box.querySelectorAll('.bar button')],num=$('#mNum'),MT=3600;let k=0,tm=0,vis=false;
+ function show(i,run){k=i;steps.forEach((s,j)=>s.classList.toggle('on',j===i));num.textContent='0'+(i+1);
+   btns.forEach((b,j)=>{b.setAttribute('aria-current',j===i);b.classList.toggle('done',j<i);b.classList.remove('run')});
+   clearTimeout(tm);if(run&&!RM){void btns[i].offsetWidth;btns[i].classList.add('run');tm=setTimeout(()=>show((i+1)%steps.length,vis),MT)}}
+ btns.forEach((b,i)=>b.onclick=()=>show(i,vis));
+ box.style.setProperty('--mt',MT+'ms');
+ new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis)show(0,true);else clearTimeout(tm)}),{threshold:.5}).observe(box);
+ show(0,false)}
+
+/* ---------- library carousel: newest notes, files and tools ---------- */
+{const track=$('#track'),dots=$('#ldots'),C=window.OOS_CONFIG||{};
+ const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+ const ST=(C.CAMPAIGN_START||'2027-01-03').split('-').map(Number),TODAY=ymd(new Date());
+ const rel=i=>ymd(new Date(ST[0],ST[1]-1,ST[2]+Math.floor(i/3)*7+[0,2,4][i%3],12));
+ const TYPE={note:'Note',pdf:'PDF',excel:'Excel',tool:'Tool',guide:'Guide'};
+ const PAL={note:['#111214','#E2A811','rgba(255,255,255,.22)'],pdf:['#1A7AA3','#E2A811','rgba(255,255,255,.35)'],excel:['#E2A811','#111214','rgba(17,18,20,.25)'],tool:['#111214','#5fb3d9','rgba(255,255,255,.22)'],guide:['#F4F2ED','#1A7AA3','rgba(17,18,20,.18)']};
+ function seedOf(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%2147483647;return()=>(h=(h*16807)%2147483647)/2147483647}
+ function cover(type,title){const[bg,ac,ln]=PAL[type]||PAL.note,r=seedOf(title);let g='';
+  if(type==='note'||type==='tool'){const pts=[...Array(9)].map(()=>[20+r()*280,16+r()*168]);
+    pts.forEach((p,i)=>{const q=pts[(i+1+Math.floor(r()*3))%pts.length];g+=`<line x1="${p[0]|0}" y1="${p[1]|0}" x2="${q[0]|0}" y2="${q[1]|0}" stroke="${ln}" stroke-width="1.2"/>`});
+    pts.forEach((p,i)=>g+=`<circle cx="${p[0]|0}" cy="${p[1]|0}" r="${i%4?3:6}" fill="${i%4?ln:ac}"/>`);
+    if(type==='tool')g+=`<circle cx="160" cy="100" r="46" fill="none" stroke="${ac}" stroke-width="3" stroke-dasharray="${(150+r()*120)|0} 400" transform="rotate(-90 160 100)"/>`}
+  else if(type==='pdf'){for(let i=0;i<3;i++)g+=`<rect x="${110+i*14}" y="${40-i*8}" width="96" height="124" rx="6" fill="${i===2?'#F4F2ED':ln}"/>`;
+    for(let i=0;i<5;i++)g+=`<rect x="152" y="${60+i*16}" width="${(40+r()*30)|0}" height="5" rx="2.5" fill="${i?'#111214':ac}" opacity="${i?.35:1}"/>`}
+  else if(type==='excel'){for(let y=0;y<5;y++)for(let x=0;x<6;x++){const s=y&&x?((r()*5)|0)+1:0;g+=`<rect x="${42+x*40}" y="${34+y*28}" width="36" height="24" rx="4" fill="${y===0?'#111214':s>=4?'#ffffff':ln}" opacity="${y===0?.9:1}"/>`}}
+  else{g+=`<rect x="120" y="22" width="80" height="156" rx="14" fill="none" stroke="${ac}" stroke-width="3"/><rect x="132" y="44" width="56" height="36" rx="6" fill="${ac}" opacity=".85"/><rect x="132" y="88" width="40" height="6" rx="3" fill="${ln}"/><rect x="132" y="102" width="52" height="6" rx="3" fill="${ln}"/>`}
+  return `<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="${bg}"/>${g}</svg>`}
+ fetch('/library/latest.json').then(r=>r.json()).then(D=>{
+  const notes=D.notes.map(n=>({type:'note',date:n.starter&&rel(n.i)>TODAY?D.launch:rel(n.i),live:n.starter||rel(n.i)<=TODAY,t:n.en.t,d:n.en.s,tag:n.series,url:n.url}));
+  const files=D.files.map(f=>({type:f.type,date:f.date,live:f.date<=TODAY,t:f.en.t,d:f.en.d,tag:'',url:typeof f.url==='string'?f.url:f.url.en,dl:/\.(pdf|xlsx)$/.test(typeof f.url==='string'?f.url:f.url.en)}));
+  const items=[...files,...notes].filter(x=>x.live).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10);
+  const newest=items.length?items[0].date:'';
+  track.innerHTML=items.map(x=>`<a class="lc" href="${x.url}"${x.dl?' download':''}${/^https?:/.test(x.url)?' target="_blank" rel="noopener"':''}>${cover(x.type,x.t)}<div class="bd"><p class="tp"><b class="${x.date===newest?'nw':''}">${x.date===newest?'New · ':''}${TYPE[x.type]}</b>${x.tag?'<span>'+x.tag+'</span>':''}</p><h3>${x.t}</h3><p>${x.d}</p></div></a>`).join('');
+  dots.innerHTML=items.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+  wire()}).catch(()=>{$('#library .nav2').hidden=true});
+ function wire(){const cards=[...track.children],ds=[...dots.children],prev=$('#lPrev'),next=$('#lNext');
+  const step=()=>cards[0]?cards[0].getBoundingClientRect().width+18:300;
+  const at=()=>Math.round(Math.abs(track.scrollLeft)/step());
+  const upd=()=>{const i=at(),max=track.scrollWidth-track.clientWidth-4;ds.forEach((d,j)=>d.classList.toggle('on',j===Math.min(i,ds.length-1)));prev.disabled=track.scrollLeft<=4;next.disabled=track.scrollLeft>=max};
+  const go=d=>track.scrollBy({left:d*step(),behavior:RM?'auto':'smooth'});
+  prev.onclick=()=>{go(-1);hold()};next.onclick=()=>{go(1);hold()};
+  track.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+  track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+  /* moves on by itself while in view; pauses when someone touches, hovers or uses the arrows */
+  let vis=false,paused=false,tm=0,hl=0;const hold=()=>{paused=true;clearTimeout(hl);hl=setTimeout(()=>paused=false,9000)};
+  ['pointerenter','touchstart','focusin'].forEach(ev=>track.addEventListener(ev,()=>{paused=true},{passive:true}));
+  ['pointerleave','focusout'].forEach(ev=>track.addEventListener(ev,()=>{paused=false}));
+  track.addEventListener('touchend',hold,{passive:true});
+  const tick=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(vis&&!paused&&!RM){const max=track.scrollWidth-track.clientWidth-4;track.scrollLeft>=max?track.scrollTo({left:0,behavior:'smooth'}):go(1)}tick()},4200)};
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.4}).observe(track);tick();upd()}}
 
 /* ---------- reveal, tones, nav ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});

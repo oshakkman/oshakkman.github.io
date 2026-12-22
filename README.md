@@ -55,3 +55,11 @@ The website pages are plain files, already built. `_src/` holds the generator an
 GitHub Pages, Netlify (free plan), FormSubmit, GoatCounter: 0. A domain is the only optional cost.
 
 engineering change.
+
+## Adding a file to the Library (PDF, Excel, tool)
+1. Put the file in the `files/` folder.
+2. Add one entry to `_src/resources.json` (type, date, link, English and Arabic title and line).
+3. Run `python3 _src/build.py`. It shows first in the home page carousel and in the Library's "Templates and files".
+
+## SPACE demo
+`/space/` is a stand-alone page (English and Arabic toggle). The 2-page guide is `files/space-loyalty-system.pdf`.

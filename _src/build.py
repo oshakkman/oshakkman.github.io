@@ -44,8 +44,8 @@ def href(lang, path):
     return (L[lang]['pre'] + path) if path != '/' else (L[lang]['pre'] + '/' if lang == 'ar' else '/')
 
 
-ANCH = {'en': {'talk': '/#start', 'port': '/portfolio/', 'join': '/library/#join'},
-        'ar': {'talk': '/ar/#talk', 'port': '/ar/portfolio/', 'join': '/ar/#join'}}
+ANCH = {'en': {'talk': '/#start', 'what': '/#what', 'port': '/portfolio/', 'join': '/library/#join'},
+        'ar': {'talk': '/ar/#talk', 'what': '/ar/#offerings', 'port': '/ar/portfolio/', 'join': '/ar/#join'}}
 def A(lang, k): return ANCH[lang][k]
 NM = {'en': {'lib': 'Library', 'all': 'All notes', 'chk': 'Systems check', 'join': 'Join', 'note': 'The note', 'read': 'Read', 'tools': 'Tools',
              'week': "This week's note", 'stats': [('30', 'notes'), ('6', 'series'), ('2', 'languages'), ('0 JOD', 'to read')], 'port': 'Portfolio', 'brand': 'Order of Systems',
@@ -82,7 +82,7 @@ def header(lang, active, path, dark=False):
     T = L[lang]; N = NM[lang]
     def a(label, p, cur, cls='lk'):
         return f'<a class="{cls}" href="{p}"{' aria-current="true"' if cur == active else ''}>{label}</a>'
-    links = a(T['nav_library'], href(lang, '/library/'), 'lib') + a(T['nav_tools'], href(lang, '/tools/'), 'tools') + a(N['port'], A(lang, 'port'), 'port')
+    links = a(T['off_k'], A(lang, 'what'), 'what') + a(T['nav_library'], href(lang, '/library/'), 'lib') + a(T['nav_tools'], href(lang, '/tools/'), 'tools') + a(N['port'], A(lang, 'port'), 'port')
     other = f'<a class="hw" href="{href(T['other'], path)}" lang="{T['other']}" data-lang="{T['other']}">{T['other_label']}</a>'
     return f'''<body data-tone="ink">
 <a class="skip" href="#main">{T['skip']}</a>
@@ -140,12 +140,27 @@ def mini(p, lang):
         return f'<div class="mini"><p>{e(s.get("d") or s.get("s") or "")}</p></div>'
     return '<div class="mini"><ul>' + ''.join(f'<li>{e(x)}</li>' for x in items[:4]) + '</ul></div>'
 
+
+WHO = {'en': {'k': 'Who we are', 'h': 'A systems studio in Amman', 'p': 'We bring order to the work behind a business, then hand it over so it runs without us.',
+              'lh': 'Free systems, every week', 'lp': 'The latest notes, templates, PDFs and tools.', 'wh': 'Real work, running today', 'wb': 'How we built them'},
+       'ar': {'k': 'مين إحنا', 'h': 'استوديو أنظمة بعمّان', 'p': 'بنرتّب الشغل اللي ورا أي بزنس: كيف بتنأخذ القرارات، كيف بتمشي المهام، كيف بنتعامل مع المخاطر، وأي أدوات بتربط كل هالإشي ببعض. وبعدين بنسلّمكم إياه، عشان يمشي من دوننا.',
+              'lh': 'أنظمة ببلاش، كل أسبوع', 'lp': 'آخر الملاحظات والنماذج والملفات والأدوات. بتنقرأ بثلاث دقايق، وبتنستعمل بنفس اليوم.', 'wh': 'شغل حقيقي، شغّال اليوم', 'wb': 'كيف بنيناهم'}}
+def home_tile(c, lang):
+    t, u = c['links'][0]
+    ext = ' target="_blank" rel="noopener"' if u.startswith('http') else ''
+    return f'<a class="wt2" href="{u}"{ext}><span class="tag">{e(c["tag"])}</span><h3 class="ltr" lang="en">{e(c["wm"])}<i class="d">.</i></h3><p class="mut">{e(c["sub"]) if lang == "en" else e(c["lead"])}</p><span class="go arrow">{e(t)} </span></a>'
+
 # ---------------- home ----------------
 def home(lang):
     T = L[lang]; path = '/'
     dots = ''.join(f'<i class="{"g" if (r*7+c) in (17, 23, 31) else ""}" style="top:{r*12.5}%;left:{c*12.5}%"></i>' for r in range(8) for c in range(8) if (r + c) % 2 == 0)
     cards = ''.join(card(p, lang, feat=True) for p in POSTS)
     prin = ''.join(f'<li><span class="n">0{k+1}</span><b>{e(x)}</b></li>' for k, x in enumerate(T['pr']))
+    offers = ''.join(f'<button class="otab" type="button" role="tab" id="ot{k}" aria-controls="opan" aria-selected="{"true" if k == 0 else "false"}" tabindex="{0 if k == 0 else -1}" data-k="{k}"><span class="n">0{k+1}</span><span>{e(o[0])}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' for k, o in enumerate(OFFERS[lang]))
+    off_rel = {0: 'risk-list-15-min', 1: 'decision-map', 2: 'why-new-tools-fail', 3: 'map-a-workflow'}
+    odata = [{'h': o[0], 'lead': o[1], 'items': o[2], 'rel': title_of(POSTS[SLUG_I[off_rel[k]]], lang), 'url': href(lang, f"/notes/{off_rel[k]}/")} for k, o in enumerate(OFFERS[lang])]
+    W = WHO[lang]; how = ''.join(f'<li><span class="n">0{k+1}</span><b>{e(h)}<i class="d">.</i></b><p class="mut">{e(t)}</p></li>' for k, (h, t) in enumerate(PF[lang]['how']))
+    tiles = ''.join(home_tile(c, lang) for c in PF[lang]['cases'])
     return head(lang, 'OOS — Order of Systems', T['site_desc'], path) + header(lang, 'home', path, dark=True) + f'''
 <section class="hero t-ink"><div class="dots" aria-hidden="true">{dots}</div><div class="wrap">
   <p class="kick">Amman · Jordan</p>
@@ -155,28 +170,27 @@ def home(lang):
   <div class="btns"><a class="btn gold arrow" href="{href(lang, '/tools/systems-check/')}">{T['hero_cta1']} </a><a class="btn line" href="{href(lang, '/library/')}">{T['hero_cta2']}</a></div>
 </div></section>
 
-<section class="sec t-soft" id="week"><div class="wrap">
-  <div class="row hd" style="max-width:none"><div style="display:grid;gap:14px;max-width:720px"><p class="kick">{T['week_k']}</p><h2>{dot(T['week_h'])}</h2><p>{e(T['week_p'])}</p></div>
+<section class="sec t-soft" id="who" data-name="{W['k']}"><div class="wrap">
+  <div class="hd"><p class="kick">{W['k']}</p><h2>{dot(W['h'])}</h2><p>{e(W['p'])}</p></div>
+  <ol class="prin p3 p4">{how}</ol>
+</div></section>
+
+<section class="sec t-ink" id="offerings" data-name="{T['off_k']}"><div class="wrap">
+  <div class="hd"><p class="kick">{T['off_k']}</p><h2>{dot(T['off_h'])}</h2><p>{e(T['off_p'])}</p></div>
+  <div class="offers"><div class="otabs" role="tablist" aria-label="{T['off_k']}">{offers}</div><div class="opan" id="opan" role="tabpanel" aria-live="polite"></div></div>
+  <script type="application/json" id="odata">{json.dumps({'o': odata, 'typ': T['typ'], 'look': T['look'], 'sf': T['start_free']}, ensure_ascii=False)}</script>
+</div></section>
+
+<section class="sec t-soft" id="week" data-name="{NM[lang]['lib']}"><div class="wrap">
+  <div class="row hd" style="max-width:none"><div style="display:grid;gap:14px;max-width:720px"><p class="kick">{NM[lang]['lib']}</p><h2>{dot(W['lh'])}</h2><p>{e(W['lp'])}</p></div>
   <a class="btn line arrow" href="{href(lang, '/library/')}">{T['all_notes']} </a></div>
-  <p class="soon" data-prestart hidden>{T['starts_on']} <b data-startdate></b>. {T['starts_p']}</p>
-  <div class="grid g3" data-latest="4" style="margin-top:22px">{cards}</div>
+  <div class="htrack" data-latest="8" style="margin-top:22px">{files_cards(lang)}{cards}</div>
 </div></section>
 
-<section class="sec t-gold" id="check"><div class="wrap" style="display:grid;gap:12px">
-  <p class="kick">{T['chk_k']}</p><h2 class="big-q">{e(T['chk_h'])}?</h2>
-  <div class="scale" aria-hidden="true">{''.join('<i class="on"></i>' if k < 6 else '<i></i>' for k in range(10))}</div>
-  <p style="font-size:clamp(17px,1.5vw,20px);max-width:56ch">{e(T['chk_p'])}</p>
-  <div class="btns" style="margin-top:18px"><a class="btn arrow" href="{href(lang, '/tools/systems-check/')}">{T['chk_cta']} </a><a class="btn line" href="{href(lang, '/tools/risk-list/')}">{T['risk_title']}</a></div>
-</div></section>
-
-<section class="sec t-white" id="portfolio"><div class="wrap">
-  <div class="hd"><p class="kick">{T['port_k']}</p><h2>{dot(T['port_h'])}</h2><p>{e(T['port_p'])}</p></div>
-  <div class="btns"><a class="btn arrow" href="{A(lang, 'port')}">{NM[lang]['port']} </a></div>
-</div></section>
-
-<section class="sec tight t-soft"><div class="wrap">
-  <div class="hd"><p class="kick">{T['pr_k']}</p><h2>{dot(T['pr_h'])}</h2></div>
-  <ol class="prin">{prin}</ol>
+<section class="sec t-white" id="portfolio" data-name="{NM[lang]['port']}"><div class="wrap">
+  <div class="hd"><p class="kick">{NM[lang]['port']}</p><h2>{dot(W['wh'])}</h2></div>
+  <div class="wgrid2">{tiles}</div>
+  <div class="btns" style="margin-top:22px"><a class="btn line arrow" href="{A(lang, 'port')}">{W['wb']} </a></div>
 </div></section>
 
 <section class="sec t-ocean" id="join"><div class="wrap join">
@@ -215,7 +229,11 @@ def portfolio(lang):
     idx = ''.join(f'<a href="#{c["id"]}"><span class="n">0{i+1}</span><b class="ltr" lang="en">{e(c["wm"])}</b><span>{e(c["sub"])}</span></a>' for i, c in enumerate(P['cases']))
     out = ''
     for i, c in enumerate(P['cases']):
-        links = ''.join(f'<a class="btn{" gp" if c["tone"] == "ink" else ""}" href="{u}" target="_blank" rel="noopener">{e(t)} ↗</a>' for t, u in c['links'])
+        def lk(k, t, u):
+            ext = u.startswith('http'); pdf = u.endswith('.pdf')
+            cls = 'btn' + (' gp' if c['tone'] == 'ink' and k == 0 else '') + (' line' if k else '')
+            return f'<a class="{cls}" href="{u}"{" target=\"_blank\" rel=\"noopener\"" if ext else ""}{" download" if pdf else ""}>{e(t)}{" ↗" if ext else ""}</a>'
+        links = ''.join(lk(k, t, u) for k, (t, u) in enumerate(c['links']))
         top = (f'<p class="kick">0{i+1} · {e(c["tag"])}</p>'
                f'<h2 class="wmk ltr" lang="en">{e(c["wm"])}<i class="d">.</i></h2>'
                f'<p class="csub ltr" lang="en">{e(c["sub"])}</p>'
@@ -248,6 +266,28 @@ def portfolio(lang):
 </div></section>
 ''' + footer(lang)
 
+
+# ---------------- library feed (home carousel) ----------------
+RES = json.load(open(os.path.join(os.path.dirname(__file__), 'resources.json'), encoding='utf-8'))['items']
+def latest_feed():
+    notes = [{'i': i, 'starter': p['slug'] in STARTER, 'series': SERIES[p['series']]['en'], 'series_ar': SERIES[p['series']]['ar'],
+              'url': f"/notes/{p['slug']}/", 'url_ar': f"/ar/notes/{p['slug']}/",
+              'en': {'t': title_of(p, 'en'), 's': sub_of(p, 'en')}, 'ar': {'t': title_of(p, 'ar'), 's': sub_of(p, 'ar')}} for i, p in enumerate(POSTS)]
+    return json.dumps({'launch': '2026-12-20', 'notes': notes, 'files': RES}, ensure_ascii=False)
+
+
+FL = {'en': {'h': 'Templates and files', 'p': 'Download, fill in, use. Free.', 'pdf': 'PDF', 'excel': 'Excel', 'tool': 'Tool', 'guide': 'Guide', 'get': 'Download', 'open': 'Open'},
+      'ar': {'h': 'نماذج وملفات', 'p': 'نزّلوها، عبّوها، استعملوها. ببلاش.', 'pdf': 'PDF', 'excel': 'Excel', 'tool': 'أداة', 'guide': 'دليل', 'get': 'نزّلوا', 'open': 'افتحوا'}}
+def files_cards(lang):
+    out = ''
+    for r in sorted(RES, key=lambda x: x['date'], reverse=True):
+        u = r['url'] if isinstance(r['url'], str) else r['url'][lang]
+        dl = u.endswith(('.pdf', '.xlsx'))
+        ext = ' target="_blank" rel="noopener"' if u.startswith('http') else ''
+        out += (f'<a class="card" href="{u}"{" download" if dl else ""}{ext}><div class="meta"><span class="tag">{FL[lang][r["type"]]}</span></div>'
+                f'<h3>{dot(r[lang]["t"])}</h3><p class="mut" style="font-size:15px">{e(r[lang]["d"])}</p><span class="go arrow">{FL[lang]["get"] if dl else FL[lang]["open"]} </span></a>')
+    return out
+
 # ---------------- library ----------------
 def library(lang):
     T = L[lang]; N = NM[lang]; path = '/library/'
@@ -275,7 +315,11 @@ def library(lang):
     <p class="soon" data-soon hidden><span><b data-count></b> {T['coming']} <b data-next></b></span><a class="btn sm" href="#join">{T['join_btn']}</a></p></div>
   </div>
 </div></section>
-<section class="sec tight t-white" data-name="{N['how']}"><div class="wrap">
+<section class="sec t-white" id="files" data-name="{FL[lang]['h']}"><div class="wrap">
+  <div class="hd"><h2>{dot(FL[lang]['h'])}</h2><p>{FL[lang]['p']}</p></div>
+  <div class="grid g3">{files_cards(lang)}</div>
+</div></section>
+<section class="sec tight t-soft" data-name="{N['how']}"><div class="wrap">
   <div class="hd"><h2>{dot(N['how'])}</h2></div><ol class="prin p3">{how}</ol>
 </div></section>
 <section class="sec t-gold" data-name="{N['chk']}"><div class="wrap" style="display:grid;gap:12px">
@@ -465,6 +509,7 @@ def main():
     for i, p in enumerate(POSTS):
         write(f'/n/{i+1:02d}/', redirect(f"/notes/{p['slug']}/", p['id']))
         write(f'/a/{i+1:02d}/', redirect(f"/ar/notes/{p['slug']}/", p['id']))
+    write('/library/latest.json', latest_feed())
     write('/404.html', notfound())
     # sitemap
     urls = []

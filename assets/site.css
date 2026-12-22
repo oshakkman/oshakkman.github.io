@@ -486,3 +486,17 @@ html,main{overflow-x:clip}
 .prin.p4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:900px){.case .cgrid{grid-template-columns:1fr}.pidx{grid-template-columns:1fr 1fr}.prin.p4{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.pidx,.prin.p4{grid-template-columns:1fr}}
+/* home (generated): library track and work tiles */
+.htrack{display:grid;grid-auto-flow:column;grid-auto-columns:min(80vw,330px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.htrack>*{scroll-snap-align:start}
+.htrack>[hidden]{display:none}
+.wgrid2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.wt2{display:grid;gap:12px;align-content:space-between;min-height:240px;padding:24px;background:var(--bg);color:var(--fg);text-decoration:none}
+.wt2:hover{background:var(--card)}
+.wt2 h3{font:600 clamp(22px,2.2vw,30px)/1 var(--h);letter-spacing:-.03em;word-break:break-word}
+.wt2 p{font-size:15px}
+@media(max-width:1000px){.wgrid2{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.wgrid2{grid-template-columns:1fr}.wt2{min-height:0}}
+#week .wrap{display:block;min-width:0}
+.htrack{width:100%;max-width:100%;min-width:0}
+.wt2 .tag{justify-self:start}

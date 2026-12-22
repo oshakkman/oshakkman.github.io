@@ -1,7 +1,8 @@
 """Portfolio page content. EN and AR are written separately, not translated word for word.
 No invented clients or results: every project here exists and every link is real."""
 
-SPACE_DEMO = 'https://claude.ai/artifact/QGiaST7cTvnU51kmC3Qso6'
+SPACE_DEMO = '/space/'
+SPACE_PDF = '/files/space-loyalty-system.pdf'
 RAFIQ = {'en': 'https://oshakkman.github.io/Rafiq-by-OOS/guide/', 'ar': 'https://oshakkman.github.io/Rafiq-by-OOS/guide/ar.html'}
 OSAMA = 'https://osamashakman.net'
 TRASANA = 'https://trasana.netlify.app'
@@ -26,7 +27,7 @@ PF = {
              ('Two taps for staff', 'Phone number, amount paid, confirm. The system applies every rule, so nobody does maths at the counter.'),
              ('Owned, not rented', 'Member data sits in a sheet the owner controls. Nothing to cancel, nothing locked in.')],
      'inside': ['Member pass that installs like an app', 'Staff desk with PIN', 'Invite codes', 'Ranks and boosts', 'Arabic and English'],
-     'links': [('Try the live demo', SPACE_DEMO)],
+     'links': [('Try the live demo', SPACE_DEMO), ('2-page guide (PDF)', SPACE_PDF)],
      'note': 'Shown with a sample shop. The same rules fit any business with regulars: cafés, salons, gyms, clinics.'},
     {'id': 'rafiq', 'tone': 'soft', 'tag': 'App · live', 'wm': 'rafiq', 'sub': 'Your Money Coach',
      'lead': 'A money coach that lives on your phone. It plans the month, puts your debts in order and tells you what you can spend today.',
@@ -74,7 +75,7 @@ PF = {
              ('كبستين للموظف', 'رقم الموبايل، المبلغ، تأكيد. النظام بيطبّق كل القواعد، وما حدا بيحسب على الكاونتر.'),
              ('إلكم، مش إيجار', 'بيانات الأعضاء بشيت صاحب المحل بيتحكّم فيه. ما في إشي تلغوه ولا إشي مقفول عليكم.')],
      'inside': ['بطاقة عضو بتنزل زي التطبيق', 'شاشة موظفين برمز', 'أكواد دعوة', 'رتب ومضاعفات', 'عربي وإنجليزي'],
-     'links': [('جرّبوا النسخة الحيّة', SPACE_DEMO)],
+     'links': [('جرّبوا النسخة الحيّة', SPACE_DEMO + '?lang=ar'), ('دليل من صفحتين (PDF)', SPACE_PDF)],
      'note': 'معروضة على محل تجريبي. نفس القواعد بتزبط لأي بزنس إله زباين دايمين: كافيهات، صالونات، جيمات، عيادات.'},
     {'id': 'rafiq', 'tone': 'soft', 'tag': 'تطبيق · شغّال', 'wm': 'rafiq', 'sub': 'Your Money Coach',
      'lead': 'مدرّب مصاري عايش على موبايلكم. بيخطط الشهر، بيرتّب ديونكم وبيقلكم قديش بتقدروا تصرفوا اليوم.',
