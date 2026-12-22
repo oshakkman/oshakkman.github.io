@@ -208,7 +208,7 @@ def home(lang):
     <div class="btns"><button class="btn" type="submit">{T['send']}</button></div><p class="st" role="status"></p>
   </form>
 </div></section>
-''' + footer(lang)
+''' + '<link rel="stylesheet" href="/assets/sections.css?v=1"><script src="/assets/sections.js?v=1" defer></script>\n' + footer(lang)
 
 def join_form(lang, where):
     T = L[lang]
