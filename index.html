@@ -1,627 +1,193 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" dir="ltr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111214">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OOS — Order of Systems</title>
-<meta name="description" content="OOS, Order of Systems: an Amman-based practice for risk management, operations and governance, digital enablement, and workflow and systems setup. engineering change.">
-<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:type" content="website"><meta property="og:title" content="OOS — Order of Systems"><meta property="og:description" content="Structure brought to scattered work. engineering change."><meta property="og:image" content="/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="OOS — Order of Systems. Practical systems for growing businesses in Jordan and the region. One useful system every week, free. engineering change.">
+<link rel="canonical" href="https://oshakkman.github.io/">
+<link rel="alternate" hreflang="en" href="https://oshakkman.github.io/"><link rel="alternate" hreflang="ar" href="https://oshakkman.github.io/ar/">
+<meta property="og:type" content="website"><meta property="og:title" content="OOS — Order of Systems"><meta property="og:description" content="OOS — Order of Systems. Practical systems for growing businesses in Jordan and the region. One useful system every week, free. engineering change.">
+<meta property="og:url" content="https://oshakkman.github.io/"><meta property="og:image" content="https://oshakkman.github.io/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;800&family=Readex+Pro:wght@400;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE: calm, plain, confident. Short lines, one idea each.
-   IDEA: a business moving from one person's memory to one connected system.
-   PICTURE: a live trace of nodes — hub-dependent, then routed, ordered and handed over.
-   COLOUR+TYPE: OOS brand tokens only (Ink, White, Soft, Ocean, Gold); Unbounded + Readex Pro, set small and quiet.
-   LAYOUT: full-bleed bands that change ground on scroll; pinned scenes for the story beats. */
-:root{color-scheme:light dark;--ink:#111214;--white:#FFFFFF;--soft:#F4F2ED;--ocean:#1A7AA3;--gold:#E2A811;--err:#8b1d12}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:0}
-body{margin:0;--bg:var(--soft);--fg:var(--ink);--mut:#4f5357;--ac:var(--ocean);--dot:var(--gold);--ln:17,18,20;--fld:rgba(17,18,20,.06);background:var(--bg);color:var(--fg);font:17px/1.6 "Readex Pro",system-ui,sans-serif;overflow-x:clip;transition:background-color .7s ease,color .7s ease}
-body[data-tone=white]{--bg:var(--white)}
-body[data-tone=ink],body[data-dark]{--bg:var(--ink);--fg:var(--white);--mut:#a7abb0;--ac:var(--gold);--dot:var(--gold);--ln:255,255,255;--fld:rgba(255,255,255,.08);--err:#ff9b8a}
-body[data-dark][data-tone=soft],body[data-dark][data-tone=white]{--bg:#17191b;--fg:var(--soft);--ac:#5fb3d9}
-body[data-tone=gold]{--bg:var(--gold);--fg:var(--ink);--mut:#3b3218;--ac:var(--ink);--dot:var(--ink);--ln:17,18,20;--fld:rgba(255,255,255,.42);--err:#5c0f07}
-h1,h2,h3,.disp{font-family:Unbounded,"Readex Pro",sans-serif;font-weight:700;line-height:1.06;text-wrap:balance;margin:0;letter-spacing:-.01em}
-.d{font-style:normal;color:var(--dot);transition:color .7s}
-p{margin:0}.mut{color:var(--mut)}a{color:inherit}
-[lang=ar]{font-family:Alexandria,"Readex Pro",sans-serif;letter-spacing:0}
-:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:6px}
-.sk{position:absolute;left:12px;top:-60px;z-index:40;background:var(--ink);color:var(--white);padding:10px 16px;border-radius:999px}.sk:focus{top:12px}
-.band{position:relative;z-index:1;padding:clamp(80px,10vw,140px) max(6vw,20px);max-width:1320px;margin:0 auto}
-.pin{position:relative;z-index:1}.stage{position:sticky;top:0;height:100svh;max-width:1320px;margin:0 auto;padding:96px max(6vw,20px) 48px}
-.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--fg);background:var(--fg);color:var(--bg);font:600 16px "Readex Pro",sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s,background-color .7s,color .7s,opacity .25s}
-.btn::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--dot);transition:transform .3s}
-.btn:hover{transform:translateY(-2px)}.btn:hover::after{transform:scale(1.6)}.btn:disabled{opacity:.6;cursor:progress;transform:none}
-.btn.ghost{background:transparent;color:var(--fg)}
-.lk{background:none;border:0;padding:6px 2px;font:inherit;color:inherit;cursor:pointer;text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 2px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .3s}
-.lk:hover,.lk[aria-current=true]{background-size:100% 2px}
-.pill{display:inline-flex;align-items:center;min-height:32px;padding:0 13px;border-radius:999px;border:1.5px solid currentColor;font-size:14px}
-.js .rv{opacity:0;transform:translateY(22px);filter:blur(6px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1),filter .9s ease}
-.js .rv.in{opacity:1;transform:none;filter:none}
-/* neo-brutalist layer */
-.btn{border-radius:12px;box-shadow:4px 4px 0 0 var(--shd,var(--dot));transition:transform .15s,box-shadow .15s,background-color .7s,color .7s,opacity .25s}
-.btn:hover{transform:translate(2px,2px);box-shadow:0 0 0 0 var(--shd,var(--dot))}.btn:active{transform:translate(4px,4px);box-shadow:none}
-.btn.gp{border-color:var(--ink);--shd:var(--fg)}
-body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.03;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&family=Readex+Pro:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=5">
+<script>document.documentElement.classList.add('js')</script>
+<script src="/config.js?v=5"></script>
 </head>
-<body data-tone="ink">
-<a class="sk" href="#start">Skip to the contact form</a>
-<canvas id="cv" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none"></canvas>
-
-<style>
-.top{position:fixed;inset:0 0 auto;z-index:20;background:var(--bg);transition:background-color .7s}
-.top .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(4vw,16px)}
-.top img{height:26px;width:auto;display:block}.lw{display:none!important}
-body[data-tone=ink] .lw,body[data-dark]:not([data-tone=gold]) .lw{display:block!important}
-body[data-tone=ink] .lb,body[data-dark]:not([data-tone=gold]) .lb{display:none!important}
-.top nav{display:flex;align-items:center;gap:clamp(10px,2vw,26px);font-size:15px}
-.top .btn{min-height:44px;padding:0 18px;font-size:15px}
-.prog{height:2px;background:var(--ac);transform-origin:left;transform:scaleX(0)}
-.top{transition:background-color .5s,box-shadow .5s}
-.top.clear{background:transparent;box-shadow:none}
-.top:not(.clear){background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:saturate(1.4) blur(22px);-webkit-backdrop-filter:saturate(1.4) blur(22px);box-shadow:0 1px 0 rgba(var(--ln),.1)}
-.top .bar{transition:margin .4s,padding .4s,border-color .4s,background-color .7s;border:2px solid transparent;border-radius:12px}
-.top:not(.clear) .bar{padding:10px max(4vw,16px)}
-.top:not(.clear) .prog{margin:0;height:1.5px}.top.clear .prog{opacity:0}
-.top .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
-.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
-.brand span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-.top .mid{display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);font-size:15px;font-weight:500}
-.top .mid .lk,.top .rt .hw{color:var(--mut)}.top .mid .lk:hover,.top .rt .hw:hover{color:var(--fg)}
-.top .rt{display:flex;justify-content:flex-end;align-items:center;gap:18px;font-size:15px}
-.dd{position:relative}.ddb{display:inline-flex;align-items:center;gap:4px}.ddb svg{width:12px;height:12px;transition:rotate .3s}
-.ddb[aria-expanded=true] svg{rotate:180deg}
-.ddm{position:absolute;top:calc(100% + 12px);left:50%;translate:-50% 0;min-width:270px;list-style:none;margin:0;padding:8px;border-radius:16px;background:var(--bg);border:1px solid rgba(var(--ln),.12);box-shadow:0 24px 48px -24px rgba(17,18,20,.35);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .25s,visibility .25s}
-.dd:hover .ddm,.dd:focus-within .ddm,.ddb[aria-expanded=true]+.ddm{opacity:1;visibility:visible;transform:none}
-.ddm a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;font-size:14px}.ddm a:hover,.ddm a:focus-visible{background:rgba(var(--ln),.06)}
-.mb{display:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(var(--ln),.3);background:transparent;cursor:pointer;padding:0;place-content:center;gap:5px}
-.mb i{display:block;width:16px;height:1.6px;background:var(--fg);transition:transform .3s}
-.mb[aria-expanded=true] i:first-child{transform:translateY(3.3px) rotate(45deg)}.mb[aria-expanded=true] i:last-child{transform:translateY(-3.3px) rotate(-45deg)}
-.top .mm{display:grid;gap:4px;padding:8px max(4vw,16px) 18px;background:var(--bg);border-bottom:1px solid rgba(var(--ln),.1)}
-.top .mm[hidden]{display:none}.top .mm a{padding:12px 4px;text-decoration:none;font-size:17px;border-bottom:1px solid rgba(var(--ln),.08)}.mm .btn{margin-top:10px;justify-content:center;border-bottom:0}
-@media(max-width:900px){.top .mid,.top .rt .hw,.brand span{display:none}.top .bar{grid-template-columns:1fr auto}}
-@media(max-width:760px){.top .rt .btn{display:none}.mb{display:grid}}
-</style>
-<header class="top clear" id="top">
-  <div class="bar">
-    <a class="brand" href="#hero" aria-label="OOS, Order of Systems, back to top"><img class="lb" src="logo-black.png" alt="OOS" width="96" height="26"><img class="lw" src="logo-white.png" alt="" width="96" height="26"><span>Order of Systems</span></a>
-    <nav class="mid" aria-label="Sections">
-      <div class="dd"><button class="lk ddb" type="button" aria-expanded="false" aria-controls="ddm">Offerings <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-        <ul class="ddm" id="ddm"><li><a href="#places" data-o="0">01 · Risk Management</a></li><li><a href="#places" data-o="1">02 · Operations &amp; Governance</a></li><li><a href="#places" data-o="2">03 · Digital Enablement &amp; Transformation</a></li><li><a href="#places" data-o="3">04 · Workflow &amp; Systems Setup</a></li></ul></div>
-      <a class="lk" href="#portfolio">Portfolio</a>
-    </nav>
-    <div class="rt"><a class="btn gp" href="#start">Let's talk</a><button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mm" aria-label="Open menu"><i></i><i></i></button></div>
-  </div>
-  <nav class="mm" id="mm" aria-label="Menu" hidden><a href="#places">Offerings</a><a href="#portfolio">Portfolio</a><a class="btn gp" href="#start">Let's talk</a></nav>
-  <div class="prog" id="prog"></div>
-</header>
-
-<style>
-.sn{position:fixed;z-index:15;right:max(1.6vw,10px);top:50%;translate:0 -50%;pointer-events:none;font:600 12px "Readex Pro",sans-serif;color:var(--fg);transition:color .7s}
-.sn ol{list-style:none;margin:0;padding:0;display:grid;gap:4px;justify-items:end}
-.sn a{pointer-events:auto;display:flex;align-items:center;gap:10px;min-height:24px;text-decoration:none;color:var(--mut)}
-.sn a span{opacity:0;translate:6px 0;transition:opacity .25s,translate .25s;white-space:nowrap;letter-spacing:.04em}
-.sn a i{display:block;width:14px;height:2px;border-radius:2px;background:currentColor;opacity:.5;transition:width .3s,background-color .3s,opacity .3s}
-.sn a:hover span,.sn a:focus-visible span{opacity:1;translate:0 0}
-.sn a[aria-current=true]{color:var(--fg)}.sn a[aria-current=true] i{width:30px;background:var(--dot);opacity:1}
-.cur{position:fixed;z-index:15;right:max(1.6vw,12px);bottom:16px;display:flex;align-items:center;gap:8px;padding:7px 12px;border:2px solid var(--fg);border-radius:999px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:600 12px "Readex Pro",sans-serif;color:var(--fg);transition:color .7s,border-color .7s}
-.cur b{font:700 12px Unbounded,sans-serif}
-.band{min-height:100svh;align-content:center;padding-block:clamp(84px,11svh,120px) clamp(40px,6svh,72px)}
-.rsnd em{font-style:normal}
-.js:not(.rm) .band{transform:perspective(1600px) translateY(calc((1 - var(--e,1))*72px)) rotateX(calc((1 - var(--e,1))*8deg - var(--l,0)*5deg)) scale(calc(1 - (1 - var(--e,1))*.05 - var(--l,0)*.05));opacity:calc(1 - (1 - var(--e,1))*.75 - var(--l,0)*.55);transform-origin:50% 40%;will-change:transform,opacity}
-@media(max-width:900px){.sn{display:none}
- .cur{right:12px;bottom:14px}
- }
-</style>
-<nav class="sn" id="sn" aria-label="Page sections"><ol id="snl"></ol></nav><p class="cur" id="cur" aria-hidden="true"><b id="snN">01</b><span class="mut" id="snOf">/ 05</span><span id="snT">Order of Systems</span></p>
-
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top dark" id="top"><div class="wrap bar">
+  <a class="brand" href="/" aria-label="OOS — Order of Systems"><img src="/logo-white.png" alt="" width="30" height="30"><span>OOS<i class="d">.</i></span></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
+  <nav class="nav" id="nav">
+    <a href="/library/">Library</a><a href="/tools/">Tools</a><a href="/#offerings">Offerings</a>
+    <a class="lang" href="/ar/" lang="ar" data-lang="ar">عربي</a>
+    <a class="cta" href="/#talk">Let's talk</a>
+  </nav>
+</div></header>
 <main id="main">
-<style>
-.hero{position:relative;z-index:1;height:260svh}
-.hero .hstg{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;color:var(--soft)}
-.hero .fld{position:absolute;inset:0;transform:scale(calc(1.14 - .14*var(--o,0)));transform-origin:50% 55%}
-.field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.field .lines{opacity:.72}
-.field path{fill:none;stroke-width:1.4;vector-effect:non-scaling-stroke}
-.field .lines path{stroke:rgba(244,242,237,.13)}
-.field .lines path:nth-child(3n){stroke:rgba(244,242,237,.24)}
-.w{animation:drift var(--d) ease-in-out var(--o) infinite alternate;transform-box:view-box}
-.w:nth-child(odd){animation-direction:alternate-reverse}
-@keyframes drift{from{transform:translate(-3%,-7px)}to{transform:translate(3%,7px)}}
-.ridge path{stroke:var(--gold);stroke-width:1.9}
-.ridge circle{fill:var(--gold)}
-.hero .wash{position:absolute;inset:0;background:var(--ocean);mix-blend-mode:overlay;opacity:calc(.1*var(--o,0))}
-.pnl{position:absolute;top:0;bottom:0;width:51%;background:var(--ink);z-index:2}
-.pnl.l{left:0;transform:translateX(calc(-102% * var(--p,0)));border-right:1px solid rgba(244,242,237,.13)}
-.pnl.r{right:0;transform:translateX(calc(102% * var(--p,0)));border-left:1px solid rgba(244,242,237,.13)}
-.adot{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;z-index:3}
-.adot.g{background:var(--gold);box-shadow:0 0 14px rgba(226,168,17,.8);transform:translate(calc(-42vw*var(--p,0)),calc(-36svh*var(--p,0) + 64px))}
-.adot.o{background:#5fb3d9;box-shadow:0 0 14px rgba(95,179,217,.8);transform:translate(calc(42vw*var(--p,0)),calc(36svh*var(--p,0) + 64px))}
-.ttl{position:absolute;inset:0;z-index:4;display:grid;place-items:center;pointer-events:none}
-.wm{display:flex;align-items:baseline;justify-content:center;white-space:nowrap;margin:0;font:700 clamp(56px,17vw,176px)/1 Unbounded,sans-serif;color:var(--soft);letter-spacing:calc(.01em - .02em*var(--t,0));transform:translateY(calc(-19svh*var(--c,0))) scale(calc((1 + (var(--fit,.4) - 1)*var(--x,0)) * (1 + .05*var(--t,0))))}
-.wm .tl{display:inline-block;overflow:hidden;font-size:calc(.3em + .7em*var(--x,0));font-weight:700;color:var(--soft);max-width:calc(var(--mw) * var(--x,0));vertical-align:baseline;padding-bottom:.12em;margin-bottom:-.12em}
-.wm>*{flex:none}.wm .mo{display:inline-grid}.wm .mo>span{grid-area:1/1;text-align:center}.wm .mo .U{opacity:calc(1 - var(--m,0));transform:translateY(calc(-.12em*var(--m,0)))}.wm .mo .L{opacity:var(--m,0);transform:translateY(calc(.12em*(1 - var(--m,0))))}
-.wm.measure .tl{font-size:1em;max-width:none;margin-inline-end:.32em}.wm.measure .tl:last-of-type{margin-inline-end:.02em}.wm.measure .mo .U{visibility:hidden}
-.wm .tl b{display:inline-block;font-weight:inherit;opacity:var(--a,0);transform:translateY(calc(.45em*(1 - var(--a,0))));filter:blur(calc(6px*(1 - var(--a,0))))}
-.wm .tl{margin-inline-end:calc(.32em*var(--x,0))}.wm .tl:last-of-type{margin-inline-end:.02em}
-.wm i{font-style:normal;color:var(--gold)}
-.meta{position:absolute;z-index:5;font:600 10.5px "Readex Pro",sans-serif;letter-spacing:.15em;text-transform:uppercase;color:rgba(244,242,237,.62)}
-.meta.tl1{top:84px;left:max(4vw,16px)}.meta.tr1{top:84px;right:max(4vw,16px);text-align:right}
-.meta.bl1{bottom:24px;left:max(4vw,16px);opacity:calc(1 - 2*var(--p,0))}
-.aft{position:absolute;left:0;right:0;top:calc(50% - 9svh);z-index:5;display:grid;justify-items:center;gap:22px;padding:0 20px;text-align:center;opacity:var(--c,0);transform:translateY(calc(24px*(1 - var(--c,0))));pointer-events:none}
-.aft.on{pointer-events:auto}
-.aft{gap:22px}
-.dict{width:min(100%,440px);display:grid;gap:12px;padding:14px 0 16px;border-block:1px solid rgba(244,242,237,.16);text-align:start}
-.dict .pos{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;font-size:12.5px;color:rgba(244,242,237,.6)}
-.dict .ipa{letter-spacing:.02em}
-.dict em{font-style:italic;color:var(--gold)}
-.dict .arn{margin-inline-start:auto;font:500 15px/1.2 Alexandria,sans-serif;color:var(--soft)}
-.dict ol{list-style:none;margin:0;padding:0;display:grid;gap:7px;counter-reset:d}
-.dict li{--v:clamp(0,calc(var(--c,0)*4 - var(--i)),1);display:grid;grid-template-columns:22px minmax(0,1fr);font-size:14px;line-height:1.5;color:#d9d5cc;opacity:var(--v);translate:0 calc(6px*(1 - var(--v)));counter-increment:d}
-.dict li::before{content:counter(d);font:500 10.5px/2.1 Unbounded,sans-serif;color:var(--gold)}
-.aft .slg{display:grid;gap:6px;margin:0;font:500 clamp(17px,1.6vw,21px)/1.2 Unbounded,sans-serif;color:var(--soft);letter-spacing:-.01em}
-.aft .slg b{font-weight:inherit}.aft .slg span{font:400 13px/1.4 "Readex Pro",sans-serif;color:rgba(244,242,237,.62);letter-spacing:.06em}
-.aft .slg i{font-style:normal;color:var(--gold)}
-.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
-.btn.gp{background:var(--gold);border-color:var(--gold);color:var(--ink)}
-.btn.gp::after{background:var(--ink)}
-.btn.gp:hover{background:#c9940c;border-color:#c9940c}
-.ghost2{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;border:2px solid var(--soft);color:var(--soft);text-decoration:none;font:600 16px "Readex Pro",sans-serif;box-shadow:4px 4px 0 0 var(--gold);transition:transform .15s,box-shadow .15s}
-.ghost2:active{transform:translate(4px,4px);box-shadow:none}
-.ghost2:hover{transform:translate(2px,2px);box-shadow:0 0 0 0 var(--gold)}
-.ghost2 svg{width:16px;height:16px}
-.strip{position:absolute;left:0;right:0;bottom:0;z-index:5;border-top:1px solid rgba(244,242,237,.13);padding:18px max(4vw,16px) 22px;display:grid;justify-items:center;gap:12px;opacity:var(--c,0)}
-.strip p{font:600 10.5px "Readex Pro",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:rgba(244,242,237,.55)}
-.strip ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px clamp(20px,4vw,52px)}
-.strip a{display:inline-flex;align-items:center;gap:9px;font:700 14px Unbounded,sans-serif;text-decoration:none;color:rgba(244,242,237,.62)}
-.strip a:hover{color:var(--soft)}
-.strip svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
-@media(max-width:760px){.meta.tl1,.meta.tr1,.hero .strip{display:none}.aft{top:calc(50% - 10svh)}.ctas{flex-direction:column;width:100%;max-width:360px}.ctas a{justify-content:center}.strip a{font-size:12px}.strip{padding-bottom:16px}}
-.rm .hero{height:auto}.rm .hero .hstg{position:relative}
-</style>
-<section class="hero" id="hero" data-tone="ink" data-f="0" data-name="Order of Systems" aria-labelledby="hT">
-  <div class="hstg" id="hstg">
-    <div class="pnl l" aria-hidden="true"></div><div class="pnl r" aria-hidden="true"></div>
-    <span class="adot g" aria-hidden="true"></span><span class="adot o" aria-hidden="true"></span>
-    <div class="ttl"><h1 class="wm" id="hT" aria-label="OOS: Order of Systems"><span aria-hidden="true">O</span><span class="tl" aria-hidden="true"><b>r</b><b>d</b><b>e</b><b>r</b></span><span class="mo" aria-hidden="true"><span class="U">O</span><span class="L">o</span></span><span class="tl" aria-hidden="true"><b>f</b></span><span aria-hidden="true">S</span><span class="tl" aria-hidden="true"><b>y</b><b>s</b><b>t</b><b>e</b><b>m</b><b>s</b></span><i aria-hidden="true">.</i></h1></div>
-    <p class="meta tl1">Amman · Jordan</p><p class="meta tr1"><span style="text-transform:none;letter-spacing:.04em">engineering change</span> · Digital Clarity</p><p class="meta bl1" aria-hidden="true">Scroll to open</p>
-    <div class="aft" id="aft">
-      <div class="dict">
-        <p class="pos"><span class="ipa">/ˈɔːr·dər əv ˈsɪs·təmz/</span><em>noun</em><span class="arn" lang="ar" dir="rtl">ترتيب الأنظمة</span></p>
-        <ol>
-          <li style="--i:1">Structure brought to scattered work.</li>
-          <li style="--i:2">The right foundations, in the right sequence.</li>
-          <li style="--i:3">Every part connected, with engineering precision.</li>
-        </ol>
-      </div>
-      <p class="slg"><b>engineering change<i>.</i></b><span>Digital clarity, by design.</span></p>
-      <div class="ctas"><a class="ghost2" href="#places">View offerings <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-    </div>
 
+<section class="hero t-ink"><div class="dots" aria-hidden="true"><i class="" style="top:0.0%;left:0.0%"></i><i class="" style="top:0.0%;left:25.0%"></i><i class="" style="top:0.0%;left:50.0%"></i><i class="" style="top:0.0%;left:75.0%"></i><i class="" style="top:12.5%;left:12.5%"></i><i class="" style="top:12.5%;left:37.5%"></i><i class="" style="top:12.5%;left:62.5%"></i><i class="" style="top:12.5%;left:87.5%"></i><i class="" style="top:25.0%;left:0.0%"></i><i class="" style="top:25.0%;left:25.0%"></i><i class="" style="top:25.0%;left:50.0%"></i><i class="" style="top:25.0%;left:75.0%"></i><i class="" style="top:37.5%;left:12.5%"></i><i class="" style="top:37.5%;left:37.5%"></i><i class="" style="top:37.5%;left:62.5%"></i><i class="" style="top:37.5%;left:87.5%"></i><i class="" style="top:50.0%;left:0.0%"></i><i class="" style="top:50.0%;left:25.0%"></i><i class="" style="top:50.0%;left:50.0%"></i><i class="" style="top:50.0%;left:75.0%"></i><i class="" style="top:62.5%;left:12.5%"></i><i class="" style="top:62.5%;left:37.5%"></i><i class="" style="top:62.5%;left:62.5%"></i><i class="" style="top:62.5%;left:87.5%"></i><i class="" style="top:75.0%;left:0.0%"></i><i class="" style="top:75.0%;left:25.0%"></i><i class="" style="top:75.0%;left:50.0%"></i><i class="" style="top:75.0%;left:75.0%"></i><i class="" style="top:87.5%;left:12.5%"></i><i class="" style="top:87.5%;left:37.5%"></i><i class="" style="top:87.5%;left:62.5%"></i><i class="" style="top:87.5%;left:87.5%"></i></div><div class="wrap">
+  <p class="kick">Amman · Jordan</p>
+  <h1 style="margin-top:22px" lang="en" dir="ltr">Order of Systems<i class="d">.</i></h1>
+  <div class="def"><span class="ph ltr">/ˈɔːr·dər əv ˈsɪs·təmz/ noun</span><span class="ar" lang="ar">ترتيب الأنظمة</span><p>Structure brought to scattered work. The right foundations, in the right sequence. Every part connected, with engineering precision.</p></div>
+  <p class="slg"><b class="ltr" lang="en">engineering change<i class="d">.</i></b><span>Digital clarity, by design.</span></p>
+  <div class="btns"><a class="btn gold arrow" href="/tools/systems-check/">Take the 2-minute systems check </a><a class="btn line" href="/library/">Read the library</a></div>
+</div></section>
+
+<section class="sec t-soft" id="week"><div class="wrap">
+  <div class="row hd" style="max-width:none"><div style="display:grid;gap:14px;max-width:720px"><p class="kick">This week</p><h2>One useful system, every week<i class="d">.</i></h2><p>Short, practical notes you can use the same day. Every post we share has a full version here, with the checklist ready to tick.</p></div>
+  <a class="btn line arrow" href="/library/">All notes </a></div>
+  <p class="soon" data-prestart hidden>The weekly notes start on <b data-startdate></b>. Until then, start with the basics below.</p>
+  <div class="grid g3" data-latest="4" style="margin-top:22px"><a class="card feat" href="/notes/order-of-systems/" data-i="0" data-series="s101" data-starter>
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Systems 101</span><span>No. 01</span><span data-date></span></div>
+  <h3>Order of Systems<i class="d">.</i></h3><p class="lead">When the work runs the same way every day, whoever is in the room.</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><p>When the work runs the same way every day, whoever is in the room.</p></div></a><a class="card feat" href="/notes/bus-test/" data-i="1" data-series="s101">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Systems 101</span><span>No. 02</span><span data-date></span></div>
+  <h3>Could your business survive a week without you?</h3><p class="lead">The bus test, in 4 slides.</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><ul><li>The bus test.</li><li>Clients only call one person.</li><li>Payments wait for one signature.</li><li>Nobody else knows the passwords.</li></ul></div></a><a class="card feat" href="/notes/three-excuses/" data-i="2" data-series="say">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">We all say it</span><span>No. 03</span><span data-date></span></div>
+  <h3>Three phrases that quietly cost us money<i class="d">.</i></h3><p class="lead">Said in every office in Amman.</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><ul><li>Say this instead.</li></ul></div></a><a class="card feat" href="/notes/def-sop/" data-i="3" data-series="s101" data-starter>
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Systems 101</span><span>No. 04</span><span data-date></span></div>
+  <h3>SOP<i class="d">.</i></h3><p class="lead">The way we do it here, written down so anyone can do it.</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><p>The way we do it here, written down so anyone can do it.</p></div></a><a class="card feat" href="/notes/first-sop-20-min/" data-i="4" data-series="steal">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Steal this</span><span>No. 05</span><span data-date></span></div>
+  <h3>Write your first SOP in 20 minutes<i class="d">.</i></h3><p class="lead">No templates. No software.</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><ul><li>Pick one weekly task.</li><li>Record yourself doing it.</li><li>Turn it into verbs.</li><li>Test it on someone new.</li></ul></div></a><a class="card feat" href="/notes/whatsapp-is-not-a-system/" data-i="5" data-series="note">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Field notes</span><span>No. 06</span><span data-date></span></div>
+  <h3>The WhatsApp group is not a system<i class="d">.</i></h3><p class="lead">Keep the chat. Move the work.</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><ul><li>Decisions get buried in 400 messages.</li><li>Nobody knows who owns the task.</li><li>Files live in someone’s phone.</li><li>What WhatsApp is good for.</li></ul></div></a><a class="card feat" href="/notes/poll-away-a-week/" data-i="6" data-series="ask">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Ask OOS</span><span>No. 07</span><span data-date></span></div>
+  <h3>You’re away for a week. What breaks first?</h3><p class="lead"></p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><p>Comment A, B, C or D.</p></div></a><a class="card feat" href="/notes/decision-map/" data-i="7" data-series="steal">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Steal this</span><span>No. 08</span><span data-date></span></div>
+  <h3>Who decides what? A one-page map<i class="d">.</i></h3><p class="lead">Stop being the bottleneck.</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><ul><li>Three roles. That’s all.</li><li>List 10 decisions you make often.</li><li>Give each one a single decider.</li><li>Share the page. Stick to it.</li></ul></div></a><a class="card feat" href="/notes/def-risk/" data-i="8" data-series="s101" data-starter>
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Systems 101</span><span>No. 09</span><span data-date></span></div>
+  <h3>Risk<i class="d">.</i></h3><p class="lead">Anything that could cost you money, time or trust, before it happens.</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><p>Anything that could cost you money, time or trust, before it happens.</p></div></a><a class="card feat" href="/notes/risk-list-15-min/" data-i="9" data-series="steal">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Steal this</span><span>No. 10</span><span data-date></span></div>
+  <h3>A risk list in 15 minutes<i class="d">.</i></h3><p class="lead">Two numbers. One action.</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><ul><li>List 10 things that could go wrong.</li><li>Score each one.</li><li>Top three get an owner.</li></ul></div></a><a class="card feat" href="/notes/outgrown-spreadsheet/" data-i="10" data-series="note">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Field notes</span><span>No. 11</span><span data-date></span></div>
+  <h3>Five signs you’ve outgrown your spreadsheet<i class="d">.</i></h3><p class="lead">Number 4 is the expensive one.</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><ul><li>Three versions, and nobody knows which is right.</li><li>You copy and paste the same data every week.</li><li>People stop trusting the numbers.</li><li>Only one person understands the formulas.</li></ul></div></a><a class="card feat" href="/notes/only-in-your-head/" data-i="11" data-series="note">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Field notes</span><span>No. 12</span><span data-date></span></div>
+  <h3>If it’s only in your head, it’s not a process<i class="d">.</i></h3><p class="lead"></p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><p>It’s a risk with your name on it.</p></div></a><a class="card feat" href="/notes/handover-checklist/" data-i="12" data-series="steal">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Steal this</span><span>No. 13</span><span data-date></span></div>
+  <h3>The handover checklist, before anyone takes leave<i class="d">.</i></h3><p class="lead">So the holiday is actually a holiday.</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><ul><li>Open tasks and where each one stands.</li><li>What is due in the next two weeks.</li><li>Who covers what, by name.</li><li>Client contacts and the last message sent.</li></ul></div></a><a class="card feat" href="/notes/approvals-without-chasing/" data-i="13" data-series="steal">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Steal this</span><span>No. 14</span><span data-date></span></div>
+  <h3>Approvals without chasing anyone<i class="d">.</i></h3><p class="lead">Five rules. One page.</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><ul><li>Set a limit.</li><li>One place to ask.</li><li>A deadline and a default.</li><li>Log every decision.</li></ul></div></a><a class="card feat" href="/notes/def-digital-enablement/" data-i="14" data-series="s101" data-starter>
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Systems 101</span><span>No. 15</span><span data-date></span></div>
+  <h3>Digital enablement<i class="d">.</i></h3><p class="lead">Giving your team the right tools, and the habits to actually use them.</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><p>Giving your team the right tools, and the habits to actually use them.</p></div></a><a class="card feat" href="/notes/why-new-tools-fail/" data-i="15" data-series="note">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Field notes</span><span>No. 16</span><span data-date></span></div>
+  <h3>Why new tools fail, and how to make them stick<i class="d">.</i></h3><p class="lead">Before you pay for another app.</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><ul><li>The tool came before the process.</li><li>Nobody owns it.</li><li>Too many features on day one.</li><li>The old way is still allowed.</li></ul></div></a><a class="card feat" href="/notes/one-source-of-truth/" data-i="16" data-series="s101">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Systems 101</span><span>No. 17</span><span data-date></span></div>
+  <h3>One source of truth<i class="d">.</i></h3><p class="lead">The rule that ends half your arguments.</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><ul><li>What it means.</li><li>One client list.</li><li>One price list.</li><li>One task board.</li></ul></div></a><a class="card feat" href="/notes/poll-two-weeks/" data-i="17" data-series="ask">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Ask OOS</span><span>No. 18</span><span data-date></span></div>
+  <h3>Could your business run two weeks without you?</h3><p class="lead"></p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><p>Comment your answer. No shame in “not yet”.</p></div></a><a class="card feat" href="/notes/five-numbers-monthly/" data-i="18" data-series="steal">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Steal this</span><span>No. 19</span><span data-date></span></div>
+  <h3>The one-page monthly report: five numbers<i class="d">.</i></h3><p class="lead">Ten minutes, first Sunday of the month.</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><ul><li>How to use it.</li></ul></div></a><a class="card feat" href="/notes/meetings-that-decide/" data-i="19" data-series="steal">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Steal this</span><span>No. 20</span><span data-date></span></div>
+  <h3>Meetings that end with decisions<i class="d">.</i></h3><p class="lead">Before. During. After.</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><ul><li>Before: write the agenda as questions.</li><li>During: owner and date for everything.</li><li>After: three lines, one place.</li></ul></div></a><a class="card feat" href="/notes/hustle-doesnt-scale/" data-i="20" data-series="note">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Field notes</span><span>No. 21</span><span data-date></span></div>
+  <h3>Hustle doesn’t scale. Systems do<i class="d">.</i></h3><p class="lead"></p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><p>Work hard on the work once. Then let the system repeat it.</p></div></a><a class="card feat" href="/notes/onboard-in-five-days/" data-i="21" data-series="steal">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Steal this</span><span>No. 22</span><span data-date></span></div>
+  <h3>Onboard a new hire in five days, without you<i class="d">.</i></h3><p class="lead">Day by day.</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><ul><li>The secret is day 5.</li></ul></div></a><a class="card feat" href="/notes/five-money-leaks/" data-i="22" data-series="note">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Field notes</span><span>No. 23</span><span data-date></span></div>
+  <h3>Five places money quietly leaves a small business<i class="d">.</i></h3><p class="lead">None of them feel urgent. All of them add up.</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><ul><li>Invoices nobody chases.</li><li>Subscriptions nobody uses.</li><li>Discounts with no rule.</li><li>Rework from unclear orders.</li></ul></div></a><a class="card feat" href="/notes/def-workflow/" data-i="23" data-series="s101" data-starter>
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Systems 101</span><span>No. 24</span><span data-date></span></div>
+  <h3>Workflow<i class="d">.</i></h3><p class="lead">The path work takes from request to done, with nobody asking “where is it?”</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><p>The path work takes from request to done, with nobody asking “where is it?”</p></div></a><a class="card feat" href="/notes/map-a-workflow/" data-i="24" data-series="steal">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Steal this</span><span>No. 25</span><span data-date></span></div>
+  <h3>Map one workflow on a napkin<i class="d">.</i></h3><p class="lead">Ten minutes. One pen.</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><ul><li>Start: what triggers it?</li><li>Steps: who does what, in order.</li><li>Handoffs: where it changes hands.</li><li>Done: what does finished look like?</li></ul></div></a><a class="card feat" href="/notes/built-rafiq/" data-i="25" data-series="built">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Built by OOS</span><span>No. 26</span><span data-date></span></div>
+  <h3>Salary gone by the 20th? We built a fix<i class="d">.</i></h3><p class="lead">RAFIQ. Free. Private. On any phone.</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><ul><li>You enter what you have and what you owe.</li><li>Bills and debts due before payday are set aside.</li><li>What is left is split across the days.</li><li>Servers that see your numbers.</li></ul></div></a><a class="card feat" href="/notes/built-reading-space/" data-i="26" data-series="built">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Built by OOS</span><span>No. 27</span><span data-date></span></div>
+  <h3>A reading space, built to read well on any screen<i class="d">.</i></h3><p class="lead">osamashakman.net</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><p>osamashakman.net</p></div></a><a class="card feat" href="/notes/fix-before-you-hire/" data-i="27" data-series="note">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Field notes</span><span>No. 28</span><span data-date></span></div>
+  <h3>Before you hire, fix the process<i class="d">.</i></h3><p class="lead">Hiring into chaos multiplies chaos.</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><ul><li>Is the job written down?</li><li>Do we know what good looks like?</li><li>Are the tools and access ready?</li><li>Who trains them, and when?</li></ul></div></a><a class="card feat" href="/notes/ask-what-next/" data-i="28" data-series="ask">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Ask OOS</span><span>No. 29</span><span data-date></span></div>
+  <h3>What should we break down next?</h3><p class="lead"></p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><p>Comment one word. The top answer is next week’s post.</p></div></a><a class="card feat" href="/notes/our-principles/" data-i="29" data-series="note">
+  <div style="display:grid;gap:14px"><div class="meta"><span class="tag">Field notes</span><span>No. 30</span><span data-date></span></div>
+  <h3>Five principles we work by<i class="d">.</i></h3><p class="lead">Steal them for your team.</p><span class="go arrow">Read the note </span></div>
+  <div class="mini"><ul><li>Simple beats clever.</li><li>Write it down.</li><li>One owner per thing.</li><li>Small steps, every week.</li></ul></div></a></div>
+</div></section>
+
+<section class="sec t-gold" id="check"><div class="wrap" style="display:grid;gap:12px">
+  <p class="kick">Systems check</p><h2 class="big-q">Could your business run two weeks without you?</h2>
+  <div class="scale" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <p style="font-size:clamp(17px,1.5vw,20px);max-width:56ch">Ten yes-or-no questions. Two minutes. You get a score out of 10, your weakest area, and the free checklists that fix it first.</p>
+  <div class="btns" style="margin-top:18px"><a class="btn arrow" href="/tools/systems-check/">Start the check </a><a class="btn line" href="/tools/risk-list/">Risk list</a></div>
+</div></section>
+
+<section class="sec t-ink" id="offerings"><div class="wrap">
+  <div class="hd"><p class="kick">Offerings</p><h2>Where we help<i class="d">.</i></h2><p>Diagnose · Govern · Systemise · Sustain. Select one to read when it usually helps.</p></div>
+  <div class="offers"><div class="otabs" role="tablist" aria-label="Offerings"><button class="otab" type="button" role="tab" id="ot0" aria-controls="opan" aria-selected="true" tabindex="0" data-k="0"><span class="n">01</span><span>Risk Management</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="otab" type="button" role="tab" id="ot1" aria-controls="opan" aria-selected="false" tabindex="-1" data-k="1"><span class="n">02</span><span>Operations &amp; Governance</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="otab" type="button" role="tab" id="ot2" aria-controls="opan" aria-selected="false" tabindex="-1" data-k="2"><span class="n">03</span><span>Digital Enablement &amp; Transformation</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="otab" type="button" role="tab" id="ot3" aria-controls="opan" aria-selected="false" tabindex="-1" data-k="3"><span class="n">04</span><span>Workflow &amp; Systems Setup</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="opan" id="opan" role="tabpanel" aria-live="polite"></div></div>
+  <script type="application/json" id="odata">{"o": [{"h": "Risk Management", "lead": "When the same surprises keep coming back, or big decisions rest on gut feeling alone.", "items": ["Where things can go wrong", "How likely each one is, and what it would cost", "Who keeps an eye on what, and how often"], "rel": "A risk list in 15 minutes.", "url": "/notes/risk-list-15-min/"}, {"h": "Operations & Governance", "lead": "When everything waits for one person, and nobody is quite sure who decides what.", "items": ["Roles, approvals and sign-offs", "Policies people can actually follow", "Reporting that shows what is really happening"], "rel": "Who decides what? A one-page map.", "url": "/notes/decision-map/"}, {"h": "Digital Enablement & Transformation", "lead": "When the tools are already there, but the work still runs on paper, spreadsheets and chat threads.", "items": ["Tools that fit how the business works", "Moving the work over, one step at a time", "Helping the team use them day to day"], "rel": "Why new tools fail, and how to make them stick.", "url": "/notes/why-new-tools-fail/"}, {"h": "Workflow & Systems Setup", "lead": "When the same task is done a different way each time, and things get lost at handover.", "items": ["How work flows today, end to end", "Clear steps and checklists", "Simple systems that keep it running"], "rel": "Map one workflow on a napkin.", "url": "/notes/map-a-workflow/"}], "typ": "Typical situation", "look": "What we look at", "sf": "Start free with"}</script>
+</div></section>
+
+<section class="sec t-white" id="portfolio"><div class="wrap">
+  <div class="hd"><p class="kick">Built by OOS</p><h2>Portfolio<i class="d">.</i></h2><p>Selected work, built with the same method.</p></div>
+  <div class="grid g2">
+    <div class="card pf raf"><span class="tag">App</span><h3 class="wm ltr">rafiq<i class="d">.</i></h3><p>Your money coach.</p><a class="btn sm" href="https://oshakkman.github.io/Rafiq-by-OOS/guide/" target="_blank" rel="noopener">Visit RAFIQ ↗</a></div>
+    <div class="card pf osa"><span class="tag">Website</span><h3 class="wm ltr">osamashakman.<wbr>net</h3><p>A digital reading space, made for any screen.</p><a class="btn sm" href="https://osamashakman.net" target="_blank" rel="noopener">Visit the site ↗</a></div>
   </div>
-</section>
+</div></section>
 
-<style>
-.prob{height:175svh}.prob .stage{height:100svh}
-.prob .stage{display:grid;place-items:center}
-.say{display:grid;place-items:center;width:100%}
-.say .ph{grid-area:1/1;margin:0;position:relative;font:500 clamp(30px,5.2vw,76px)/1.3 Alexandria,"Readex Pro",sans-serif;letter-spacing:0;text-align:center;white-space:nowrap;padding:0 .08em;opacity:calc(min(1,var(--in,0)*3)*(1 - var(--out,0))*(1 - .38*var(--st,0)));clip-path:inset(-20% 0 -20% calc(100% * (1 - var(--in,0))));transform:translateY(calc(-.25em*var(--out,0)));color:var(--soft)}
-.say .ph::after{content:"";position:absolute;inset-inline:-3%;top:57%;height:.075em;border-radius:99px;background:var(--gold);transform:scaleX(var(--st,0));transform-origin:right}
-@media(max-width:700px){.say .ph{font-size:clamp(28px,9vw,42px)}}
-.rm .prob{height:auto}.rm .prob .stage{position:static;height:60svh}.rm .say .ph{--in:0}.rm .say h2.ph{--in:1;--st:1}
-</style>
-<section class="pin prob" id="problem" data-tone="ink" data-f="1" data-name="Sound familiar?" aria-labelledby="pk">
-  <div class="stage"><div class="say">
-    <p class="ph" lang="ar" dir="rtl" aria-hidden="true">بتهون.</p>
-    <p class="ph" lang="ar" dir="rtl" aria-hidden="true">خلص، ما عليك.</p>
-    <h2 class="ph" id="pk" lang="ar" dir="rtl" aria-label="مشّيها هالمرة — crossed out">مشّيها هالمرة</h2>
-  </div></div>
-</section>
+<section class="sec tight t-soft"><div class="wrap">
+  <div class="hd"><p class="kick">How we work</p><h2>Five principles<i class="d">.</i></h2></div>
+  <ol class="prin"><li><span class="n">01</span><b>Simple beats clever.</b></li><li><span class="n">02</span><b>Write it down.</b></li><li><span class="n">03</span><b>One owner per thing.</b></li><li><span class="n">04</span><b>Small steps, every week.</b></li><li><span class="n">05</span><b>Systems serve people, not the other way.</b></li></ol>
+</div></section>
 
-
-
-<style>
-.env{display:grid;gap:clamp(28px,4vw,48px)}
-.env .hd p{margin-top:10px;font-size:13px;letter-spacing:.06em}
-.env .hd .hint{font-size:13px;letter-spacing:0;margin-top:4px}
-.ofx{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:start;border-top:1px solid rgba(var(--ln),.16)}
-.otabs{display:grid}
-.otab{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr) 18px;align-items:center;gap:12px;width:100%;padding:20px 0;background:none;border:0;border-bottom:1px solid rgba(var(--ln),.16);color:var(--mut);font:500 clamp(16px,1.5vw,20px)/1.3 Unbounded,sans-serif;letter-spacing:-.01em;text-align:start;cursor:pointer;transition:color .3s,padding .4s cubic-bezier(.2,.7,.2,1)}
-.otab::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:1.5px;background:var(--dot);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.otab:hover,.otab[aria-selected=true]{color:var(--fg)}
-.otab[aria-selected=true]{padding-inline-start:12px}.otab[aria-selected=true]::after{transform:scaleX(1)}
-.otab .n{font:500 11px Unbounded,sans-serif;letter-spacing:.08em;color:var(--dot)}
-.otab svg{width:16px;height:16px;opacity:.35;transition:opacity .3s,transform .4s}
-.otab[aria-selected=true] svg{opacity:1;transform:rotate(90deg)}
-.opan{perspective:1400px;padding-top:28px}
-.ocard{display:grid;gap:18px;padding:clamp(22px,2.6vw,36px);border-radius:22px;background:rgba(var(--ln),.045);border:1px solid rgba(var(--ln),.12);transform-origin:0 50%;animation:oflip .75s cubic-bezier(.2,.7,.2,1)}
-@keyframes oflip{from{opacity:0;transform:rotateY(-16deg) translateX(28px) scale(.97)}}
-.ocard svg.g{width:min(100%,200px);height:auto;aspect-ratio:5/3;overflow:visible}
-.ocard h3{font-size:clamp(22px,2.3vw,30px);font-weight:500}
-.ocard .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
-.ocard .lead{font-size:clamp(16px,1.35vw,18px);line-height:1.6;max-width:46ch}
-.ocard ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.ocard li{display:flex;gap:12px;align-items:baseline;font-size:15px}
-.ocard li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--dot);flex:none;translate:0 -2px}
-@media(max-width:860px){.ofx{grid-template-columns:minmax(0,1fr)}.opan{padding:16px 0 8px}.otab{padding:20px 0}}
-.off{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid rgba(var(--ln),.16)}
-.off li{position:relative;display:grid;align-content:space-between;gap:28px;min-height:230px;padding:24px clamp(16px,2vw,28px) 26px;border-inline-start:1px solid rgba(var(--ln),.16)}
-.off li:first-child{border-inline-start:0;padding-inline-start:0}
-.off li::before{content:"";position:absolute;inset-inline:0;top:-1px;height:1px;background:var(--dot);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.off li:hover::before,.off li:focus-within::before{transform:scaleX(1)}
-.off .n{font:500 11px Unbounded,sans-serif;letter-spacing:.08em;color:var(--dot)}
-.off svg{width:min(100%,150px);height:auto;aspect-ratio:5/3;overflow:visible}
-.off h3{font-size:15px;line-height:1.4;max-width:16ch}
-.g .s{stroke:rgba(var(--ln),.4);stroke-width:1.5;fill:none}.g .n2{fill:var(--bg);stroke:rgba(var(--ln),.65);stroke-width:1.5}.g .a{stroke:var(--dot);stroke-width:2;fill:none}.g .na{fill:var(--dot)}
-.g .mv{fill:var(--dot);offset-rotate:0deg;animation:run 3.2s cubic-bezier(.5,0,.3,1) infinite;animation-play-state:paused}
-.g .sc{stroke:var(--dot);stroke-width:1.5;animation:scan 3.6s ease-in-out infinite alternate;animation-play-state:paused}
-.live .g .mv,.live .g .sc{animation-play-state:running}
-@keyframes run{from{offset-distance:0%}to{offset-distance:100%}}
-@keyframes scan{from{transform:translateX(0)}to{transform:translateX(150px)}}
-@media(max-width:900px){.off{grid-template-columns:repeat(2,minmax(0,1fr))}.off li:nth-child(3){border-inline-start:0;padding-inline-start:0}.off li:nth-child(n+3){border-top:1px solid rgba(var(--ln),.16)}.off li:nth-child(2n){padding-inline-end:0}}
-@media(max-width:560px){.off{grid-template-columns:minmax(0,1fr)}.off li{grid-template-columns:30px minmax(0,1fr) 78px;align-items:center;gap:12px;min-height:0;padding:18px 0!important;border-inline-start:0}.off li+li{border-top:1px solid rgba(var(--ln),.16)}.off svg{grid-column:3;grid-row:1;width:78px}.off h3{max-width:none}}
-</style>
-<section class="band env" id="places" data-tone="ink" data-f="4" data-name="Offerings" aria-labelledby="envT">
-  <div class="hd rv"><h2 id="envT">Offerings<i class="d">.</i></h2><p class="mut">Diagnose · Govern · Systemise · Sustain</p><p class="mut hint">Select an offering to read when it usually helps.</p></div>
-  <div class="ofx rv"><div class="otabs" role="tablist" aria-label="Offerings" id="otabs"></div><div class="opan" id="opan" role="tabpanel" aria-live="polite"></div></div>
-</section>
-
-
-<style>
-.prods{display:grid;gap:clamp(22px,3vw,36px);padding-block:clamp(88px,9vw,120px) clamp(48px,6vw,80px)}
-.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,1.6vw,22px)}
-.pf{position:relative;border-radius:26px;overflow:hidden;padding:clamp(24px,3vw,44px);min-height:min(56svh,480px);display:grid;align-content:space-between;gap:28px}
-.pf .ob{display:grid;gap:12px}
-.pf .btn{background:var(--white);color:var(--ink);border-color:var(--white);box-shadow:none}
-.pf .tg{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.65;margin:0}
-.pf .wmk{font:700 clamp(30px,3.6vw,50px)/1 Unbounded,sans-serif;letter-spacing:-.03em}
-.pf .wmk i{font-style:normal;color:var(--gold)}
-.pf .wmk.sm{font-size:clamp(24px,2.6vw,36px);letter-spacing:-.03em}
-.pf .pl{font:500 clamp(18px,1.8vw,24px)/1.25 Unbounded,sans-serif;letter-spacing:-.01em}
-.pf .pd{font-size:15.5px;line-height:1.6;max-width:42ch;opacity:.82}
-.pln{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:6px}
-.pln .lk{font-weight:600;font-size:14px}
-.raf{background:var(--ink);color:var(--soft)}
-.raf .pfx{display:grid;gap:16px;align-content:center}
-.pdev{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.pdev li{font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid rgba(244,242,237,.22);color:rgba(244,242,237,.8)}
-.raf .btn.gp{box-shadow:none}
-.pvid{position:relative;margin:0;width:clamp(220px,22vw,320px);aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 30px 60px -30px rgba(0,0,0,.8);transform:perspective(1200px) rotateY(-6deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.raf:hover .pvid{transform:perspective(1200px) rotateY(0)}
-.pvid video{width:100%;height:100%;object-fit:cover;display:block}
-.rsnd{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--gold);color:var(--ink);font:600 13px "Readex Pro",sans-serif;cursor:pointer}
-.rsnd .eq{display:flex;align-items:flex-end;gap:2px;height:12px}.rsnd .eq i{width:3px;height:4px;border-radius:2px;background:var(--ink)}
-.rsnd.on .eq i{animation:eqb .9s ease-in-out infinite}.rsnd.on .eq i:nth-child(2){animation-delay:.2s}.rsnd.on .eq i:nth-child(3){animation-delay:.4s}
-@keyframes eqb{50%{height:12px}}
-.osa{background:var(--ocean);color:var(--white)}
-.osa .pg{display:grid;gap:9px;padding:22px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);transform:perspective(1000px) rotateX(8deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.osa:hover .pg{transform:perspective(1000px) rotateX(0)}
-.osa .pg i{display:block;height:6px;border-radius:4px;background:rgba(255,255,255,.55)}
-.osa .pg i:first-child{height:12px;width:55%;background:#fff;margin-bottom:6px}
-.osa .pg i:nth-child(4){width:72%}.osa .pg i:last-child{width:40%}
-.osa .ob{display:grid;gap:12px}
-.osa .btn{background:var(--white);color:var(--ink);border-color:var(--white);box-shadow:none}
-@media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}.pf{min-height:0}.pf .wmk{font-size:clamp(22px,7vw,30px)}}
-.prods .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
-.prods h2{font-size:clamp(26px,3.2vw,40px)}
-.prods .hd p{margin-top:8px;font-size:16px}
-.pcn[hidden]{display:none}.pcn{display:flex;align-items:center;gap:10px;font:600 14px "Readex Pro",sans-serif}
-.pcn button{width:44px;height:44px;border-radius:12px;border:2px solid var(--fg);background:var(--bg);color:var(--fg);cursor:pointer;display:grid;place-items:center;box-shadow:3px 3px 0 0 var(--dot);transition:transform .15s,box-shadow .15s,opacity .2s}
-.pcn button:hover{transform:translate(2px,2px);box-shadow:0 0 0 0 var(--dot)}
-.pcn button:disabled{opacity:.3;cursor:default;transform:none;box-shadow:3px 3px 0 0 var(--dot)}
-.pcn svg{width:16px;height:16px}
-.prow{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:4px;padding:4px 10px 14px 4px;margin:0 -10px 0 -4px;scrollbar-width:none;list-style:none}
-.prow::-webkit-scrollbar{display:none}
-.pk{flex:none;width:clamp(240px,24vw,290px);scroll-snap-align:start;display:flex;flex-direction:column;border:2px solid var(--fg);border-radius:16px;background:var(--bg);box-shadow:6px 6px 0 0 var(--dot);overflow:hidden}
-.pth{aspect-ratio:16/9;display:grid;place-items:center;align-content:center;gap:6px;border-bottom:2px solid var(--fg);color:var(--soft);background:var(--ink)}
-.pth.oc{background:var(--ocean)}
-.pth b{font:700 clamp(24px,2.4vw,30px)/1 Unbounded,sans-serif;letter-spacing:-.03em}
-.pth b.dm{font-size:clamp(17px,1.6vw,20px)}.pth b i{font-style:normal;color:var(--gold)}
-.pth small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
-.pkb{display:grid;gap:8px;padding:16px 18px 18px;flex:1;align-content:start}
-.pkb .tg{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
-.pkb h3{font-size:18px}
-.pkb p{font-size:15px;line-height:1.5}
-.pkb .ln{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;font-weight:600;font-size:15px}
-.pkb .ln a{text-decoration:none;border-bottom:2px solid var(--dot)}
-.pkb .ln a.s{font-weight:400;color:var(--mut);border-bottom-color:transparent;text-decoration:underline}
-</style>
-<section class="band prods" id="portfolio" data-tone="soft" data-f="2" data-name="Portfolio" aria-labelledby="prodT">
-  <div class="hd rv">
-    <div><h2 id="prodT">Portfolio<i class="d">.</i></h2><p class="mut">Selected work, built with the same method.</p></div>
-  </div>
-  <div class="pgrid">
-    <article class="pf raf rv" aria-labelledby="rafT">
-      <p class="tg">App</p>
-      <div class="ob"><h3 class="wmk" id="rafT" aria-label="RAFIQ">rafiq<i>.</i></h3>
-        <p class="pd">Your money coach.</p>
-        <div class="pln"><a class="btn" href="https://oshakkman.github.io/Rafiq-by-OOS/guide/" target="_blank" rel="noopener">Visit RAFIQ ↗</a></div></div>
-    </article>
-    <article class="pf osa rv" aria-labelledby="osaT">
-      <p class="tg">Website</p>
-      <div class="ob"><h3 class="wmk" id="osaT">osamashakman<i>.</i><wbr>net</h3>
-        <p class="pd">A digital reading space, made for any screen.</p>
-        <div class="pln"><a class="btn" href="https://osamashakman.net" target="_blank" rel="noopener">Visit the site ↗</a></div></div>
-    </article>
-  </div>
-</section>
-<style>
-.start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);align-items:start;min-height:100svh;align-content:center}
-.big{font:700 clamp(96px,16vw,210px)/.9 Unbounded,sans-serif;letter-spacing:-.03em}
-.big small{display:block;font:600 20px "Readex Pro",sans-serif;letter-spacing:0;margin-top:14px}
-.start h2{font-size:clamp(34px,5vw,64px);margin-top:40px}
-.start .lead{font-size:19px;margin-top:14px;max-width:30ch}
-form{display:grid;gap:20px}
-.fl{display:grid;gap:6px}
-.fl label{font-weight:600;font-size:15px}.fl .opt{font-weight:400;color:var(--mut)}
-.fl input,.fl textarea{width:100%;font:16px "Readex Pro",sans-serif;color:var(--fg);background:var(--fld) linear-gradient(var(--fg),var(--fg)) no-repeat 0 100%/0 2px;border:0;border-bottom:2px solid rgba(var(--ln),.35);border-radius:10px 10px 0 0;padding:13px 14px;min-height:48px;outline:none;transition:background-size .35s cubic-bezier(.6,0,.2,1)}
-.fl textarea{min-height:130px;resize:vertical}
-.fl input:focus,.fl textarea:focus{background-size:100% 2px}
-.fl input:focus-visible,.fl textarea:focus-visible{box-shadow:0 0 0 3px rgba(var(--ln),.45)}
-.fl [aria-invalid=true]{border-bottom-color:var(--err)}
-.err{font-size:14px;font-weight:600;color:var(--err)}.err:empty{display:none}
-.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.st{font-size:15px;min-height:22px}.st.bad{color:var(--err);font-weight:600}
-.sending::after{animation:pulse .9s ease-in-out infinite alternate}@keyframes pulse{to{transform:scale(1.8);opacity:.4}}
-.done{display:grid;gap:18px;align-content:start;padding-top:12px}
-.done h3{font-size:clamp(30px,4vw,48px)}
-.done .ck{width:64px;height:64px}.done .ck path{stroke-dasharray:1;stroke-dashoffset:1;animation:dr .8s .2s forwards}
-@keyframes dr{to{stroke-dashoffset:0}}
-@media(max-width:860px){.start{grid-template-columns:1fr}.start h2{margin-top:24px}}
-</style>
-<section class="band start" id="start" data-tone="gold" data-f="5" data-name="Let's talk">
-  <div class="rv">
-    <p class="big" aria-hidden="true">15<small>minutes</small></p>
-    <h2>Let's talk<i class="d">.</i></h2>
-    <p class="lead">Tell us where it gets messy.</p>
-  </div>
-  <div class="rv" id="fwrap">
-    <form id="f" novalidate aria-describedby="st">
-      <div class="fl"><label for="fn">Name</label><input id="fn" name="name" autocomplete="name" maxlength="80" required aria-describedby="fn-e"><span class="err" id="fn-e"></span></div>
-      <div class="fl"><label for="fe">Email</label><input id="fe" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="fe-e" spellcheck="false"><span class="err" id="fe-e"></span></div>
-      <div class="fl"><label for="fc">Company <span class="opt">(optional)</span></label><input id="fc" name="company" autocomplete="organization" maxlength="100"></div>
-      <div class="fl"><label for="fm">Message</label><textarea id="fm" name="message" maxlength="1200" required aria-describedby="fm-e fm-h"></textarea><span class="mut" id="fm-h" style="font-size:13px">A few lines is enough.</span><span class="err" id="fm-e"></span></div>
-      <div class="hp" aria-hidden="true"><label for="fw">Website</label><input id="fw" name="website" tabindex="-1" autocomplete="off"></div>
-      <div><button class="btn" id="fs" type="submit">Send</button></div>
-      <p class="st" id="st" role="status" aria-live="polite"></p>
+<section class="sec t-ocean" id="join"><div class="wrap join">
+  <div class="hd" style="margin:0"><p class="kick">Community</p><h2>Get one system every week<i class="d">.</i></h2><p>A short note in your inbox, the same day it goes live. No selling. Leave any time.</p></div>
+  <div style="display:grid;gap:14px">
+    <form class="form" data-form="join" data-where="home" novalidate>
+      <label>Email<span class="inline"><input name="email" type="email" autocomplete="email" required placeholder="you@company.com" dir="ltr"><button class="btn gold" type="submit">Join</button></span></label>
+      <label class="hp" aria-hidden="true">Website<input name="_honey" tabindex="-1" autocomplete="off"></label><p class="st" role="status"></p>
     </form>
+    <div data-wa hidden><a class="btn line" target="_blank" rel="noopener">Follow on WhatsApp ↗</a></div>
+    <div data-follow hidden><p class="mut" style="font-size:14px">Or follow along on</p><div class="socials" data-socials></div></div>
   </div>
-</section>
+</div></section>
+
+<section class="sec t-gold" id="talk"><div class="wrap talk">
+  <div class="hd" style="margin:0"><p class="kick">15 minutes</p><h2>Let&#x27;s talk<i class="d">.</i></h2><p>Tell us where it gets messy. We reply within two working days.</p></div>
+  <form class="form" data-form="talk" novalidate>
+    <div class="two"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
+    <label>Company (optional)<input name="company" autocomplete="organization"></label>
+    <label>Message<textarea name="message" placeholder="A few lines is enough." required></textarea></label>
+    <label class="hp" aria-hidden="true">Website<input name="_honey" tabindex="-1" autocomplete="off"></label>
+    <div class="btns"><button class="btn" type="submit">Send</button></div><p class="st" role="status"></p>
+  </form>
+</div></section>
 </main>
-
-<style>
-.foot{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:28px max(6vw,20px) 40px;max-width:1320px;margin:0 auto;font-size:15px}
-.foot b{font-family:Unbounded,sans-serif;letter-spacing:.04em;font-size:14px}
-@media(max-width:900px){.foot{padding-bottom:72px}}
-</style>
-<footer class="foot"><div><b>OOS</b> <span class="mut">· Order of Systems · engineering change.</span></div><span class="mut">© <span id="yr">2026</span> OOS · Amman, Jordan</span></footer>
-
-<style>
-.ibx{position:fixed;inset:0;z-index:50;background:var(--soft);color:var(--ink);overflow:auto;--bg:var(--soft);--fg:var(--ink);--mut:#4f5357;--ln:17,18,20;--dot:var(--gold);--ac:var(--ocean)}
-.ibx[hidden]{display:none}
-.ibx .in2{max-width:880px;margin:0 auto;padding:28px max(5vw,16px) 60px}
-.ibx header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}
-.ibx h2{font-size:clamp(28px,4vw,40px)}
-.flt{display:flex;flex-wrap:wrap;gap:8px}.flt .pill{min-height:44px;cursor:pointer;background:none;font:inherit;color:inherit}
-.flt .pill[aria-pressed=true]{background:var(--ink);color:var(--white);border-color:var(--ink)}
-.q{list-style:none;margin:0;padding:0}
-.q li{padding:20px 0;border-top:1px solid rgba(17,18,20,.14);display:grid;gap:8px}
-.q .r1{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
-.q .nm{font-weight:600;font-size:19px}.q time{color:var(--mut);font-size:14px;margin-left:auto;white-space:nowrap}
-.q .nt{white-space:pre-wrap;overflow-wrap:anywhere}
-.q .ac{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.q .ac button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:none;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
-.q .ac a{overflow-wrap:anywhere}
-.q li.dn{opacity:.55}.new{background:var(--gold);border-color:var(--gold)}
-.empty{padding:40px 0;color:var(--mut)}
-</style>
-
-
-<style>
-/* minimal layer: same neo-brutalist idea, quieter */
-.pk{border-width:1.5px;border-radius:14px;box-shadow:4px 4px 0 0 var(--dot);transition:transform .15s,box-shadow .15s}
-.pk:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 0 var(--dot)}
-.pth{aspect-ratio:2/1;border-bottom-width:1.5px}
-.pth b{font-size:clamp(20px,2vw,24px)}.pth b.dm{font-size:clamp(15px,1.4vw,17px)}
-.pth small{font-size:10px;opacity:.55}
-.pkb{gap:6px;padding:14px 16px 16px}
-.pkb .tg{font-size:11px;letter-spacing:.14em;color:var(--mut)}
-.pkb h3{font-size:16px}.pkb p{font-size:14.5px}
-.pkb .ln a{border-bottom-width:1.5px}
-.pcn button{width:40px;height:40px;border-width:1.5px;border-radius:10px;box-shadow:none}
-.pcn button:hover{transform:none;background:var(--fg);color:var(--bg);box-shadow:none}
-.pcn button:disabled{box-shadow:none;background:var(--bg);color:var(--fg)}
-.cur{border-width:1.5px;padding:6px 11px}
-/* corporate layer: smaller, quieter type; same structure and elements */
-body{font-size:15px;line-height:1.65}
-h2,h3{font-weight:500;letter-spacing:-.015em}
-.env h2,.prods h2,.start h2{font-size:clamp(24px,2.5vw,34px);line-height:1.15}
-.prods .hd p{font-size:14px}
-.pkb h3{font-size:15px}.pkb p,.pkb .ln{font-size:14px}
-.btn{min-height:44px;padding:0 22px;font-size:14px;border-width:1.5px;border-radius:999px;box-shadow:none}
-.btn:hover{transform:translateY(-1px);box-shadow:0 12px 24px -14px rgba(0,0,0,.5)}.btn:active{transform:translateY(0);box-shadow:none}
-.btn::after{width:6px;height:6px}
-.ghost2{min-height:44px;padding:0 22px;font-size:14px;border-width:1.5px;border-radius:999px;box-shadow:none}
-.ghost2:hover{transform:translateY(-1px);box-shadow:none;background:rgba(244,242,237,.08)}
-.ghost2 svg{width:14px;height:14px}
-.top .mid,.top .rt,.top nav{font-size:13.5px}
-.top .btn{min-height:40px;padding:0 16px;font-size:13.5px}
-.top img{height:22px}
-.top:not(.clear) .bar{border-width:1px}
-.brand span{font-size:10.5px}
-.ddm a{font-size:13px}
-.top .mm a{font-size:15px}
-.big{font-size:clamp(56px,7vw,96px)}.big small{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
-.start .lead{font-size:16px}
-.start h2{margin-top:28px}
-.fl label{font-size:13.5px}
-.done h3{font-size:clamp(24px,2.5vw,34px)}
-.foot{font-size:13px}.foot b{font-size:12.5px}
-</style>
-<script>
-{
-const D=document,$=s=>D.querySelector(s),$$=s=>[...D.querySelectorAll(s)],root=D.documentElement;
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(pointer: fine)').matches;
-root.classList.add('js');if(RM)root.classList.add('rm');
-const mk=(t,c,x)=>{const e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ez=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
-const NS='http://www.w3.org/2000/svg',sv=(t,a)=>{const e=D.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
-
-/* ---------- content (data-driven) ---------- */
-const PLACES=[
- ["Risk Management",'<path class="s" d="M20 100L50 78L80 86L110 52L140 60L170 30"/><circle class="n2" cx="20" cy="100" r="5"/><circle class="n2" cx="50" cy="78" r="5"/><circle class="n2" cx="80" cy="86" r="5"/><circle class="n2" cx="110" cy="52" r="5"/><circle class="n2" cx="140" cy="60" r="5"/><circle class="na" cx="170" cy="30" r="6"/><line class="sc" x1="20" y1="12" x2="20" y2="112"/>'],
- ["Operations &amp; Governance",'<path class="s" d="M24 60H100L170 28M100 60L170 92"/><path class="a" d="M100 60L170 28"/><circle class="n2" cx="24" cy="60" r="8"/><circle class="n2" cx="100" cy="60" r="8"/><circle class="na" cx="170" cy="28" r="8"/><circle class="n2" cx="170" cy="92" r="8"/><circle class="mv" r="4.5" style="offset-path:path(\'M24 60H100L170 28\')"/>'],
- ["Digital Enablement &amp; Transformation",'<line class="s" x1="40" y1="60" x2="160" y2="60"/><circle class="n2" cx="40" cy="60" r="9"/><circle class="n2" cx="160" cy="60" r="9"/><circle class="mv" r="5" style="offset-path:path(\'M40 60 L160 60\')"/>'],
- ["Workflow &amp; Systems Setup",'<circle class="s" cx="100" cy="60" r="42"/><circle class="n2" cx="100" cy="18" r="7"/><circle class="n2" cx="142" cy="60" r="7"/><circle class="n2" cx="100" cy="102" r="7"/><circle class="n2" cx="58" cy="60" r="7"/><circle class="mv" r="4.5" style="offset-path:path(\'M100 18A42 42 0 1 1 99.9 18\')"/>']];
-const ODESC=[
- ["When the same surprises keep coming back, or big decisions rest on gut feeling alone.",["Where things can go wrong","How likely each one is, and what it would cost","Who keeps an eye on what, and how often"]],
- ["When everything waits for one person, and nobody is quite sure who decides what.",["Roles, approvals and sign-offs","Policies people can actually follow","Reporting that shows what is really happening"]],
- ["When the tools are already there, but the work still runs on paper, spreadsheets and chat threads.",["Tools that fit how the business works","Moving the work over, one step at a time","Helping the team use them day to day"]],
- ["When the same task is done a different way each time, and things get lost at handover.",["How work flows today, end to end","Clear steps and checklists","Simple systems that keep it running"]]];
-const otabs=$('#otabs'),opan=$('#opan'),chev='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-otabs.innerHTML=PLACES.map(([h],i)=>`<button class="otab" type="button" role="tab" id="ot${i}" aria-controls="opan" aria-selected="false" tabindex="-1"><span class="n">0${i+1}</span><span>${h}</span>${chev}</button>`).join('');
-const obtn=[...otabs.children],omq=matchMedia('(max-width:860px)');
-function pickO(i,focus){obtn.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
-  const[h,g]=PLACES[i],[lead,items]=ODESC[i];
-  opan.setAttribute('aria-labelledby','ot'+i);
-  opan.innerHTML=`<div class="ocard"><svg class="g" viewBox="0 0 200 120" aria-hidden="true">${g}</svg><h3>${h}<i class="d">.</i></h3><div><p class="k">Typical situation</p><p class="lead">${lead}</p></div><div><p class="k">What we look at</p><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`;
-  if(omq.matches)obtn[i].after(opan);else if(opan.parentNode!==otabs.parentNode)otabs.after(opan);
-  if(focus)obtn[i].focus()}
-obtn.forEach((b,i)=>{b.onclick=()=>pickO(i);b.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pickO((i+d+4)%4,true)}}});
-omq.addEventListener?.('change',()=>pickO(obtn.findIndex(b=>b.getAttribute('aria-selected')==='true')));
-$$('.ddm a[data-o]').forEach(a=>a.addEventListener('click',()=>pickO(+a.dataset.o)));
-pickO(0);
-
-
-/* ---------- reveal, tones, nav ---------- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
-$$('.rv').forEach(e=>RM?e.classList.add('in'):io.observe(e));
-const secs=$$('[data-f]'),links=$$('.top nav .lk'),two=n=>String(n).padStart(2,'0');
-$('#snl').replaceChildren(...secs.map((s,i)=>{const li=mk('li'),a=mk('a');a.href='#'+s.id;a.append(mk('span','',two(i+1)+' · '+s.dataset.name),mk('i'));li.append(a);return li}));
-$('#snOf').textContent='/ '+two(secs.length);
-const snA=$$('#snl a');
-function here(el){const i=secs.indexOf(el);snA.forEach((a,k)=>a.setAttribute('aria-current',k===i));$('#snN').textContent=two(i+1);$('#snT').textContent=el.dataset.name}
-const toneIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;D.body.dataset.tone=e.target.dataset.tone;readCol();here(e.target);links.forEach(a=>a.setAttribute('aria-current',a.hash==='#'+e.target.id))}),{rootMargin:'-50% 0px -50% 0px'});
-secs.forEach(s=>toneIO.observe(s));
-const envS=$('#places'),liveIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('live',e.isIntersecting)));liveIO.observe(envS);
-const dq=matchMedia('(prefers-color-scheme: dark)');
-function dark(){const th=root.dataset.theme,d=th==='dark'||(!th&&dq.matches);d?D.body.dataset.dark='':delete D.body.dataset.dark;readCol()}
-const thObs=new MutationObserver(dark);thObs.observe(root,{attributes:true,attributeFilter:['data-theme']});dq.addEventListener?.('change',dark);
-
-/* ---------- canvas trace field ---------- */
-const cv=$('#cv'),cx=cv.getContext('2d');let W=0,H=0,N=56,P=[],col={ln:'17,18,20',ac:'#1A7AA3',dot:'#E2A811'},marks=[],hubFade=0;
-function readCol(){const s=getComputedStyle(D.body);col={ln:s.getPropertyValue('--ln').trim()||'17,18,20',ac:s.getPropertyValue('--ac').trim(),dot:s.getPropertyValue('--dot').trim()}}
-let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const R=Array.from({length:64},()=>[rnd(),rnd(),rnd(),rnd()]);
-let HP=0;const routeW=[.3,0,1,.25,.8,.5],alphaF=[.45,.95,.4,.4,.55,.45],wob=[1,1.2,.5,.3,.5,.8],hubW=[0,0,0,0,0,0];
-function form(k,i){const r=R[i],m=W<760,u=i/(N-1);
-  if(k===0)return m?[.04+.92*r[0],.1+.86*r[1]]:[.03+.94*r[0],.1+.84*r[1]];
-  if(k===1){const h=N>>1,top=i<h,j=top?i/(h-1):1-(i-h)/(N-h-1);return[.02+.96*j,top?.16:.88]}
-  if(k===2)return[-.02+1.04*u,.965+.02*Math.sin(u*Math.PI*3)];
-  if(k===3){const c=Math.ceil(Math.sqrt(N*W/H)),row=Math.floor(i/c),cl=i%c,rows=Math.ceil(N/c);return[.04+.92*cl/(c-1),.12+.8*row/Math.max(1,rows-1)]}
-  if(k===4){const h=N>>1,top=i<h,j=top?i/(h-1):1-(i-h)/(N-h-1);return[.02+.96*j,top?.11:.93]}
-  const a=u*Math.PI*2,rr=.035+.035*r[0];return m?[.8+Math.cos(a)*rr*1.6,.74+Math.sin(a)*rr*.9]:[.22+Math.cos(a)*rr,.74+Math.sin(a)*rr*1.4]}
-function layout(){const dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);N=W<760?34:56;
-  if(P.length!==N)P=Array.from({length:N},()=>({x:Math.random()*W,y:Math.random()*H}));
-  marks=secs.map(s=>{const t=s.getBoundingClientRect().top+scrollY,h=s.offsetHeight;return[t+Math.min(0,(h-H)/2),t+Math.max(h-H,(h-H)/2),+s.dataset.f]})}
-function fpos(){const y=scrollY;if(y<=marks[0][1])return[marks[0][2],marks[0][2],0];
-  for(let i=0;i<marks.length;i++){const[s,e,f]=marks[i];if(y>=s&&y<=e)return[f,f,0];const n=marks[i+1];if(n&&y>e&&y<n[0])return[f,n[2],ez((y-e)/(n[0]-e))]}
-  const l=marks[marks.length-1][2];return[l,l,0]}
-let px=-999,py=-999;
-if(FINE&&!RM){addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;root.style.setProperty('--mx',(px/W-.5).toFixed(3));root.style.setProperty('--my',(py/H-.5).toFixed(3))},{passive:true});D.addEventListener('pointerleave',()=>{px=py=-999})}
-function draw(t){
-  const[a,b,k]=fpos(),lp=(p,q)=>p+(q-p)*k,rw=lp(routeW[a],routeW[b]),al=lp(alphaF[a],alphaF[b])*(a===0&&b===0?HP:1),wb=RM?0:lp(wob[a],wob[b])*(1+hubFade*.8*lp(hubW[a],hubW[b])),hw=lp(hubW[a],hubW[b]);
-  cx.clearRect(0,0,W,H);const scan=RM?-1:((t*6e-5)%1.2-.1)*W;let act=-1,ad=110;
-  for(let i=0;i<N;i++){const A=form(a,i),B=form(b,i),r=R[i],q=P[i];
-    let tx=lp(A[0],B[0])*W+Math.sin(t*4e-4*(.5+r[2])+i)*6*wb,ty=lp(A[1],B[1])*H+Math.cos(t*3.6e-4*(.5+r[3])+i)*6*wb;
-    const dx=tx-px,dy=ty-py,d=Math.hypot(dx,dy);if(d<140&&d>0){const f=(1-d/140)*26;tx+=dx/d*f;ty+=dy/d*f}
-    if(RM){q.x=tx;q.y=ty}else{q.x+=(tx-q.x)*.07;q.y+=(ty-q.y)*.07}
-    const pd=Math.hypot(q.x-px,q.y-py);if(pd<ad){ad=pd;act=i}}
-  const lim=W<760?110:150;cx.lineWidth=1;
-  for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);let o=d<lim?(1-d/lim)*.2*(1-hw*.6):0;if(j===i+1)o=Math.max(o,.28*rw);
-    if(o>.01){cx.strokeStyle=`rgba(${col.ln},${o*al})`;cx.beginPath();cx.moveTo(P[i].x,P[i].y);cx.lineTo(P[j].x,P[j].y);cx.stroke()}}
-  if(hw>.02){const h=P[0],o=.32*hw*(1-.85*hubFade);cx.strokeStyle=`rgba(${col.ln},${o})`;for(let j=1;j<N;j++){cx.beginPath();cx.moveTo(h.x,h.y);cx.lineTo(P[j].x,P[j].y);cx.stroke()}
-    cx.fillStyle=col.dot;cx.globalAlpha=hw*(1-.7*hubFade);cx.beginPath();cx.arc(h.x,h.y,8,0,7);cx.fill();cx.globalAlpha=1}
-  if(act>=0){cx.strokeStyle=col.ac;cx.lineWidth=1.5;for(let j=0;j<N;j++){if(j===act)continue;const d=Math.hypot(P[act].x-P[j].x,P[act].y-P[j].y);if(d<lim*1.2){cx.globalAlpha=(1-d/(lim*1.2))*.8;cx.beginPath();cx.moveTo(P[act].x,P[act].y);cx.lineTo(P[j].x,P[j].y);cx.stroke()}}cx.globalAlpha=1}
-  for(let i=0;i<N;i++){const q=P[i],sb=scan<0?0:Math.max(0,1-Math.abs(q.x-scan)/70);cx.fillStyle=`rgba(${col.ln},${(.35+.5*sb)*al})`;cx.beginPath();cx.arc(q.x,q.y,2+R[i][0]*2+sb*1.5,0,7);cx.fill()}
-  if(act>=0){const q=P[act];cx.strokeStyle=col.ac;cx.lineWidth=2;cx.beginPath();cx.arc(q.x,q.y,10,0,7);cx.stroke();cx.fillStyle=col.ac;cx.beginPath();cx.arc(q.x,q.y,4,0,7);cx.fill()}
-  if(!RM&&rw>.05){const s=(t*1.1e-3)%(N-1),i=s|0,f=s-i,p1=P[i],p2=P[i+1],x=p1.x+(p2.x-p1.x)*f,y=p1.y+(p2.y-p1.y)*f;
-    cx.fillStyle=col.dot;cx.globalAlpha=.18*rw;cx.beginPath();cx.arc(x,y,14,0,7);cx.fill();cx.globalAlpha=Math.min(1,rw+.2);cx.beginPath();cx.arc(x,y,4.5,0,7);cx.fill();cx.globalAlpha=1}
-}
-
-/* ---------- Arabic excuses: scroll drives them, last one stays ---------- */
-const TL=[[0,380,470,800,950,1200],[1200,1580,1670,2000,2150,2400],[2400,2850,3050,3500,1e9,1e9]];
-function sayAt(t){pls.forEach((l,i)=>{const[a0,a1,s0,s1,o0,o1]=TL[i];l.style.setProperty('--in',ez(clamp((t-a0)/(a1-a0))));l.style.setProperty('--st',ez(clamp((t-s0)/(s1-s0))));l.style.setProperty('--out',ez(clamp((t-o0)/(o1-o0))))})}
-/* ---------- scroll-linked scenes ---------- */
-const prob=$('#problem'),pls=$$('#problem .ph');
-const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,el.offsetHeight-H))};
-const topEl=$('#top'),heroS=$('#hero'),hstg=$('#hstg'),aft=$('#aft'),tls=$$('.wm .tl');
-const tchars=tls.map(t=>[...t.querySelectorAll('b')]);
-function sizeTails(){const wm=$('.wm');wm.classList.add('measure');tls.forEach(t=>t.style.setProperty('--mw',Math.ceil(t.scrollWidth+4)+'px'));
-  const full=wm.scrollWidth;wm.classList.remove('measure');hstg.style.setProperty('--fit',Math.min(1,innerWidth*(innerWidth<760?.8:.56)/(full*1.05)).toFixed(3))}
-function portal(){const span=Math.max(1,heroS.offsetHeight-H),q=RM?1:clamp(scrollY/span);
-  const P=clamp(q/.6),T=clamp((q-.05)/.6),X=clamp((q-.2)/.5),C=clamp((q-.66)/.24),O=clamp(q/.6);
-  hstg.style.setProperty('--p',P);hstg.style.setProperty('--t',T);hstg.style.setProperty('--x',X);hstg.style.setProperty('--c',C);hstg.style.setProperty('--o',O);hstg.style.setProperty('--m',ez(clamp((X-.3)/.14)));aft.classList.toggle('on',C>.6);HP=P;
-  tchars.forEach(cs=>{const n=cs.length;cs.forEach((c,k)=>c.style.setProperty('--a',ez(clamp(X*n*1.15-k-.15))))})}
-const bands=$$('.band');
-function depth(){if(RM)return;for(const b of bands){const r=b.getBoundingClientRect(),e=clamp((H-r.top)/(H*.8)),l=clamp((-r.top-Math.max(0,r.height-H))/H);b.style.setProperty('--e',e.toFixed(3));b.style.setProperty('--l',l.toFixed(3))}}
-function onScroll(){portal();depth();topEl.classList.toggle('clear',scrollY<heroS.offsetHeight-H*.5&&$('#mm').hidden);
-  $('#prog').style.transform=`scaleX(${clamp(scrollY/Math.max(1,D.documentElement.scrollHeight-H))})`;
-  if(!RM)sayAt(clamp(prog(prob)/.8)*3500)
-}
-let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;onScroll();if(RM)draw(0)})},{passive:true});
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{layout();onScroll();draw(performance.now())},120)});
-function loop(t){draw(t);requestAnimationFrame(loop)}
-
-
-/* ---------- nav menus ---------- */
-const ddb=$('.ddb'),mb=$('#mb'),mm=$('#mm');
-ddb.onclick=()=>ddb.setAttribute('aria-expanded',ddb.getAttribute('aria-expanded')!=='true');
-D.addEventListener('click',e=>{if(!e.target.closest('.dd'))ddb.setAttribute('aria-expanded','false')});
-const setM=o=>{mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');mm.hidden=!o;onScroll()};
-mb.onclick=()=>setM(mm.hidden);mm.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
-addEventListener('keydown',e=>{if(e.key==='Escape'){ddb.setAttribute('aria-expanded','false');if(!mm.hidden){setM(false);mb.focus()}}});
-if(RM){$('#hero').classList.add('freeze');sayAt(9e9)}
-sizeTails();D.fonts?.ready.then(()=>{sizeTails();portal()});addEventListener('resize',sizeTails);
-
-
-
-/* ---------- contact form: FormSubmit (free). Put the receiving address, or FormSubmit's private code for it, in FORM_TO ---------- */
-const FORM_TO='omarshaqman@outlook.com';
-const f=$('#f'),st=$('#st'),btn=$('#fs'),KEY='oos-draft';
-try{const dr=JSON.parse(localStorage.getItem(KEY)||'null');if(dr)for(const k of['name','email','company','message'])if(dr[k])f.elements[k].value=dr[k]}catch(e){}
-f.addEventListener('input',e=>{try{const d=Object.fromEntries(new FormData(f));delete d.website;localStorage.setItem(KEY,JSON.stringify(d))}catch(_){}if(e.target.getAttribute('aria-invalid')==='true')check(e.target.name)});
-const RULES={name:v=>v?'':'Please add your name.',email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':v?'That email looks incomplete. Try name@company.com.':'Please add your email so we can reply.',message:v=>v.length>=10?'':v?'A little more, please: at least 10 characters.':'Tell us briefly what needs to improve.'};
-const IDS={name:'fn',email:'fe',message:'fm'};
-function check(k){const v=(f.elements[k].value||'').trim(),m=RULES[k](v),i=$('#'+IDS[k]);i.setAttribute('aria-invalid',!!m);$('#'+IDS[k]+'-e').textContent=m;return!m}
-f.addEventListener('submit',async ev=>{ev.preventDefault();if(btn.disabled)return;
-  const bad=['name','email','message'].filter(k=>!check(k));if(bad.length){$('#'+IDS[bad[0]]).focus();st.className='st bad';st.textContent=bad.length>1?`Please fix ${bad.length} fields above.`:'Please fix the field above.';return}
-  const d=Object.fromEntries(new FormData(f));if(d.website){thanks(d.name.trim());return}
-  btn.disabled=true;btn.classList.add('sending');btn.textContent='Sending…';f.setAttribute('aria-busy','true');st.className='st';st.textContent='Sending your message…';
-  const fail=m=>{st.className='st bad';st.textContent=m;btn.disabled=false;btn.classList.remove('sending');btn.textContent='Try again';f.removeAttribute('aria-busy')};
-  if(!FORM_TO)return fail("Sending isn't switched on yet. Your message is kept on this device. Please try again soon.");
-  try{const r=await fetch('https://formsubmit.co/ajax/'+FORM_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({name:d.name.trim(),email:d.email.trim(),company:(d.company||'').trim(),message:d.message.trim(),_subject:'New message from the OOS website',_template:'table',_captcha:'false'})});
-    const j=await r.json().catch(()=>({}));if(!r.ok||j.success==='false'||j.success===false)throw new Error('HTTP '+r.status);try{localStorage.removeItem(KEY)}catch(e){}thanks(d.name.trim())}
-  catch(e){console.warn(e);fail("That didn't send. Your message is still here. Please try again.")}});
-function thanks(name){const box=mk('div','done');box.tabIndex=-1;
-  box.innerHTML='<svg class="ck" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#111214"/><path d="M19 33l9 9 17-19" fill="none" stroke="#E2A811" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>';
-  const h=mk('h3','','Received');h.append(mk('i','d','.'));const again=mk('button','btn ghost','Send another');again.type='button';
-  again.onclick=()=>{f.reset();btn.disabled=false;btn.classList.remove('sending');btn.textContent='Send';f.removeAttribute('aria-busy');st.textContent='';box.replaceWith(f);$('#fn').focus()};
-  const w=mk('div');w.append(again);box.append(h,mk('p','',`Thanks, ${name}. We'll reply within one working day, Sunday to Thursday.`),w);f.replaceWith(box);box.focus()}
-
-$('#yr').textContent=new Date().getFullYear();
-
-dark();layout();onScroll();
-if(RM)draw(0);else requestAnimationFrame(loop);
-addEventListener('load',()=>{layout();onScroll()});D.fonts?.ready.then(()=>{layout();onScroll()});
-}
-</script>
-
-</body>
-</html>
+<footer class="foot t-ink"><div class="wrap row">
+  <a class="brand" href="/"><img src="/logo-white.png" alt="" width="26" height="26"><span dir="ltr" lang="en">OOS · Order of Systems · engineering change.</span></a>
+  <nav><a href="/library/">Library</a><a href="/tools/">Tools</a><a href="/start/">Links</a><span class="socials-f" data-socials></span></nav>
+  <span class="mut">© <span data-year>2026</span> OOS · Amman, Jordan</span>
+</div><div class="wrap"><p class="mut" style="font-size:13px;margin-top:14px">No cookies. We only count visits, never who you are.</p></div></footer>
+<script type="application/json" id="ui">{"sending": "Sending…", "sent": "Thank you. Your message is on its way. We reply within two working days.", "err_name": "Please add your name.", "err_email": "Please add a valid email.", "err_msg": "Please write a short message.", "err_send": "Sorry, that didn't send. Please email us at", "off_form": "Sending isn't switched on yet.", "join_ok": "You're in. Check your inbox for a welcome note.", "join_auto": "Welcome to the OOS community. Every week you will get one useful system for your business, in plain words, the same day it goes live on the website. Start here: the 2-minute systems check at https://oshakkman.github.io/tools/systems-check/ . engineering change. — OOS, Order of Systems", "res_ok": "Sent. Check your inbox.", "copied": "Copied", "linkc": "Link copied", "score_of": "out of 10", "lang": "en"}</script>
+<script src="/assets/site.js?v=5" defer></script>
+</body></html>

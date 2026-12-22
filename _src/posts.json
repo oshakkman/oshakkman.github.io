@@ -1,0 +1,1982 @@
+{
+ "series": {
+  "s101": {
+   "en": "Systems 101",
+   "ar": "أنظمة 101"
+  },
+  "say": {
+   "en": "We all say it",
+   "ar": "كلنا بنحكيها"
+  },
+  "steal": {
+   "en": "Steal this",
+   "ar": "خذوها جاهزة"
+  },
+  "ask": {
+   "en": "Ask OOS",
+   "ar": "اسألوا OOS"
+  },
+  "built": {
+   "en": "Built by OOS",
+   "ar": "من شغل OOS"
+  },
+  "note": {
+   "en": "Field notes",
+   "ar": "ملاحظات من الشغل"
+  }
+ },
+ "posts": [
+  {
+   "id": "p01",
+   "slug": "order-of-systems",
+   "series": "s101",
+   "tone": "ink",
+   "en": [
+    {
+     "t": "def",
+     "w": "Order of Systems.",
+     "ar": "ترتيب الأنظمة",
+     "d": "When the work runs the same way every day, whoever is in the room.",
+     "s": "Hi. We are OOS. We write about running a business on systems, not on memory."
+    }
+   ],
+   "ar": [
+    {
+     "t": "def",
+     "w": "Order of Systems.",
+     "ar": "ترتيب الأنظمة",
+     "d": "لما الشغل يمشي بنفس الطريقة كل يوم، مهما كان مين موجود.",
+     "s": "أهلاً. احنا OOS. بنحكي عن إدارة الشغل بأنظمة، مش بالذاكرة."
+    }
+   ],
+   "cap": {
+    "en": "Order of Systems, noun: when the work runs the same way every day, whoever is in the room.\n\nWe are OOS. This page is a free, practical space for founders and teams in Jordan and the region who want their business to run on systems, not on one person.\n\nEvery week: one simple system you can use the same day. Checklists, templates, plain words.\n\nFollow along, and tell us in the comments: what is the one thing in your business that only you know how to do?",
+    "ar": "ترتيب الأنظمة، اسم: لما الشغل يمشي بنفس الطريقة كل يوم، مهما كان مين موجود.\n\nاحنا OOS. هاي الصفحة مساحة مجانية وعملية لأصحاب المشاريع والفرق بالأردن والمنطقة، اللي بدهم شغلهم يمشي على أنظمة، مش على شخص واحد.\n\nكل أسبوع: نظام بسيط بتقدروا تستعملوه بنفس اليوم. قوائم، نماذج، وكلام واضح.\n\nتابعونا، واحكولنا بالتعليقات: شو الشغلة الوحدة بمشروعكم اللي بس انتو بتعرفوا تعملوها؟"
+   }
+  },
+  {
+   "id": "p02",
+   "slug": "bus-test",
+   "series": "s101",
+   "tone": "soft",
+   "en": [
+    {
+     "t": "cover",
+     "k": "Systems 101",
+     "h": "Could your business survive a week without you?",
+     "s": "The bus test, in 4 slides."
+    },
+    {
+     "t": "pt",
+     "n": "01",
+     "h": "The bus test.",
+     "b": "If one person disappeared tomorrow, what would stop? That gap is your biggest risk."
+    },
+    {
+     "t": "list",
+     "h": "Three signs you fail it.",
+     "items": [
+      "Clients only call one person.",
+      "Payments wait for one signature.",
+      "Nobody else knows the passwords."
+     ]
+    },
+    {
+     "t": "flow",
+     "h": "Pass it in three steps.",
+     "steps": [
+      "List what only you do.",
+      "Write the steps for one of them.",
+      "Hand it to someone. Watch. Fix."
+     ]
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "ar": [
+    {
+     "t": "cover",
+     "k": "أنظمة 101",
+     "h": "مشروعكم بيمشي أسبوع بدونكم؟",
+     "s": "اختبار الباص، بأربع صفحات."
+    },
+    {
+     "t": "pt",
+     "n": "01",
+     "h": "اختبار الباص.",
+     "b": "لو شخص واحد غاب بكرا، شو اللي بيوقف؟ هاي الفجوة هي أكبر خطر عندكم."
+    },
+    {
+     "t": "list",
+     "h": "ثلاث علامات إنكم راسبين.",
+     "items": [
+      "الزباين بيحكوا مع شخص واحد بس.",
+      "الدفعات بتستنى توقيع واحد.",
+      "ولا حدا غيركم بيعرف كلمات السر."
+     ]
+    },
+    {
+     "t": "flow",
+     "h": "انجحوا بثلاث خطوات.",
+     "steps": [
+      "اكتبوا شو اللي بس انتو بتعملوه.",
+      "اكتبوا خطوات وحدة منهم.",
+      "سلّموها لحدا. راقبوا. صلّحوا."
+     ]
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "cap": {
+    "en": "The bus test: if one person disappeared tomorrow, what would stop?\n\nIf the answer is \"a lot\", the business is running on a person, not a system. That is normal at the start. It is risky as you grow.\n\nStart small: list what only you do, write the steps for one task, and hand it over this week.\n\nSave this, and share it with your partner.",
+    "ar": "اختبار الباص: لو شخص واحد غاب بكرا، شو اللي بيوقف؟\n\nإذا الجواب \"كثير\"، يعني المشروع ماشي على شخص، مش على نظام. هاد طبيعي بالبداية، بس خطر لما تكبروا.\n\nابدأوا صغير: اكتبوا شو اللي بس انتو بتعملوه، اكتبوا خطوات مهمة وحدة، وسلّموها هالأسبوع.\n\nاحفظوها، وابعثوها لشريككم."
+   }
+  },
+  {
+   "id": "p03",
+   "slug": "three-excuses",
+   "series": "say",
+   "tone": "ink",
+   "en": [
+    {
+     "t": "cover",
+     "k": "We all say it",
+     "h": "Three phrases that quietly cost us money.",
+     "s": "Said in every office in Amman."
+    },
+    {
+     "t": "quote",
+     "q": "بتهون.",
+     "s": "“It’ll be fine.” Until the same problem comes back next month, bigger."
+    },
+    {
+     "t": "quote",
+     "q": "خلص، ما عليك.",
+     "s": "“Don’t worry about it.” A favour with no record becomes a cost nobody tracks."
+    },
+    {
+     "t": "quote",
+     "q": "مشّيها هالمرة.",
+     "s": "“Let it go this time.” This time becomes the rule.",
+     "strike": true
+    },
+    {
+     "t": "pt",
+     "n": "→",
+     "h": "Say this instead.",
+     "b": "“Let’s write it down, and decide once.” One line in a shared note saves the next argument."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "ar": [
+    {
+     "t": "cover",
+     "k": "كلنا بنحكيها",
+     "h": "ثلاث جمل بتكلّفنا مصاري بدون ما ننتبه.",
+     "s": "بتنحكى بكل مكتب بعمّان."
+    },
+    {
+     "t": "quote",
+     "q": "بتهون.",
+     "s": "لحد ما نفس المشكلة ترجع الشهر الجاي، وأكبر."
+    },
+    {
+     "t": "quote",
+     "q": "خلص، ما عليك.",
+     "s": "خدمة بدون تسجيل بتصير تكلفة ما حدا بيتابعها."
+    },
+    {
+     "t": "quote",
+     "q": "مشّيها هالمرة.",
+     "s": "وهالمرة بتصير هي القاعدة.",
+     "strike": true
+    },
+    {
+     "t": "pt",
+     "n": "←",
+     "h": "احكوا هيك بدالها.",
+     "b": "\"خلّينا نكتبها ونقرر مرة وحدة.\" سطر واحد بنوت مشتركة بيوفّر الخناقة الجاية."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "cap": {
+    "en": "بتهون. خلص، ما عليك. مشّيها هالمرة.\n\nWe all say them. They feel kind and flexible. But each one skips a decision, and skipped decisions come back as costs: rework, unpaid favours, rules nobody agreed on.\n\nTry one swap this week: \"Let’s write it down, and decide once.\"\n\nWhich one do you hear most at work? Comment 1, 2 or 3.",
+    "ar": "بتهون. خلص، ما عليك. مشّيها هالمرة.\n\nكلنا بنحكيها. بتحسسنا إننا مرنين ولطيفين. بس كل وحدة فيهم بتأجّل قرار، والقرارات المأجلة بترجع كتكاليف: شغل بينعاد، خدمات ما انحسبت، وقواعد ما حدا اتفق عليها.\n\nجرّبوا تغيير واحد هالأسبوع: \"خلّينا نكتبها ونقرر مرة وحدة.\"\n\nأي وحدة بتسمعوها أكثر بالشغل؟ اكتبوا 1 أو 2 أو 3."
+   }
+  },
+  {
+   "id": "p04",
+   "slug": "def-sop",
+   "series": "s101",
+   "tone": "gold",
+   "en": [
+    {
+     "t": "def",
+     "w": "SOP.",
+     "ar": "إجراء عمل موحّد",
+     "d": "The way we do it here, written down so anyone can do it.",
+     "s": "Standard Operating Procedure. One page. Steps as verbs."
+    }
+   ],
+   "ar": [
+    {
+     "t": "def",
+     "w": "SOP.",
+     "ar": "إجراء عمل موحّد",
+     "d": "الطريقة اللي بنعمل فيها الشغلة هون، مكتوبة عشان أي حدا يقدر يعملها.",
+     "s": "صفحة وحدة. خطوات تبدأ بأفعال."
+    }
+   ],
+   "cap": {
+    "en": "SOP: Standard Operating Procedure.\n\nIt sounds corporate. It is not. An SOP is just \"the way we do it here\", written down so anyone can do it.\n\nOne page. Steps that start with verbs. Kept where the team can find it.\n\nNext post: how to write your first one in 20 minutes.",
+    "ar": "SOP: إجراء عمل موحّد.\n\nبتبيّن كلمة شركات كبيرة، بس هي مش هيك. الـ SOP ببساطة \"الطريقة اللي بنعمل فيها الشغلة هون\"، مكتوبة عشان أي حدا يقدر يعملها.\n\nصفحة وحدة. خطوات بتبدأ بأفعال. محطوطة بمكان الفريق بيلاقيه.\n\nالبوست الجاي: كيف تكتبوا أول وحدة بـ 20 دقيقة."
+   }
+  },
+  {
+   "id": "p05",
+   "slug": "first-sop-20-min",
+   "series": "steal",
+   "tone": "soft",
+   "en": [
+    {
+     "t": "cover",
+     "k": "Steal this",
+     "h": "Write your first SOP in 20 minutes.",
+     "s": "No templates. No software."
+    },
+    {
+     "t": "pt",
+     "n": "01",
+     "h": "Pick one weekly task.",
+     "b": "Something done every week by one person. Invoices, orders, payroll prep."
+    },
+    {
+     "t": "pt",
+     "n": "02",
+     "h": "Record yourself doing it.",
+     "b": "A voice note while you work. Talk through every click and every check."
+    },
+    {
+     "t": "pt",
+     "n": "03",
+     "h": "Turn it into verbs.",
+     "b": "Open. Check. Copy. Send. Log. One line each. Keep it to one page."
+    },
+    {
+     "t": "pt",
+     "n": "04",
+     "h": "Test it on someone new.",
+     "b": "Let them do it while you watch, silent. Every question is a missing line."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "ar": [
+    {
+     "t": "cover",
+     "k": "خذوها جاهزة",
+     "h": "اكتبوا أول SOP بـ 20 دقيقة.",
+     "s": "بدون نماذج. بدون برامج."
+    },
+    {
+     "t": "pt",
+     "n": "01",
+     "h": "اختاروا مهمة أسبوعية.",
+     "b": "اشي بيعمله شخص واحد كل أسبوع. فواتير، طلبيات، تجهيز الرواتب."
+    },
+    {
+     "t": "pt",
+     "n": "02",
+     "h": "سجّلوا حالكم وانتو بتعملوها.",
+     "b": "فويس نوت وانتو شغالين. احكوا كل كبسة وكل فحص."
+    },
+    {
+     "t": "pt",
+     "n": "03",
+     "h": "حوّلوها لأفعال.",
+     "b": "افتح. افحص. انسخ. ابعث. سجّل. سطر لكل وحدة. وصفحة وحدة بس."
+    },
+    {
+     "t": "pt",
+     "n": "04",
+     "h": "جرّبوها على حدا جديد.",
+     "b": "خلّوه يعملها وانتو بتتفرجوا بدون حكي. كل سؤال بيسأله يعني سطر ناقص."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "cap": {
+    "en": "Your first SOP does not need software. It needs 20 minutes:\n\n1. Pick one task done every week.\n2. Record a voice note while you do it.\n3. Turn it into short verb lines: open, check, send, log.\n4. Test it on someone new. Every question they ask is a missing line.\n\nSave this for Sunday morning.",
+    "ar": "أول SOP ما بدّه برامج. بدّه 20 دقيقة:\n\n1. اختاروا مهمة بتنعمل كل أسبوع.\n2. سجّلوا فويس نوت وانتو بتعملوها.\n3. حوّلوها لسطور قصيرة بأفعال: افتح، افحص، ابعث، سجّل.\n4. جرّبوها على حدا جديد. كل سؤال بيسأله يعني سطر ناقص.\n\nاحفظوها لصبحية الأحد."
+   }
+  },
+  {
+   "id": "p06",
+   "slug": "whatsapp-is-not-a-system",
+   "series": "note",
+   "tone": "ink",
+   "en": [
+    {
+     "t": "cover",
+     "k": "Field notes",
+     "h": "The WhatsApp group is not a system.",
+     "s": "Keep the chat. Move the work."
+    },
+    {
+     "t": "list",
+     "h": "Why it breaks.",
+     "items": [
+      "Decisions get buried in 400 messages.",
+      "Nobody knows who owns the task.",
+      "Files live in someone’s phone."
+     ]
+    },
+    {
+     "t": "vs",
+     "h": "Move the work out.",
+     "a": {
+      "h": "In the group",
+      "items": [
+       "“Who’s on this?”",
+       "“Send the file again”",
+       "“Did we agree?”"
+      ]
+     },
+     "b": {
+      "h": "In one place",
+      "items": [
+       "A task list with owners",
+       "A shared folder",
+       "A short decision log"
+      ]
+     }
+    },
+    {
+     "t": "pt",
+     "n": "✓",
+     "h": "What WhatsApp is good for.",
+     "b": "Quick talk and quick alerts. Then the outcome goes where everyone can find it."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "ar": [
+    {
+     "t": "cover",
+     "k": "ملاحظات من الشغل",
+     "h": "جروب الواتساب مش نظام.",
+     "s": "خلّوا الحكي. وانقلوا الشغل."
+    },
+    {
+     "t": "list",
+     "h": "ليش بيخرب.",
+     "items": [
+      "القرارات بتضيع بين 400 رسالة.",
+      "ما حدا بيعرف مين مسؤول عن المهمة.",
+      "الملفات عايشة بتلفون حدا."
+     ]
+    },
+    {
+     "t": "vs",
+     "h": "انقلوا الشغل لبرّا.",
+     "a": {
+      "h": "بالجروب",
+      "items": [
+       "\"مين ماسك هاي؟\"",
+       "\"ابعث الملف كمان مرة\"",
+       "\"اتفقنا ولا لأ؟\""
+      ]
+     },
+     "b": {
+      "h": "بمكان واحد",
+      "items": [
+       "قائمة مهام مع مسؤول",
+       "فولدر مشترك",
+       "سجل قرارات قصير"
+      ]
+     }
+    },
+    {
+     "t": "pt",
+     "n": "✓",
+     "h": "لشو الواتساب منيح؟",
+     "b": "للحكي السريع والتنبيهات. وبعدين النتيجة بتروح لمكان الكل بيلاقيه."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "cap": {
+    "en": "Most teams in the region run on one WhatsApp group. It works, until it doesn’t.\n\nDecisions get buried. Owners are unclear. Files live in one person’s phone.\n\nKeep the chat for quick talk. Move the work to three simple places: a task list with owners, one shared folder, and a short decision log.\n\nHow many work groups are you in right now? Be honest.",
+    "ar": "أغلب الفرق بالمنطقة ماشية على جروب واتساب واحد. بيزبط، لحد ما ما يزبط.\n\nالقرارات بتضيع. المسؤول مش واضح. والملفات بتلفون شخص واحد.\n\nخلّوا الجروب للحكي السريع. وانقلوا الشغل لثلاث أماكن بسيطة: قائمة مهام مع مسؤولين، فولدر مشترك واحد، وسجل قرارات قصير.\n\nبكم جروب شغل انتو هلأ؟ بصراحة."
+   }
+  },
+  {
+   "id": "p07",
+   "slug": "poll-away-a-week",
+   "series": "ask",
+   "tone": "gold",
+   "en": [
+    {
+     "t": "poll",
+     "q": "You’re away for a week. What breaks first?",
+     "opts": [
+      "Approvals",
+      "Payments",
+      "Client replies",
+      "Everything"
+     ],
+     "s": "Comment A, B, C or D."
+    }
+   ],
+   "ar": [
+    {
+     "t": "poll",
+     "q": "غبتوا أسبوع. شو أول اشي بيخرب؟",
+     "opts": [
+      "الموافقات",
+      "الدفعات",
+      "الرد على الزباين",
+      "كل اشي"
+     ],
+     "s": "اكتبوا أ، ب، ج أو د."
+    }
+   ],
+   "cap": {
+    "en": "Quick one. You are away for a week, no phone. What breaks first?\n\nA. Approvals\nB. Payments\nC. Client replies\nD. Everything\n\nComment your letter. We will build the next posts around the top answer.",
+    "ar": "سؤال سريع. غبتوا أسبوع بدون تلفون. شو أول اشي بيخرب؟\n\nأ. الموافقات\nب. الدفعات\nج. الرد على الزباين\nد. كل اشي\n\nاكتبوا الحرف بالتعليقات. رح نبني البوستات الجاية على الجواب الأكثر."
+   }
+  },
+  {
+   "id": "p08",
+   "slug": "decision-map",
+   "series": "steal",
+   "tone": "white",
+   "en": [
+    {
+     "t": "cover",
+     "k": "Steal this",
+     "h": "Who decides what? A one-page map.",
+     "s": "Stop being the bottleneck."
+    },
+    {
+     "t": "pt",
+     "n": "01",
+     "h": "Three roles. That’s all.",
+     "b": "Decides: one name. Does: the people doing the work. Is told: who needs to know."
+    },
+    {
+     "t": "table",
+     "h": "Example.",
+     "cols": [
+      "Decision",
+      "Decides",
+      "Does",
+      "Is told"
+     ],
+     "rows": [
+      [
+       "Discount over 10%",
+       "Owner",
+       "Sales",
+       "Finance"
+      ],
+      [
+       "New supplier",
+       "Ops lead",
+       "Ops",
+       "Owner"
+      ],
+      [
+       "Refund",
+       "Ops lead",
+       "Support",
+       "Finance"
+      ]
+     ]
+    },
+    {
+     "t": "flow",
+     "h": "Start this week.",
+     "steps": [
+      "List 10 decisions you make often.",
+      "Give each one a single decider.",
+      "Share the page. Stick to it."
+     ]
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "ar": [
+    {
+     "t": "cover",
+     "k": "خذوها جاهزة",
+     "h": "مين بيقرر شو؟ خريطة بصفحة وحدة.",
+     "s": "بطّلوا تكونوا عنق الزجاجة."
+    },
+    {
+     "t": "pt",
+     "n": "01",
+     "h": "ثلاث أدوار. بس.",
+     "b": "بيقرر: اسم واحد. بينفّذ: اللي بيعملوا الشغل. بينبلّغ: اللي لازم يعرف."
+    },
+    {
+     "t": "table",
+     "h": "مثال.",
+     "cols": [
+      "القرار",
+      "بيقرر",
+      "بينفّذ",
+      "بينبلّغ"
+     ],
+     "rows": [
+      [
+       "خصم أكثر من 10%",
+       "المالك",
+       "المبيعات",
+       "المالية"
+      ],
+      [
+       "مورّد جديد",
+       "مدير العمليات",
+       "العمليات",
+       "المالك"
+      ],
+      [
+       "استرجاع مصاري",
+       "مدير العمليات",
+       "خدمة الزباين",
+       "المالية"
+      ]
+     ]
+    },
+    {
+     "t": "flow",
+     "h": "ابدأوا هالأسبوع.",
+     "steps": [
+      "اكتبوا 10 قرارات بتاخدوها كثير.",
+      "أعطوا كل قرار شخص واحد بيقرر.",
+      "شاركوا الصفحة. والتزموا فيها."
+     ]
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "cap": {
+    "en": "If every decision waits for you, you are the bottleneck, not your team.\n\nTry a one-page decision map with three roles:\nDecides: one name only.\nDoes: the people doing the work.\nIs told: whoever needs to know.\n\nList 10 decisions you make often, give each a single decider, and share the page.\n\nSave this and try it before your next team meeting.",
+    "ar": "إذا كل قرار بيستناكم، فانتو عنق الزجاجة، مش فريقكم.\n\nجرّبوا خريطة قرارات بصفحة وحدة بثلاث أدوار:\nبيقرر: اسم واحد بس.\nبينفّذ: اللي بيعملوا الشغل.\nبينبلّغ: اللي لازم يعرف.\n\nاكتبوا 10 قرارات بتاخدوها كثير، أعطوا كل واحد شخص بيقرر، وشاركوا الصفحة.\n\nاحفظوها وجرّبوها قبل اجتماع الفريق الجاي."
+   }
+  },
+  {
+   "id": "p09",
+   "slug": "def-risk",
+   "series": "s101",
+   "tone": "ink",
+   "en": [
+    {
+     "t": "def",
+     "w": "Risk.",
+     "ar": "خطر",
+     "d": "Anything that could cost you money, time or trust, before it happens.",
+     "s": "Not a fear. A list with owners."
+    }
+   ],
+   "ar": [
+    {
+     "t": "def",
+     "w": "Risk.",
+     "ar": "خطر",
+     "d": "أي اشي ممكن يكلّفكم مصاري أو وقت أو ثقة، قبل ما يصير.",
+     "s": "مش خوف. قائمة إلها مسؤولين."
+    }
+   ],
+   "cap": {
+    "en": "Risk: anything that could cost you money, time or trust, before it happens.\n\nIn small businesses, risk usually lives in the owner’s head as a worry. The fix is boring and powerful: write it down, give it an owner, and check it monthly.\n\nNext post: a risk list in 15 minutes.",
+    "ar": "الخطر: أي اشي ممكن يكلّفكم مصاري أو وقت أو ثقة، قبل ما يصير.\n\nبالمشاريع الصغيرة، الخطر عادةً عايش براس صاحب الشغل كقلق. والحل ممل بس قوي: اكتبوه، أعطوه مسؤول، وراجعوه كل شهر.\n\nالبوست الجاي: قائمة مخاطر بـ 15 دقيقة."
+   }
+  },
+  {
+   "id": "p10",
+   "slug": "risk-list-15-min",
+   "series": "steal",
+   "tone": "soft",
+   "en": [
+    {
+     "t": "cover",
+     "k": "Steal this",
+     "h": "A risk list in 15 minutes.",
+     "s": "Two numbers. One action."
+    },
+    {
+     "t": "pt",
+     "n": "01",
+     "h": "List 10 things that could go wrong.",
+     "b": "Key client leaves. Supplier is late. Laptop stolen. Cash runs short in summer."
+    },
+    {
+     "t": "pt",
+     "n": "02",
+     "h": "Score each one.",
+     "b": "How likely, 1 to 3. How bad, 1 to 3. Multiply. A 9 needs attention now."
+    },
+    {
+     "t": "table",
+     "h": "Example.",
+     "cols": [
+      "Risk",
+      "Likely",
+      "Impact",
+      "Score"
+     ],
+     "rows": [
+      [
+       "One client is 50% of sales",
+       "2",
+       "3",
+       "6"
+      ],
+      [
+       "No backup of files",
+       "3",
+       "3",
+       "9"
+      ],
+      [
+       "Late supplier",
+       "2",
+       "2",
+       "4"
+      ]
+     ]
+    },
+    {
+     "t": "pt",
+     "n": "03",
+     "h": "Top three get an owner.",
+     "b": "One name and one action each. Review the list on the first Sunday of every month."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "ar": [
+    {
+     "t": "cover",
+     "k": "خذوها جاهزة",
+     "h": "قائمة مخاطر بـ 15 دقيقة.",
+     "s": "رقمين. وخطوة وحدة."
+    },
+    {
+     "t": "pt",
+     "n": "01",
+     "h": "اكتبوا 10 أشياء ممكن تخرب.",
+     "b": "زبون مهم بيروح. مورّد بيتأخر. لابتوب بينسرق. المصاري بتشحّ بالصيف."
+    },
+    {
+     "t": "pt",
+     "n": "02",
+     "h": "أعطوا كل وحدة علامة.",
+     "b": "قديش محتمل، من 1 لـ 3. قديش مؤذي، من 1 لـ 3. اضربوهم. الـ 9 بدها انتباه هلأ."
+    },
+    {
+     "t": "table",
+     "h": "مثال.",
+     "cols": [
+      "الخطر",
+      "الاحتمال",
+      "الأثر",
+      "العلامة"
+     ],
+     "rows": [
+      [
+       "زبون واحد = 50% من المبيعات",
+       "2",
+       "3",
+       "6"
+      ],
+      [
+       "ما في نسخة احتياطية للملفات",
+       "3",
+       "3",
+       "9"
+      ],
+      [
+       "مورّد متأخر",
+       "2",
+       "2",
+       "4"
+      ]
+     ]
+    },
+    {
+     "t": "pt",
+     "n": "03",
+     "h": "أعلى ثلاثة إلهم مسؤول.",
+     "b": "اسم وخطوة لكل وحدة. راجعوا القائمة أول أحد من كل شهر."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "cap": {
+    "en": "A risk list does not need a consultant or software. It needs 15 minutes:\n\n1. Write 10 things that could go wrong.\n2. Score how likely (1–3) and how bad (1–3). Multiply.\n3. Give the top three an owner and one action.\n4. Review on the first Sunday of the month.\n\nWhat is the highest score on your list? Tell us in the comments.",
+    "ar": "قائمة المخاطر ما بدها مستشار ولا برنامج. بدها 15 دقيقة:\n\n1. اكتبوا 10 أشياء ممكن تخرب.\n2. أعطوا علامة للاحتمال (1–3) وللأثر (1–3). اضربوهم.\n3. أعلى ثلاثة: إلهم مسؤول وخطوة وحدة.\n4. راجعوها أول أحد بالشهر.\n\nشو أعلى علامة طلعت عندكم؟ احكولنا بالتعليقات."
+   }
+  },
+  {
+   "id": "p11",
+   "slug": "outgrown-spreadsheet",
+   "series": "note",
+   "tone": "ocean",
+   "en": [
+    {
+     "t": "cover",
+     "k": "Field notes",
+     "h": "Five signs you’ve outgrown your spreadsheet.",
+     "s": "Number 4 is the expensive one."
+    },
+    {
+     "t": "list",
+     "h": "Signs 1 to 3.",
+     "items": [
+      "Three versions, and nobody knows which is right.",
+      "You copy and paste the same data every week.",
+      "People stop trusting the numbers."
+     ]
+    },
+    {
+     "t": "list",
+     "h": "Signs 4 and 5.",
+     "items": [
+      "Only one person understands the formulas.",
+      "There is no history of who changed what."
+     ]
+    },
+    {
+     "t": "pt",
+     "n": "→",
+     "h": "What to do first.",
+     "b": "Not new software. One master file, one owner, locked formulas, and a change note column."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "ar": [
+    {
+     "t": "cover",
+     "k": "ملاحظات من الشغل",
+     "h": "خمس علامات إنكم كبرتوا على الإكسل.",
+     "s": "رقم 4 هو الغالي."
+    },
+    {
+     "t": "list",
+     "h": "العلامات 1 لـ 3.",
+     "items": [
+      "ثلاث نسخ، وما حدا بيعرف مين الصح.",
+      "بتنسخوا وتلزقوا نفس البيانات كل أسبوع.",
+      "الناس بطّلت تثق بالأرقام."
+     ]
+    },
+    {
+     "t": "list",
+     "h": "العلامات 4 و 5.",
+     "items": [
+      "بس شخص واحد فاهم المعادلات.",
+      "ما في سجل مين غيّر شو."
+     ]
+    },
+    {
+     "t": "pt",
+     "n": "←",
+     "h": "شو تعملوا أول.",
+     "b": "مش برنامج جديد. ملف رئيسي واحد، مسؤول واحد، معادلات مقفولة، وعمود لملاحظات التعديل."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "cap": {
+    "en": "Spreadsheets are great. Until:\n1. There are three versions.\n2. You copy and paste the same data weekly.\n3. Nobody trusts the numbers.\n4. Only one person understands the formulas.\n5. There is no record of who changed what.\n\nBefore buying software, fix the basics: one master file, one owner, locked formulas, a change note column.\n\nHow many of the five do you have?",
+    "ar": "الإكسل ممتاز. لحد ما:\n1. يصير في ثلاث نسخ.\n2. تنسخوا وتلزقوا نفس البيانات كل أسبوع.\n3. ما حدا يثق بالأرقام.\n4. بس شخص واحد يفهم المعادلات.\n5. ما في سجل مين غيّر شو.\n\nقبل ما تشتروا برنامج، صلّحوا الأساس: ملف رئيسي واحد، مسؤول واحد، معادلات مقفولة، وعمود لملاحظات التعديل.\n\nكم وحدة من الخمسة عندكم؟"
+   }
+  },
+  {
+   "id": "p12",
+   "slug": "only-in-your-head",
+   "series": "note",
+   "tone": "gold",
+   "en": [
+    {
+     "t": "quote",
+     "q": "If it’s only in your head, it’s not a process.",
+     "s": "It’s a risk with your name on it.",
+     "big": true
+    }
+   ],
+   "ar": [
+    {
+     "t": "quote",
+     "q": "إذا موجودة بس براسكم، فهي مش طريقة شغل.",
+     "s": "هي خطر عليه اسمكم.",
+     "big": true
+    }
+   ],
+   "cap": {
+    "en": "If it is only in your head, it is not a process. It is a risk with your name on it.\n\nOne task. One page. This week.\n\nTag someone who carries the whole business in their head.",
+    "ar": "إذا موجودة بس براسكم، فهي مش طريقة شغل. هي خطر عليه اسمكم.\n\nمهمة وحدة. صفحة وحدة. هالأسبوع.\n\nمنشنوا حدا شايل كل الشغل براسه."
+   }
+  },
+  {
+   "id": "p13",
+   "slug": "handover-checklist",
+   "series": "steal",
+   "tone": "soft",
+   "en": [
+    {
+     "t": "cover",
+     "k": "Steal this",
+     "h": "The handover checklist, before anyone takes leave.",
+     "s": "So the holiday is actually a holiday."
+    },
+    {
+     "t": "list",
+     "h": "Before you go.",
+     "check": true,
+     "items": [
+      "Open tasks and where each one stands.",
+      "What is due in the next two weeks.",
+      "Who covers what, by name."
+     ]
+    },
+    {
+     "t": "list",
+     "h": "And also.",
+     "check": true,
+     "items": [
+      "Client contacts and the last message sent.",
+      "Where the files live. One link.",
+      "Passwords in a shared vault, never in chat."
+     ]
+    },
+    {
+     "t": "pt",
+     "n": "→",
+     "h": "Make it a habit.",
+     "b": "Same checklist for everyone, every time. Five minutes now saves five calls at the beach."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "ar": [
+    {
+     "t": "cover",
+     "k": "خذوها جاهزة",
+     "h": "قائمة التسليم، قبل ما حدا ياخد إجازة.",
+     "s": "عشان الإجازة تكون إجازة فعلاً."
+    },
+    {
+     "t": "list",
+     "h": "قبل ما تروحوا.",
+     "check": true,
+     "items": [
+      "المهام المفتوحة ووين وصلت كل وحدة.",
+      "شو المستحق بالأسبوعين الجايين.",
+      "مين بيغطي شو، بالاسم."
+     ]
+    },
+    {
+     "t": "list",
+     "h": "وكمان.",
+     "check": true,
+     "items": [
+      "أرقام الزباين وآخر رسالة انبعتت.",
+      "وين الملفات. رابط واحد.",
+      "كلمات السر بخزنة مشتركة، مش بالشات."
+     ]
+    },
+    {
+     "t": "pt",
+     "n": "←",
+     "h": "خلّوها عادة.",
+     "b": "نفس القائمة للكل، كل مرة. خمس دقائق هلأ بتوفّر خمس مكالمات عالبحر."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "cap": {
+    "en": "Before anyone takes leave, run this checklist:\n✓ Open tasks and status\n✓ What is due in two weeks\n✓ Who covers what, by name\n✓ Client contacts and last message\n✓ One link to the files\n✓ Passwords in a shared vault, never in chat\n\nSave it. Share it with your team before Eid.",
+    "ar": "قبل ما حدا ياخد إجازة، مرّوا على هالقائمة:\n✓ المهام المفتوحة ووين وصلت\n✓ شو المستحق بأسبوعين\n✓ مين بيغطي شو، بالاسم\n✓ أرقام الزباين وآخر رسالة\n✓ رابط واحد للملفات\n✓ كلمات السر بخزنة مشتركة، مش بالشات\n\nاحفظوها. وشاركوها مع الفريق قبل العيد."
+   }
+  },
+  {
+   "id": "p14",
+   "slug": "approvals-without-chasing",
+   "series": "steal",
+   "tone": "ink",
+   "en": [
+    {
+     "t": "cover",
+     "k": "Steal this",
+     "h": "Approvals without chasing anyone.",
+     "s": "Five rules. One page."
+    },
+    {
+     "t": "pt",
+     "n": "01",
+     "h": "Set a limit.",
+     "b": "Below 200 JOD? Decide yourself. Above it, ask. The number is yours to choose."
+    },
+    {
+     "t": "pt",
+     "n": "02",
+     "h": "One place to ask.",
+     "b": "Not DMs, calls and hallway chats. One form or one thread."
+    },
+    {
+     "t": "pt",
+     "n": "03",
+     "h": "A deadline and a default.",
+     "b": "No reply in 48 hours means yes. Silence should not stop work."
+    },
+    {
+     "t": "pt",
+     "n": "04",
+     "h": "Log every decision.",
+     "b": "Date, what, who said yes. Next time, nobody needs to ask."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "ar": [
+    {
+     "t": "cover",
+     "k": "خذوها جاهزة",
+     "h": "موافقات بدون ما تلحقوا حدا.",
+     "s": "خمس قواعد. صفحة وحدة."
+    },
+    {
+     "t": "pt",
+     "n": "01",
+     "h": "حطّوا حد.",
+     "b": "أقل من 200 دينار؟ قرروا لحالكم. أكثر، اسألوا. الرقم انتو بتختاروه."
+    },
+    {
+     "t": "pt",
+     "n": "02",
+     "h": "مكان واحد للطلب.",
+     "b": "مش رسائل خاصة ومكالمات وحكي بالممر. فورم واحد أو ثريد واحد."
+    },
+    {
+     "t": "pt",
+     "n": "03",
+     "h": "موعد وجواب افتراضي.",
+     "b": "ما في رد خلال 48 ساعة يعني موافقة. السكوت ما لازم يوقف الشغل."
+    },
+    {
+     "t": "pt",
+     "n": "04",
+     "h": "سجّلوا كل قرار.",
+     "b": "التاريخ، شو، ومين وافق. المرة الجاية ما حدا بيحتاج يسأل."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "cap": {
+    "en": "Approvals are where small businesses lose days.\n\nFour rules that fix most of it:\n1. A limit: below it, decide yourself.\n2. One place to ask.\n3. A deadline and a default: no reply in 48 hours means yes.\n4. A decision log.\n\nWhat is your team’s approval limit today? Do you even have one?",
+    "ar": "الموافقات هي المكان اللي المشاريع الصغيرة بتخسر فيه أيام.\n\nأربع قواعد بتصلّح أغلبها:\n1. حد: تحته، قرروا لحالكم.\n2. مكان واحد للطلب.\n3. موعد وجواب افتراضي: ما في رد بـ 48 ساعة يعني موافقة.\n4. سجل قرارات.\n\nشو حد الموافقة عند فريقكم اليوم؟ أصلاً في حد؟"
+   }
+  },
+  {
+   "id": "p15",
+   "slug": "def-digital-enablement",
+   "series": "s101",
+   "tone": "white",
+   "en": [
+    {
+     "t": "def",
+     "w": "Digital enablement.",
+     "ar": "تمكين رقمي",
+     "d": "Giving your team the right tools, and the habits to actually use them.",
+     "s": "The tool is 20%. The habit is 80%."
+    }
+   ],
+   "ar": [
+    {
+     "t": "def",
+     "w": "Digital enablement.",
+     "ar": "تمكين رقمي",
+     "d": "إنكم تعطوا فريقكم الأدوات الصح، والعادات اللي بتخليهم يستعملوها فعلاً.",
+     "s": "الأداة 20%. العادة 80%."
+    }
+   ],
+   "cap": {
+    "en": "Digital enablement: giving your team the right tools, and the habits to actually use them.\n\nMost \"digital transformation\" fails on the second half. The app is bought, the habit never forms, and the team goes back to WhatsApp.\n\nThe tool is 20%. The habit is 80%.",
+    "ar": "التمكين الرقمي: إنكم تعطوا فريقكم الأدوات الصح، والعادات اللي بتخليهم يستعملوها فعلاً.\n\nأغلب \"التحول الرقمي\" بيفشل بالنص الثاني. التطبيق بينشرى، العادة ما بتتكوّن، والفريق بيرجع للواتساب.\n\nالأداة 20%. العادة 80%."
+   }
+  },
+  {
+   "id": "p16",
+   "slug": "why-new-tools-fail",
+   "series": "note",
+   "tone": "soft",
+   "en": [
+    {
+     "t": "cover",
+     "k": "Field notes",
+     "h": "Why new tools fail, and how to make them stick.",
+     "s": "Before you pay for another app."
+    },
+    {
+     "t": "list",
+     "h": "Why they fail.",
+     "items": [
+      "The tool came before the process.",
+      "Nobody owns it.",
+      "Too many features on day one.",
+      "The old way is still allowed."
+     ]
+    },
+    {
+     "t": "flow",
+     "h": "How to make it stick.",
+     "steps": [
+      "Start with one use case only.",
+      "Name one champion on the team.",
+      "Set a date the old way stops.",
+      "Check in after two weeks."
+     ]
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "ar": [
+    {
+     "t": "cover",
+     "k": "ملاحظات من الشغل",
+     "h": "ليش الأدوات الجديدة بتفشل، وكيف تثبّتوها.",
+     "s": "قبل ما تدفعوا على تطبيق كمان."
+    },
+    {
+     "t": "list",
+     "h": "ليش بتفشل.",
+     "items": [
+      "الأداة إجت قبل طريقة الشغل.",
+      "ما إلها صاحب.",
+      "ميزات كثير من أول يوم.",
+      "الطريقة القديمة لسا مسموحة."
+     ]
+    },
+    {
+     "t": "flow",
+     "h": "كيف تثبتوها.",
+     "steps": [
+      "ابدأوا باستعمال واحد بس.",
+      "سمّوا شخص واحد بالفريق مسؤول عنها.",
+      "حدّدوا تاريخ بتوقف فيه الطريقة القديمة.",
+      "راجعوا بعد أسبوعين."
+     ]
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "cap": {
+    "en": "New tools fail for four reasons: the tool came before the process, nobody owns it, too much on day one, and the old way is still allowed.\n\nTo make it stick: one use case, one champion, a date the old way stops, and a check-in after two weeks.\n\nWhich tool did your team stop using? No judgement.",
+    "ar": "الأدوات الجديدة بتفشل لأربع أسباب: الأداة إجت قبل طريقة الشغل، ما إلها صاحب، كثير من أول يوم، والطريقة القديمة لسا مسموحة.\n\nعشان تثبت: استعمال واحد، شخص مسؤول، تاريخ بتوقف فيه الطريقة القديمة، ومراجعة بعد أسبوعين.\n\nأي أداة الفريق بطّل يستعملها؟ بدون أحكام."
+   }
+  },
+  {
+   "id": "p17",
+   "slug": "one-source-of-truth",
+   "series": "s101",
+   "tone": "ink",
+   "en": [
+    {
+     "t": "cover",
+     "k": "Systems 101",
+     "h": "One source of truth.",
+     "s": "The rule that ends half your arguments."
+    },
+    {
+     "t": "pt",
+     "n": "01",
+     "h": "What it means.",
+     "b": "For each important list, there is one place that is “the real one”. Everything else is a copy."
+    },
+    {
+     "t": "list",
+     "h": "Start with these three.",
+     "items": [
+      "One client list.",
+      "One price list.",
+      "One task board."
+     ]
+    },
+    {
+     "t": "quote",
+     "q": "If it’s not there, it didn’t happen.",
+     "s": "Say it kindly. Say it every time."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "ar": [
+    {
+     "t": "cover",
+     "k": "أنظمة 101",
+     "h": "مصدر واحد للحقيقة.",
+     "s": "القاعدة اللي بتنهي نص خناقاتكم."
+    },
+    {
+     "t": "pt",
+     "n": "01",
+     "h": "شو معناها.",
+     "b": "لكل قائمة مهمة، في مكان واحد هو \"الأصلي\". وكل اشي غيره نسخة."
+    },
+    {
+     "t": "list",
+     "h": "ابدأوا بهدول الثلاثة.",
+     "items": [
+      "قائمة زباين وحدة.",
+      "قائمة أسعار وحدة.",
+      "لوح مهام واحد."
+     ]
+    },
+    {
+     "t": "quote",
+     "q": "إذا مش موجودة هناك، فما صارت.",
+     "s": "احكوها بلطف. واحكوها كل مرة."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "cap": {
+    "en": "One source of truth: for every important list, one place is the real one. Everything else is a copy.\n\nStart with three: one client list, one price list, one task board.\n\nThen the rule: if it is not there, it did not happen.\n\nWhich list in your business has the most versions?",
+    "ar": "مصدر واحد للحقيقة: لكل قائمة مهمة، في مكان واحد هو الأصلي. وكل اشي غيره نسخة.\n\nابدأوا بثلاثة: قائمة زباين وحدة، قائمة أسعار وحدة، ولوح مهام واحد.\n\nوبعدين القاعدة: إذا مش موجودة هناك، فما صارت.\n\nأي قائمة بمشروعكم إلها أكثر عدد نسخ؟"
+   }
+  },
+  {
+   "id": "p18",
+   "slug": "poll-two-weeks",
+   "series": "ask",
+   "tone": "ocean",
+   "en": [
+    {
+     "t": "poll",
+     "q": "Could your business run two weeks without you?",
+     "opts": [
+      "Yes, easily",
+      "Mostly",
+      "Not yet",
+      "Not a chance"
+     ],
+     "s": "Comment your answer. No shame in “not yet”."
+    }
+   ],
+   "ar": [
+    {
+     "t": "poll",
+     "q": "مشروعكم بيمشي أسبوعين بدونكم؟",
+     "opts": [
+      "أكيد، بسهولة",
+      "تقريباً",
+      "لسا",
+      "مستحيل"
+     ],
+     "s": "اكتبوا جوابكم. \"لسا\" مش عيب."
+    }
+   ],
+   "cap": {
+    "en": "Honest check: could your business run two weeks without you?\n\nYes, easily / Mostly / Not yet / Not a chance\n\nMost founders we talk to say \"not yet\". That is the starting line, not a failure. Comment your answer and we will share what moves people from \"not yet\" to \"mostly\".",
+    "ar": "سؤال بصراحة: مشروعكم بيمشي أسبوعين بدونكم؟\n\nأكيد، بسهولة / تقريباً / لسا / مستحيل\n\nأغلب أصحاب المشاريع اللي بنحكي معهم بيقولوا \"لسا\". وهاد خط البداية، مش فشل. اكتبوا جوابكم، ورح نشارك شو اللي بينقل الناس من \"لسا\" لـ \"تقريباً\"."
+   }
+  },
+  {
+   "id": "p19",
+   "slug": "five-numbers-monthly",
+   "series": "steal",
+   "tone": "white",
+   "en": [
+    {
+     "t": "cover",
+     "k": "Steal this",
+     "h": "The one-page monthly report: five numbers.",
+     "s": "Ten minutes, first Sunday of the month."
+    },
+    {
+     "t": "table",
+     "h": "The five numbers.",
+     "cols": [
+      "Number",
+      "Why it matters"
+     ],
+     "rows": [
+      [
+       "Cash in the bank",
+       "Can we pay what is due?"
+      ],
+      [
+       "Money owed to us",
+       "Who must we chase?"
+      ],
+      [
+       "Money we owe",
+       "What is coming out?"
+      ],
+      [
+       "Sales vs last month",
+       "Up, flat or down?"
+      ],
+      [
+       "One ops number",
+       "Late orders, complaints or returns"
+      ]
+     ]
+    },
+    {
+     "t": "pt",
+     "n": "→",
+     "h": "How to use it.",
+     "b": "Same page, same order, every month. Circle anything that moved more than 10%, and ask why."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "ar": [
+    {
+     "t": "cover",
+     "k": "خذوها جاهزة",
+     "h": "تقرير شهري بصفحة وحدة: خمس أرقام.",
+     "s": "عشر دقائق، أول أحد بالشهر."
+    },
+    {
+     "t": "table",
+     "h": "الخمس أرقام.",
+     "cols": [
+      "الرقم",
+      "ليش مهم"
+     ],
+     "rows": [
+      [
+       "المصاري بالبنك",
+       "بنقدر ندفع المستحق؟"
+      ],
+      [
+       "مصاري إلنا عند الناس",
+       "مين لازم نلحق؟"
+      ],
+      [
+       "مصاري علينا",
+       "شو طالع؟"
+      ],
+      [
+       "المبيعات مقابل الشهر الماضي",
+       "طالعة، ثابتة، ولا نازلة؟"
+      ],
+      [
+       "رقم تشغيلي واحد",
+       "طلبيات متأخرة، شكاوي، أو مرتجعات"
+      ]
+     ]
+    },
+    {
+     "t": "pt",
+     "n": "←",
+     "h": "كيف تستعملوه.",
+     "b": "نفس الصفحة، نفس الترتيب، كل شهر. أي رقم تحرّك أكثر من 10%، حطّوا عليه دائرة واسألوا ليش."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "cap": {
+    "en": "You do not need a dashboard. You need five numbers on one page, every month:\n\n1. Cash in the bank\n2. Money owed to you\n3. Money you owe\n4. Sales vs last month\n5. One operations number (late orders, complaints or returns)\n\nCircle anything that moved more than 10% and ask why.\n\nSave this for the first Sunday of the month.",
+    "ar": "ما بدكم داشبورد. بدكم خمس أرقام بصفحة وحدة، كل شهر:\n\n1. المصاري بالبنك\n2. مصاري إلكم عند الناس\n3. مصاري عليكم\n4. المبيعات مقابل الشهر الماضي\n5. رقم تشغيلي واحد (طلبيات متأخرة، شكاوي أو مرتجعات)\n\nأي رقم تحرّك أكثر من 10%، حطّوا عليه دائرة واسألوا ليش.\n\nاحفظوها لأول أحد بالشهر."
+   }
+  },
+  {
+   "id": "p20",
+   "slug": "meetings-that-decide",
+   "series": "steal",
+   "tone": "gold",
+   "en": [
+    {
+     "t": "cover",
+     "k": "Steal this",
+     "h": "Meetings that end with decisions.",
+     "s": "Before. During. After."
+    },
+    {
+     "t": "pt",
+     "n": "01",
+     "h": "Before: write the agenda as questions.",
+     "b": "“Do we hire for sales in Q1?” beats “Sales update”. Questions force answers."
+    },
+    {
+     "t": "pt",
+     "n": "02",
+     "h": "During: owner and date for everything.",
+     "b": "No owner, no date, no decision. Write it on the screen as you go."
+    },
+    {
+     "t": "pt",
+     "n": "03",
+     "h": "After: three lines, one place.",
+     "b": "What we decided. Who does what. By when. Posted within the hour."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "ar": [
+    {
+     "t": "cover",
+     "k": "خذوها جاهزة",
+     "h": "اجتماعات بتخلص بقرارات.",
+     "s": "قبل. خلال. بعد."
+    },
+    {
+     "t": "pt",
+     "n": "01",
+     "h": "قبل: اكتبوا الأجندة كأسئلة.",
+     "b": "\"بنوظّف مبيعات بأول ربع؟\" أحسن من \"تحديث المبيعات\". الأسئلة بتجبركم تجاوبوا."
+    },
+    {
+     "t": "pt",
+     "n": "02",
+     "h": "خلال: مسؤول وتاريخ لكل اشي.",
+     "b": "بدون مسؤول وتاريخ، ما في قرار. اكتبوه عالشاشة وانتو ماشيين."
+    },
+    {
+     "t": "pt",
+     "n": "03",
+     "h": "بعد: ثلاث سطور، بمكان واحد.",
+     "b": "شو قررنا. مين بيعمل شو. لإمتى. بينزل خلال ساعة."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "cap": {
+    "en": "A meeting without a decision is a conversation with a calendar invite.\n\nBefore: write the agenda as questions.\nDuring: every action gets an owner and a date.\nAfter: three lines in one place, within the hour.\n\nTry it on your next meeting and tell us what changed.",
+    "ar": "اجتماع بدون قرار هو حكي مع دعوة على التقويم.\n\nقبل: اكتبوا الأجندة كأسئلة.\nخلال: كل خطوة إلها مسؤول وتاريخ.\nبعد: ثلاث سطور بمكان واحد، خلال ساعة.\n\nجرّبوها بالاجتماع الجاي واحكولنا شو تغيّر."
+   }
+  },
+  {
+   "id": "p21",
+   "slug": "hustle-doesnt-scale",
+   "series": "note",
+   "tone": "ink",
+   "en": [
+    {
+     "t": "quote",
+     "q": "Hustle doesn’t scale. Systems do.",
+     "s": "Work hard on the work once. Then let the system repeat it.",
+     "big": true
+    }
+   ],
+   "ar": [
+    {
+     "t": "quote",
+     "q": "التعب ما بيكبر معكم. الأنظمة بتكبر.",
+     "s": "اتعبوا عالشغلة مرة وحدة. وبعدين خلّوا النظام يكرّرها.",
+     "big": true
+    }
+   ],
+   "cap": {
+    "en": "Hustle does not scale. Systems do.\n\nWorking late fixes today. Writing it down fixes every day after.\n\nWhat is one thing you did manually this week that you will do again next week?",
+    "ar": "التعب ما بيكبر معكم. الأنظمة بتكبر.\n\nالسهر بيصلّح اليوم. الكتابة بتصلّح كل يوم بعده.\n\nشو الشغلة اللي عملتوها بإيدكم هالأسبوع ورح تعيدوها الأسبوع الجاي؟"
+   }
+  },
+  {
+   "id": "p22",
+   "slug": "onboard-in-five-days",
+   "series": "steal",
+   "tone": "soft",
+   "en": [
+    {
+     "t": "cover",
+     "k": "Steal this",
+     "h": "Onboard a new hire in five days, without you.",
+     "s": "Day by day."
+    },
+    {
+     "t": "table",
+     "h": "The five days.",
+     "cols": [
+      "Day",
+      "Focus"
+     ],
+     "rows": [
+      [
+       "1",
+       "Tools, access, and who is who."
+      ],
+      [
+       "2",
+       "Shadow the work. Ask everything."
+      ],
+      [
+       "3",
+       "Do it with help."
+      ],
+      [
+       "4",
+       "Do it alone. Someone checks."
+      ],
+      [
+       "5",
+       "Feedback, and fix the checklist."
+      ]
+     ]
+    },
+    {
+     "t": "pt",
+     "n": "→",
+     "h": "The secret is day 5.",
+     "b": "Each new person improves the checklist for the next one. The system gets better every hire."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "ar": [
+    {
+     "t": "cover",
+     "k": "خذوها جاهزة",
+     "h": "استقبلوا موظف جديد بخمس أيام، بدونكم.",
+     "s": "يوم بيوم."
+    },
+    {
+     "t": "table",
+     "h": "الخمس أيام.",
+     "cols": [
+      "اليوم",
+      "التركيز"
+     ],
+     "rows": [
+      [
+       "1",
+       "الأدوات، الصلاحيات، ومين مين."
+      ],
+      [
+       "2",
+       "يتفرّج عالشغل. ويسأل كل اشي."
+      ],
+      [
+       "3",
+       "يعملها مع مساعدة."
+      ],
+      [
+       "4",
+       "يعملها لحاله. وحدا بيراجع."
+      ],
+      [
+       "5",
+       "ملاحظات، وتصليح القائمة."
+      ]
+     ]
+    },
+    {
+     "t": "pt",
+     "n": "←",
+     "h": "السر باليوم الخامس.",
+     "b": "كل شخص جديد بيحسّن القائمة للي بعده. النظام بيتحسّن مع كل توظيف."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "cap": {
+    "en": "A five-day onboarding that does not need the owner in the room:\nDay 1: tools, access, who is who\nDay 2: shadow and ask\nDay 3: do it with help\nDay 4: do it alone, checked\nDay 5: feedback, and update the checklist\n\nDay 5 is the secret. Every new hire makes the system better for the next.",
+    "ar": "استقبال بخمس أيام ما بيحتاج صاحب الشغل يكون موجود:\nيوم 1: الأدوات، الصلاحيات، مين مين\nيوم 2: يتفرّج ويسأل\nيوم 3: يعملها مع مساعدة\nيوم 4: يعملها لحاله، وحدا بيراجع\nيوم 5: ملاحظات، وتحديث القائمة\n\nاليوم الخامس هو السر. كل موظف جديد بيحسّن النظام للي بعده."
+   }
+  },
+  {
+   "id": "p23",
+   "slug": "five-money-leaks",
+   "series": "note",
+   "tone": "ink",
+   "en": [
+    {
+     "t": "cover",
+     "k": "Field notes",
+     "h": "Five places money quietly leaves a small business.",
+     "s": "None of them feel urgent. All of them add up."
+    },
+    {
+     "t": "list",
+     "h": "Leaks 1 to 3.",
+     "items": [
+      "Invoices nobody chases.",
+      "Subscriptions nobody uses.",
+      "Discounts with no rule."
+     ]
+    },
+    {
+     "t": "list",
+     "h": "Leaks 4 and 5.",
+     "items": [
+      "Rework from unclear orders.",
+      "Stock nobody counts."
+     ]
+    },
+    {
+     "t": "pt",
+     "n": "→",
+     "h": "One fix for each, this month.",
+     "b": "A weekly chase list. A subscription audit. A discount limit. An order checklist. A monthly count."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "ar": [
+    {
+     "t": "cover",
+     "k": "ملاحظات من الشغل",
+     "h": "خمس أماكن المصاري بتطلع منها بهدوء.",
+     "s": "ولا وحدة بتحسوها مستعجلة. بس كلهم بيتجمّعوا."
+    },
+    {
+     "t": "list",
+     "h": "التسريبات 1 لـ 3.",
+     "items": [
+      "فواتير ما حدا بيلحقها.",
+      "اشتراكات ما حدا بيستعملها.",
+      "خصومات بدون قاعدة."
+     ]
+    },
+    {
+     "t": "list",
+     "h": "التسريبات 4 و 5.",
+     "items": [
+      "شغل بينعاد بسبب طلبات مش واضحة.",
+      "بضاعة ما حدا بيعدّها."
+     ]
+    },
+    {
+     "t": "pt",
+     "n": "←",
+     "h": "حل لكل وحدة، هالشهر.",
+     "b": "قائمة متابعة أسبوعية. مراجعة اشتراكات. حد للخصم. قائمة فحص للطلبات. جرد شهري."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "cap": {
+    "en": "Five quiet money leaks:\n1. Invoices nobody chases\n2. Subscriptions nobody uses\n3. Discounts with no rule\n4. Rework from unclear orders\n5. Stock nobody counts\n\nPick one and fix it this month. Which one is biggest for you?",
+    "ar": "خمس تسريبات مصاري هادية:\n1. فواتير ما حدا بيلحقها\n2. اشتراكات ما حدا بيستعملها\n3. خصومات بدون قاعدة\n4. شغل بينعاد بسبب طلبات مش واضحة\n5. بضاعة ما حدا بيعدّها\n\nاختاروا وحدة وصلّحوها هالشهر. أي وحدة الأكبر عندكم؟"
+   }
+  },
+  {
+   "id": "p24",
+   "slug": "def-workflow",
+   "series": "s101",
+   "tone": "gold",
+   "en": [
+    {
+     "t": "def",
+     "w": "Workflow.",
+     "ar": "مسار الشغل",
+     "d": "The path work takes from request to done, with nobody asking “where is it?”",
+     "s": "If people keep asking, the path is not clear yet."
+    }
+   ],
+   "ar": [
+    {
+     "t": "def",
+     "w": "Workflow.",
+     "ar": "مسار الشغل",
+     "d": "الطريق اللي بيمشيه الشغل من الطلب لحد ما يخلص، بدون ما حدا يسأل \"وين وصلت؟\"",
+     "s": "إذا الناس ضايلة تسأل، يعني الطريق لسا مش واضح."
+    }
+   ],
+   "cap": {
+    "en": "Workflow: the path work takes from request to done, with nobody asking \"where is it?\"\n\nCount how many times this week someone asked \"where is it?\" That number is your workflow score.\n\nNext: map one workflow on a napkin.",
+    "ar": "مسار الشغل: الطريق اللي بيمشيه الشغل من الطلب لحد ما يخلص، بدون ما حدا يسأل \"وين وصلت؟\"\n\nعدّوا كم مرة هالأسبوع حدا سأل \"وين وصلت؟\". هاد الرقم هو علامة مسار شغلكم.\n\nالجاي: ارسموا مسار شغل على محرمة."
+   }
+  },
+  {
+   "id": "p25",
+   "slug": "map-a-workflow",
+   "series": "steal",
+   "tone": "white",
+   "en": [
+    {
+     "t": "cover",
+     "k": "Steal this",
+     "h": "Map one workflow on a napkin.",
+     "s": "Ten minutes. One pen."
+    },
+    {
+     "t": "flow",
+     "h": "Draw the path.",
+     "steps": [
+      "Start: what triggers it?",
+      "Steps: who does what, in order.",
+      "Handoffs: where it changes hands.",
+      "Done: what does finished look like?"
+     ]
+    },
+    {
+     "t": "pt",
+     "n": "!",
+     "h": "Now mark the waits.",
+     "b": "Circle every place work sits waiting. That is where the days go, not in the work itself."
+    },
+    {
+     "t": "pt",
+     "n": "→",
+     "h": "Fix the longest wait first.",
+     "b": "Usually an approval or a missing piece of information. One rule can remove it."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "ar": [
+    {
+     "t": "cover",
+     "k": "خذوها جاهزة",
+     "h": "ارسموا مسار شغل واحد على محرمة.",
+     "s": "عشر دقائق. قلم واحد."
+    },
+    {
+     "t": "flow",
+     "h": "ارسموا الطريق.",
+     "steps": [
+      "البداية: شو اللي بيبلّشها؟",
+      "الخطوات: مين بيعمل شو، بالترتيب.",
+      "التسليمات: وين بتنتقل من إيد لإيد.",
+      "النهاية: كيف شكل \"خلصت\"؟"
+     ]
+    },
+    {
+     "t": "pt",
+     "n": "!",
+     "h": "هلأ علّموا الانتظار.",
+     "b": "حطّوا دائرة على كل مكان الشغل بيستنى فيه. هون بتروح الأيام، مش بالشغل نفسه."
+    },
+    {
+     "t": "pt",
+     "n": "←",
+     "h": "صلّحوا أطول انتظار أول.",
+     "b": "عادةً موافقة أو معلومة ناقصة. قاعدة وحدة ممكن تشيله."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "cap": {
+    "en": "Map one workflow on a napkin:\n1. What starts it?\n2. Who does what, in order?\n3. Where does it change hands?\n4. What does done look like?\n\nThen circle every wait. The days are lost in the waits, not the work. Fix the longest one first.",
+    "ar": "ارسموا مسار شغل على محرمة:\n1. شو اللي بيبلّشه؟\n2. مين بيعمل شو، بالترتيب؟\n3. وين بينتقل من إيد لإيد؟\n4. كيف شكل \"خلص\"؟\n\nبعدين حطّوا دائرة على كل انتظار. الأيام بتضيع بالانتظار، مش بالشغل. صلّحوا الأطول أول."
+   }
+  },
+  {
+   "id": "p26",
+   "slug": "built-rafiq",
+   "series": "built",
+   "tone": "ink",
+   "en": [
+    {
+     "t": "cover",
+     "k": "Built by OOS",
+     "h": "Salary gone by the 20th? We built a fix.",
+     "s": "RAFIQ. Free. Private. On any phone."
+    },
+    {
+     "t": "phone",
+     "h": "One number every morning.",
+     "b": "How much you can safely spend today, and still make it to payday."
+    },
+    {
+     "t": "list",
+     "h": "How it works.",
+     "items": [
+      "You enter what you have and what you owe.",
+      "Bills and debts due before payday are set aside.",
+      "What is left is split across the days."
+     ]
+    },
+    {
+     "t": "pt",
+     "n": "0",
+     "h": "Servers that see your numbers.",
+     "b": "No account. No sign-up. Everything stays on your phone. The full guide is linked in our bio."
+    },
+    {
+     "t": "end",
+     "h": "try it.",
+     "s": "Free guide and app: link in bio."
+    }
+   ],
+   "ar": [
+    {
+     "t": "cover",
+     "k": "من شغل OOS",
+     "h": "الراتب بيخلص قبل 20 بالشهر؟ عملنالها حل.",
+     "s": "RAFIQ. مجاني. خاص. على أي تلفون."
+    },
+    {
+     "t": "phone",
+     "h": "رقم واحد كل صبح.",
+     "b": "قديش بتقدروا تصرفوا اليوم بأمان، وتضلّوا واصلين للراتب."
+    },
+    {
+     "t": "list",
+     "h": "كيف بيشتغل.",
+     "items": [
+      "بتدخّلوا شو معكم وشو عليكم.",
+      "الفواتير والأقساط قبل الراتب بتنحجز.",
+      "اللي ضايل بيتقسم على الأيام."
+     ]
+    },
+    {
+     "t": "pt",
+     "n": "0",
+     "h": "سيرفرات بتشوف أرقامكم.",
+     "b": "بدون حساب. بدون تسجيل. كل اشي بيضل على تلفونكم. الدليل كامل بالرابط بالبايو."
+    },
+    {
+     "t": "end",
+     "h": "جرّبوه.",
+     "s": "الدليل والتطبيق مجاناً: الرابط بالبايو."
+    }
+   ],
+   "cap": {
+    "en": "We practise what we write about. RAFIQ is a small system we built for a very common problem: salary gone by the 20th.\n\nYou enter what you have and what you owe. RAFIQ sets aside bills and debts due before payday, and gives you one number each morning: what you can safely spend today.\n\nFree. No sign-up. Your numbers never leave your phone.\n\nThe guide (English and Arabic) is linked in our bio.",
+    "ar": "بنطبّق اللي بنكتب عنه. RAFIQ نظام صغير عملناه لمشكلة منتشرة كثير: الراتب بيخلص قبل 20 بالشهر.\n\nبتدخّلوا شو معكم وشو عليكم. RAFIQ بيحجز الفواتير والأقساط اللي قبل الراتب، وبيعطيكم رقم واحد كل صبح: قديش بتقدروا تصرفوا اليوم بأمان.\n\nمجاني. بدون تسجيل. أرقامكم ما بتطلع من تلفونكم.\n\nالدليل (عربي وإنجليزي) بالرابط بالبايو."
+   }
+  },
+  {
+   "id": "p27",
+   "slug": "built-reading-space",
+   "series": "built",
+   "tone": "ocean",
+   "en": [
+    {
+     "t": "site",
+     "h": "A reading space, built to read well on any screen.",
+     "d": "osamashakman.net",
+     "s": "Built by OOS."
+    }
+   ],
+   "ar": [
+    {
+     "t": "site",
+     "h": "مساحة قراءة، مبنية عشان تنقرأ مرتاح على أي شاشة.",
+     "d": "osamashakman.net",
+     "s": "من شغل OOS."
+    }
+   ],
+   "cap": {
+    "en": "Built by OOS: osamashakman.net, a digital reading space built to read well on any screen.\n\nSmall builds like this are how we test our own method: start from what the reader needs, keep it simple, and make it easy to keep running.",
+    "ar": "من شغل OOS: osamashakman.net، مساحة قراءة رقمية مبنية عشان تنقرأ مرتاح على أي شاشة.\n\nالمشاريع الصغيرة هيك هي طريقتنا نجرّب منهجيتنا: نبدأ من شو بدّه القارئ، نخلّيها بسيطة، ونخلّيها سهلة تضل ماشية."
+   }
+  },
+  {
+   "id": "p28",
+   "slug": "fix-before-you-hire",
+   "series": "note",
+   "tone": "soft",
+   "en": [
+    {
+     "t": "cover",
+     "k": "Field notes",
+     "h": "Before you hire, fix the process.",
+     "s": "Hiring into chaos multiplies chaos."
+    },
+    {
+     "t": "list",
+     "h": "Four questions first.",
+     "check": true,
+     "items": [
+      "Is the job written down?",
+      "Do we know what good looks like?",
+      "Are the tools and access ready?",
+      "Who trains them, and when?"
+     ]
+    },
+    {
+     "t": "pt",
+     "n": "→",
+     "h": "Four yes answers?",
+     "b": "Hire. Anything less, and you are paying someone to learn your mess."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "ar": [
+    {
+     "t": "cover",
+     "k": "ملاحظات من الشغل",
+     "h": "قبل ما توظّفوا، صلّحوا طريقة الشغل.",
+     "s": "التوظيف بالفوضى بيضاعف الفوضى."
+    },
+    {
+     "t": "list",
+     "h": "أربع أسئلة أول.",
+     "check": true,
+     "items": [
+      "الوظيفة مكتوبة؟",
+      "بنعرف كيف شكل الشغل المنيح؟",
+      "الأدوات والصلاحيات جاهزة؟",
+      "مين بيدرّبه، وإمتى؟"
+     ]
+    },
+    {
+     "t": "pt",
+     "n": "←",
+     "h": "أربع أجوبة \"آه\"؟",
+     "b": "وظّفوا. أقل من هيك، يعني بتدفعوا لحدا يتعلّم فوضاكم."
+    },
+    {
+     "t": "end"
+    }
+   ],
+   "cap": {
+    "en": "Hiring into chaos multiplies chaos.\n\nBefore you hire, answer four questions:\n✓ Is the job written down?\n✓ Do we know what good looks like?\n✓ Are tools and access ready?\n✓ Who trains them, and when?\n\nFour yes answers: hire. Anything less: fix first.",
+    "ar": "التوظيف بالفوضى بيضاعف الفوضى.\n\nقبل ما توظّفوا، جاوبوا على أربع أسئلة:\n✓ الوظيفة مكتوبة؟\n✓ بنعرف كيف شكل الشغل المنيح؟\n✓ الأدوات والصلاحيات جاهزة؟\n✓ مين بيدرّبه، وإمتى؟\n\nأربع أجوبة \"آه\": وظّفوا. أقل: صلّحوا أول."
+   }
+  },
+  {
+   "id": "p29",
+   "slug": "ask-what-next",
+   "series": "ask",
+   "tone": "white",
+   "en": [
+    {
+     "t": "poll",
+     "q": "What should we break down next?",
+     "opts": [
+      "Pricing",
+      "Hiring",
+      "Cash flow",
+      "Client service"
+     ],
+     "s": "Comment one word. The top answer is next week’s post."
+    }
+   ],
+   "ar": [
+    {
+     "t": "poll",
+     "q": "شو نشرح الأسبوع الجاي؟",
+     "opts": [
+      "التسعير",
+      "التوظيف",
+      "السيولة",
+      "خدمة الزباين"
+     ],
+     "s": "اكتبوا كلمة وحدة. الجواب الأكثر هو بوست الأسبوع الجاي."
+    }
+   ],
+   "cap": {
+    "en": "You choose next week’s post.\n\nPricing / Hiring / Cash flow / Client service\n\nComment one word. The most common answer becomes a step-by-step carousel next week.",
+    "ar": "انتو بتختاروا بوست الأسبوع الجاي.\n\nالتسعير / التوظيف / السيولة / خدمة الزباين\n\nاكتبوا كلمة وحدة. الجواب الأكثر رح يصير شرح خطوة بخطوة الأسبوع الجاي."
+   }
+  },
+  {
+   "id": "p30",
+   "slug": "our-principles",
+   "series": "note",
+   "tone": "ink",
+   "en": [
+    {
+     "t": "cover",
+     "k": "Field notes",
+     "h": "Five principles we work by.",
+     "s": "Steal them for your team."
+    },
+    {
+     "t": "list",
+     "h": "One to three.",
+     "items": [
+      "Simple beats clever.",
+      "Write it down.",
+      "One owner per thing."
+     ]
+    },
+    {
+     "t": "list",
+     "h": "Four and five.",
+     "items": [
+      "Small steps, every week.",
+      "Systems serve people, not the other way."
+     ]
+    },
+    {
+     "t": "quote",
+     "q": "engineering change.",
+     "s": "We are building this community in public. Glad you are here."
+    },
+    {
+     "t": "end",
+     "h": "follow along.",
+     "s": "One useful system, every week."
+    }
+   ],
+   "ar": [
+    {
+     "t": "cover",
+     "k": "ملاحظات من الشغل",
+     "h": "خمس مبادئ بنشتغل فيها.",
+     "s": "خذوها لفريقكم."
+    },
+    {
+     "t": "list",
+     "h": "واحد لثلاثة.",
+     "items": [
+      "البسيط أحسن من الشاطر.",
+      "اكتبوها.",
+      "لكل اشي مسؤول واحد."
+     ]
+    },
+    {
+     "t": "list",
+     "h": "أربعة وخمسة.",
+     "items": [
+      "خطوات صغيرة، كل أسبوع.",
+      "الأنظمة بتخدم الناس، مش العكس."
+     ]
+    },
+    {
+     "t": "quote",
+     "q": "engineering change.",
+     "s": "عم نبني هالمجتمع قدام الكل. مبسوطين إنكم هون."
+    },
+    {
+     "t": "end",
+     "h": "تابعونا.",
+     "s": "كل أسبوع نظام واحد مفيد."
+    }
+   ],
+   "cap": {
+    "en": "Five principles we work by:\n1. Simple beats clever.\n2. Write it down.\n3. One owner per thing.\n4. Small steps, every week.\n5. Systems serve people, not the other way round.\n\nWe are building this community in public, before we build anything else. Glad you are here.\n\nengineering change.",
+    "ar": "خمس مبادئ بنشتغل فيها:\n1. البسيط أحسن من الشاطر.\n2. اكتبوها.\n3. لكل اشي مسؤول واحد.\n4. خطوات صغيرة، كل أسبوع.\n5. الأنظمة بتخدم الناس، مش العكس.\n\nعم نبني هالمجتمع قدام الكل، قبل ما نبني أي اشي ثاني. مبسوطين إنكم هون.\n\nengineering change."
+   }
+  }
+ ]
+}
