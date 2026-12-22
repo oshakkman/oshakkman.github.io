@@ -465,9 +465,12 @@ html,main{overflow-x:clip}
 .pidx a:hover{background:rgba(255,255,255,.06)}
 .pidx .n{font:500 11px var(--h);color:var(--gold)}.pidx b{font:600 17px/1.2 var(--h)}.pidx a span:last-child{font-size:13px;color:var(--mut)}
 .case .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:start}
-.case .cl{display:grid;gap:14px;align-content:start}
+.case .cl{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start;container-type:inline-size}
+.case .cr{min-width:0}
 .case .wmk{font:600 clamp(48px,8vw,112px)/.95 var(--h);letter-spacing:-.03em;margin-top:6px}
-#osama .wmk{font-size:clamp(34px,5.4vw,80px)}
+#osama .wmk{font-size:min(clamp(34px,5.4vw,80px),9.4cqi)}
+.case .wmk{max-width:100%;overflow-wrap:anywhere}
+#space .wmk,#rafiq .wmk{font-size:min(clamp(48px,8vw,112px),22cqi)}
 .case .wmk .d{color:var(--gold)}.t-gold .case .wmk .d,.case.t-ocean .wmk .d{color:var(--gold)}
 .case .csub{font:500 clamp(18px,1.8vw,24px)/1.2 var(--h);color:var(--mut)}
 .case .btns{margin-top:6px}

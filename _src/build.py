@@ -10,7 +10,7 @@ from strings import L, OFFERS, Q_AREA, AREA_NOTES, AREA_OFFER, STARTER, NOTE_TOO
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://oshakkman.github.io'
-V = '6'  # bump to make browsers fetch new css/js
+V = '7'  # bump to make browsers fetch new css/js
 D = json.load(open(os.path.join(ROOT, '_src/posts.json'), encoding='utf-8'))
 POSTS, SERIES = D['posts'], D['series']
 SLUG_I = {p['slug']: i for i, p in enumerate(POSTS)}
@@ -208,7 +208,7 @@ def home(lang):
     <div class="btns"><button class="btn" type="submit">{T['send']}</button></div><p class="st" role="status"></p>
   </form>
 </div></section>
-''' + '<link rel="stylesheet" href="/assets/sections.css?v=1"><script src="/assets/sections.js?v=1" defer></script>\n' + footer(lang)
+''' + '<link rel="stylesheet" href="/assets/sections.css?v=2"><script src="/assets/sections.js?v=1" defer></script>\n' + footer(lang)
 
 def join_form(lang, where):
     T = L[lang]
@@ -582,7 +582,11 @@ def main():
         write(pre + '/tools/risk-list/', risk(lang))
         write(pre + '/start/', start(lang))
         write(pre + '/kit/', kit(lang))
-        write(pre + '/space/', space_page(lang, head, header, footer, href, A, dot))
+        # SPACE: the approved barbershop design with the guided loyalty tour (_src/space_stars.html).
+        # The older OOS-styled demo (space_page.py) is kept in the repo but no longer published.
+        _sp = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'space_stars.html'), encoding='utf-8').read()
+        _sp = _sp.replace('<head>', "<head><script>try{localStorage.setItem('space_stars_proto_v1_l','" + lang + "')}catch(e){}</script>", 1)
+        write(pre + '/space/', _sp)
         for p in POSTS:
             write(pre + f"/notes/{p['slug']}/", note(p, lang))
     for i, p in enumerate(POSTS):
