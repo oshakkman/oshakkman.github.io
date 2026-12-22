@@ -240,6 +240,13 @@
   },
   {
    "id": "p05",
+   "kit": {
+    "n": 1,
+    "slug": "sop-template",
+    "type": "pdf",
+    "en": "One-page SOP",
+    "ar": "إجراء عمل بصفحة وحدة"
+   },
    "slug": "first-sop-20-min",
    "series": "steal",
    "tone": "soft",
@@ -275,7 +282,9 @@
      "b": "Let them do it while you watch, silent. Every question is a missing line."
     },
     {
-     "t": "end"
+     "t": "end",
+     "h": "get the template.",
+     "s": "Free One-page SOP (PDF, English and Arabic). Link in bio."
     }
    ],
    "ar": [
@@ -310,7 +319,9 @@
      "b": "خلّوه يعملها وانتو بتتفرجوا بدون حكي. كل سؤال بيسأله يعني سطر ناقص."
     },
     {
-     "t": "end"
+     "t": "end",
+     "h": "خذوا النموذج.",
+     "s": "إجراء عمل بصفحة وحدة ببلاش (PDF، عربي وإنجليزي). الرابط بالبايو."
     }
    ],
    "cap": {
@@ -458,6 +469,13 @@
   },
   {
    "id": "p08",
+   "kit": {
+    "n": 2,
+    "slug": "decision-map",
+    "type": "xlsx",
+    "en": "Decision map",
+    "ar": "خريطة القرارات"
+   },
    "slug": "decision-map",
    "series": "steal",
    "tone": "white",
@@ -514,7 +532,9 @@
      ]
     },
     {
-     "t": "end"
+     "t": "end",
+     "h": "get the template.",
+     "s": "Free Decision map (Excel, English and Arabic). Link in bio."
     }
    ],
    "ar": [
@@ -570,7 +590,9 @@
      ]
     },
     {
-     "t": "end"
+     "t": "end",
+     "h": "خذوا النموذج.",
+     "s": "خريطة القرارات ببلاش (Excel، عربي وإنجليزي). الرابط بالبايو."
     }
    ],
    "cap": {
@@ -608,6 +630,13 @@
   },
   {
    "id": "p10",
+   "kit": {
+    "n": 3,
+    "slug": "risk-register",
+    "type": "xlsx",
+    "en": "Risk register",
+    "ar": "سجل المخاطر"
+   },
    "slug": "risk-list-15-min",
    "series": "steal",
    "tone": "soft",
@@ -667,7 +696,9 @@
      "b": "One name and one action each. Review the list on the first Sunday of every month."
     },
     {
-     "t": "end"
+     "t": "end",
+     "h": "get the template.",
+     "s": "Free Risk register (Excel, English and Arabic). Link in bio."
     }
    ],
    "ar": [
@@ -726,7 +757,9 @@
      "b": "اسم وخطوة لكل وحدة. راجعوا القائمة أول أحد من كل شهر."
     },
     {
-     "t": "end"
+     "t": "end",
+     "h": "خذوا النموذج.",
+     "s": "سجل المخاطر ببلاش (Excel، عربي وإنجليزي). الرابط بالبايو."
     }
    ],
    "cap": {
@@ -840,6 +873,13 @@
   },
   {
    "id": "p13",
+   "kit": {
+    "n": 4,
+    "slug": "handover-checklist",
+    "type": "pdf",
+    "en": "Handover checklist",
+    "ar": "قائمة التسليم"
+   },
    "slug": "handover-checklist",
    "series": "steal",
    "tone": "soft",
@@ -877,7 +917,9 @@
      "b": "Same checklist for everyone, every time. Five minutes now saves five calls at the beach."
     },
     {
-     "t": "end"
+     "t": "end",
+     "h": "get the template.",
+     "s": "Free Handover checklist (PDF, English and Arabic). Link in bio."
     }
    ],
    "ar": [
@@ -914,7 +956,9 @@
      "b": "نفس القائمة للكل، كل مرة. خمس دقائق هلأ بتوفّر خمس مكالمات عالبحر."
     },
     {
-     "t": "end"
+     "t": "end",
+     "h": "خذوا النموذج.",
+     "s": "قائمة التسليم ببلاش (PDF، عربي وإنجليزي). الرابط بالبايو."
     }
    ],
    "cap": {
@@ -924,6 +968,13 @@
   },
   {
    "id": "p14",
+   "kit": {
+    "n": 5,
+    "slug": "approval-rules",
+    "type": "pdf",
+    "en": "Approval rules",
+    "ar": "قواعد الموافقات"
+   },
    "slug": "approvals-without-chasing",
    "series": "steal",
    "tone": "ink",
@@ -959,7 +1010,9 @@
      "b": "Date, what, who said yes. Next time, nobody needs to ask."
     },
     {
-     "t": "end"
+     "t": "end",
+     "h": "get the template.",
+     "s": "Free Approval rules (PDF, English and Arabic). Link in bio."
     }
    ],
    "ar": [
@@ -994,7 +1047,9 @@
      "b": "التاريخ، شو، ومين وافق. المرة الجاية ما حدا بيحتاج يسأل."
     },
     {
-     "t": "end"
+     "t": "end",
+     "h": "خذوا النموذج.",
+     "s": "قواعد الموافقات ببلاش (PDF، عربي وإنجليزي). الرابط بالبايو."
     }
    ],
    "cap": {
@@ -1212,6 +1267,13 @@
   },
   {
    "id": "p19",
+   "kit": {
+    "n": 6,
+    "slug": "monthly-report",
+    "type": "xlsx",
+    "en": "Five-number report",
+    "ar": "تقرير الخمس أرقام"
+   },
    "slug": "five-numbers-monthly",
    "series": "steal",
    "tone": "white",
@@ -1259,7 +1321,9 @@
      "b": "Same page, same order, every month. Circle anything that moved more than 10%, and ask why."
     },
     {
-     "t": "end"
+     "t": "end",
+     "h": "get the template.",
+     "s": "Free Five-number report (Excel, English and Arabic). Link in bio."
     }
    ],
    "ar": [
@@ -1306,7 +1370,9 @@
      "b": "نفس الصفحة، نفس الترتيب، كل شهر. أي رقم تحرّك أكثر من 10%، حطّوا عليه دائرة واسألوا ليش."
     },
     {
-     "t": "end"
+     "t": "end",
+     "h": "خذوا النموذج.",
+     "s": "تقرير الخمس أرقام ببلاش (Excel، عربي وإنجليزي). الرابط بالبايو."
     }
    ],
    "cap": {
@@ -1316,6 +1382,13 @@
   },
   {
    "id": "p20",
+   "kit": {
+    "n": 7,
+    "slug": "meeting-decisions",
+    "type": "pdf",
+    "en": "Meeting sheet",
+    "ar": "ورقة الاجتماع"
+   },
    "slug": "meetings-that-decide",
    "series": "steal",
    "tone": "gold",
@@ -1345,7 +1418,9 @@
      "b": "What we decided. Who does what. By when. Posted within the hour."
     },
     {
-     "t": "end"
+     "t": "end",
+     "h": "get the template.",
+     "s": "Free Meeting sheet (PDF, English and Arabic). Link in bio."
     }
    ],
    "ar": [
@@ -1374,7 +1449,9 @@
      "b": "شو قررنا. مين بيعمل شو. لإمتى. بينزل خلال ساعة."
     },
     {
-     "t": "end"
+     "t": "end",
+     "h": "خذوا النموذج.",
+     "s": "ورقة الاجتماع ببلاش (PDF، عربي وإنجليزي). الرابط بالبايو."
     }
    ],
    "cap": {
@@ -1410,6 +1487,13 @@
   },
   {
    "id": "p22",
+   "kit": {
+    "n": 8,
+    "slug": "onboarding-5-days",
+    "type": "pdf",
+    "en": "Five-day onboarding plan",
+    "ar": "خطة الخمس أيام"
+   },
    "slug": "onboard-in-five-days",
    "series": "steal",
    "tone": "soft",
@@ -1457,7 +1541,9 @@
      "b": "Each new person improves the checklist for the next one. The system gets better every hire."
     },
     {
-     "t": "end"
+     "t": "end",
+     "h": "get the template.",
+     "s": "Free Five-day onboarding plan (PDF, English and Arabic). Link in bio."
     }
    ],
    "ar": [
@@ -1504,7 +1590,9 @@
      "b": "كل شخص جديد بيحسّن القائمة للي بعده. النظام بيتحسّن مع كل توظيف."
     },
     {
-     "t": "end"
+     "t": "end",
+     "h": "خذوا النموذج.",
+     "s": "خطة الخمس أيام ببلاش (PDF، عربي وإنجليزي). الرابط بالبايو."
     }
    ],
    "cap": {
@@ -1514,6 +1602,13 @@
   },
   {
    "id": "p23",
+   "kit": {
+    "n": 9,
+    "slug": "money-leaks",
+    "type": "xlsx",
+    "en": "Money leaks check",
+    "ar": "فحص تسريب المصاري"
+   },
    "slug": "five-money-leaks",
    "series": "note",
    "tone": "ink",
@@ -1548,7 +1643,9 @@
      "b": "A weekly chase list. A subscription audit. A discount limit. An order checklist. A monthly count."
     },
     {
-     "t": "end"
+     "t": "end",
+     "h": "get the template.",
+     "s": "Free Money leaks check (Excel, English and Arabic). Link in bio."
     }
    ],
    "ar": [
@@ -1582,7 +1679,9 @@
      "b": "قائمة متابعة أسبوعية. مراجعة اشتراكات. حد للخصم. قائمة فحص للطلبات. جرد شهري."
     },
     {
-     "t": "end"
+     "t": "end",
+     "h": "خذوا النموذج.",
+     "s": "فحص تسريب المصاري ببلاش (Excel، عربي وإنجليزي). الرابط بالبايو."
     }
    ],
    "cap": {
@@ -1620,6 +1719,13 @@
   },
   {
    "id": "p25",
+   "kit": {
+    "n": 10,
+    "slug": "workflow-map",
+    "type": "pdf",
+    "en": "Workflow map",
+    "ar": "خريطة مسار الشغل"
+   },
    "slug": "map-a-workflow",
    "series": "steal",
    "tone": "white",
@@ -1653,7 +1759,9 @@
      "b": "Usually an approval or a missing piece of information. One rule can remove it."
     },
     {
-     "t": "end"
+     "t": "end",
+     "h": "get the template.",
+     "s": "Free Workflow map (PDF, English and Arabic). Link in bio."
     }
    ],
    "ar": [
@@ -1686,7 +1794,9 @@
      "b": "عادةً موافقة أو معلومة ناقصة. قاعدة وحدة ممكن تشيله."
     },
     {
-     "t": "end"
+     "t": "end",
+     "h": "خذوا النموذج.",
+     "s": "خريطة مسار الشغل ببلاش (PDF، عربي وإنجليزي). الرابط بالبايو."
     }
    ],
    "cap": {

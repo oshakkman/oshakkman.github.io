@@ -543,6 +543,7 @@ def start(lang):
   <p class="slg" style="margin:14px 0 0"><b class="ltr" lang="en" style="font-size:18px">engineering change<i class="d">.</i></b></p>
   <nav class="links">
     <a class="hl" data-latest-link href="{href(lang, '/library/')}"><b>{T['bio_week']}</b><span data-latest-title>{T['bio_week_s']}</span></a>
+    <a class="hl" href="{href(lang, '/kit/')}"><b>{KT[lang]['h']}</b><span>{KT[lang]['k']}</span></a>
     <a href="{href(lang, '/tools/systems-check/')}"><b>{T['chk_title']}</b><span>{T['bio_chk_s']}</span></a>
     <a href="{href(lang, '/library/')}"><b>{T['nav_library']}</b><span>{T['bio_lib_s']}</span></a>
     <a href="{A(lang,'join')}" data-join-link><b>{T['join_btn']}</b><span>{T['bio_join_s']}</span></a>
@@ -587,6 +588,10 @@ def main():
     for i, p in enumerate(POSTS):
         write(f'/n/{i+1:02d}/', redirect(f"/notes/{p['slug']}/", p['id']))
         write(f'/a/{i+1:02d}/', redirect(f"/ar/notes/{p['slug']}/", p['id']))
+    for n, it in enumerate(KIT, 1):
+        for d, pre in (('t', ''), ('ta', '/ar')):
+            u = f'{pre}/kit/'
+            write(f'/{d}/{n:02d}/', f'<!doctype html><meta charset="utf-8"><title>OOS Starter Kit</title><meta name="robots" content="noindex"><link rel="canonical" href="{u}"><script>location.replace("{u}"+(location.search||"?utm_source=social&utm_medium=shortlink&utm_campaign=community&utm_content=t{n:02d}")+"#{it["slug"]}")</script><meta http-equiv="refresh" content="0;url={u}#{it["slug"]}"><a href="{u}#{it["slug"]}">{u}</a>')
     write('/library/latest.json', latest_feed())
     write('/404.html', notfound())
     # sitemap
