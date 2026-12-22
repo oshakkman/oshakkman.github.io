@@ -12,24 +12,26 @@
 <link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&family=Readex+Pro:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/site.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/config.js?v=5"></script>
+<script src="/config.js?v=6"></script>
 </head>
-<body>
+<body data-tone="ink">
 <a class="skip" href="#main">انتقلوا للمحتوى</a>
-<header class="top" id="top"><div class="wrap bar">
-  <a class="brand" href="/ar/" aria-label="OOS — Order of Systems"><img src="/logo-black.png" alt="" width="30" height="30"><span>OOS<i class="d">.</i></span></a>
-  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="القائمة"><span></span><span></span></button>
-  <nav class="nav" id="nav">
-    <a href="/ar/library/">المكتبة</a><a href="/ar/tools/" aria-current=page>أدوات</a><a href="/ar/#offerings">خدماتنا</a>
-    <a class="lang" href="/tools/systems-check/" lang="en" data-lang="en">English</a>
-    <a class="cta" href="/ar/#talk">خلّينا نحكي</a>
-  </nav>
-</div></header>
+<canvas id="cv" aria-hidden="true"></canvas>
+<header class="top clear" id="top">
+  <div class="bar">
+    <a class="brand" href="/ar/" aria-label="OOS — Order of Systems"><img class="lb" src="/logo-black.png" alt="OOS" width="96" height="26"><img class="lw" src="/logo-white.png" alt="" width="96" height="26"><span>ترتيب الأنظمة</span></a>
+    <nav class="mid" aria-label="القائمة"><a class="lk" href="/ar/library/">المكتبة</a><a class="lk" href="/ar/tools/" aria-current="true">أدوات</a><a class="lk" href="/ar/#offerings">خدماتنا</a><a class="lk" href="/ar/#portfolio">شغلنا</a></nav>
+    <div class="rt"><a class="hw" href="/tools/systems-check/" lang="en" data-lang="en">English</a><a class="btn gp" href="/ar/#talk">خلّينا نحكي</a><button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mm" aria-label="القائمة"><i></i><i></i></button></div>
+  </div>
+  <nav class="mm" id="mm" aria-label="القائمة" hidden><a class="lk" href="/ar/library/">المكتبة</a><a class="lk" href="/ar/tools/" aria-current="true">أدوات</a><a class="lk" href="/ar/#offerings">خدماتنا</a><a class="lk" href="/ar/#portfolio">شغلنا</a><a class="hw" href="/tools/systems-check/" lang="en" data-lang="en">English</a><a class="btn gp" href="/ar/#talk">خلّينا نحكي</a></nav>
+  <div class="prog" id="prog"></div>
+</header>
+<nav class="sn" aria-label="Page sections"><ol id="snl"></ol></nav><p class="cur" id="cur" aria-hidden="true"><b id="snN">01</b><span class="mut" id="snOf">/ 01</span><span id="snT"></span></p>
 <main id="main">
 
-<section class="sec tight t-soft"><div class="wrap" style="max-width:880px">
+<section class="sec tight t-soft" data-name="فحص الأنظمة"><div class="wrap" style="max-width:880px">
   <div class="hd"><p class="kick">أدوات · 2 min</p><h1 style="font-size:clamp(32px,5vw,60px)">مشروعكم بيمشي أسبوعين بدونكم?</h1><p>جاوبوا بصراحة عن الوضع اليوم، مش عن اللي لازم يكون. أجوبتكم بتضل على جهازكم.</p></div>
   <div class="quiz" data-quiz><div class="qi" data-q="0"><p><span class="area">الناس</span>1. إذا غبتوا أسبوعين، الزباين بضل حدا يرد عليهم والدفعات بتطلع.</p>
       <div class="yn" role="group" aria-label="1"><button type="button" class="yes" aria-pressed="false" data-v="1">نعم</button><button type="button" class="no" aria-pressed="false" data-v="0">لسا</button></div></div><div class="qi" data-q="1"><p><span class="area">الناس</span>2. في شخصين على الأقل بيعرفوا يعملوا كل شغلة ما بيقدر المشروع يوقّفها.</p>
@@ -51,11 +53,11 @@
 <div class="qbar noprint" data-qbar><span class="p"><b data-n>0</b>/10 جاوبتوا</span><button class="btn" type="button" data-see disabled>وروني علامتي</button></div>
 <script type="application/json" id="cdata">{"area": [0, 0, 1, 1, 2, 2, 3, 3, 4, 4], "areas": ["الناس", "طريقة الشغل", "القرارات", "المعلومات", "الأرقام والمخاطر"], "band": [["ماشي على الناس", "اليوم الشغل ماشي على الذاكرة وعلى كم شخص. هاد طبيعي بهالمرحلة، وهو أسهل مكان تتحسنوا فيه بسرعة."], ["بنص الطريق", "في أجزاء صارت ماشية على أنظمة. الفجوات تحت هي وين الوقت والمصاري لسا عم يضيعوا."], ["ماشي على أنظمة", "أساس قوي. خلّوه بسيط وراجعوه كل ثلاث شهور، ليكبر معكم."]], "notes": [[{"slug": "bus-test", "i": 1, "t": "مشروعكم بيمشي أسبوع بدونكم؟", "url": "/ar/notes/bus-test/"}, {"slug": "handover-checklist", "i": 12, "t": "قائمة التسليم، قبل ما حدا ياخد إجازة.", "url": "/ar/notes/handover-checklist/"}, {"slug": "onboard-in-five-days", "i": 21, "t": "استقبلوا موظف جديد بخمس أيام، بدونكم.", "url": "/ar/notes/onboard-in-five-days/"}], [{"slug": "first-sop-20-min", "i": 4, "t": "اكتبوا أول SOP بـ 20 دقيقة.", "url": "/ar/notes/first-sop-20-min/"}, {"slug": "map-a-workflow", "i": 24, "t": "ارسموا مسار شغل واحد على محرمة.", "url": "/ar/notes/map-a-workflow/"}, {"slug": "only-in-your-head", "i": 11, "t": "إذا موجودة بس براسكم، فهي مش طريقة شغل.", "url": "/ar/notes/only-in-your-head/"}], [{"slug": "decision-map", "i": 7, "t": "مين بيقرر شو؟ خريطة بصفحة وحدة.", "url": "/ar/notes/decision-map/"}, {"slug": "approvals-without-chasing", "i": 13, "t": "موافقات بدون ما تلحقوا حدا.", "url": "/ar/notes/approvals-without-chasing/"}, {"slug": "meetings-that-decide", "i": 19, "t": "اجتماعات بتخلص بقرارات.", "url": "/ar/notes/meetings-that-decide/"}], [{"slug": "whatsapp-is-not-a-system", "i": 5, "t": "جروب الواتساب مش نظام.", "url": "/ar/notes/whatsapp-is-not-a-system/"}, {"slug": "one-source-of-truth", "i": 16, "t": "مصدر واحد للحقيقة.", "url": "/ar/notes/one-source-of-truth/"}, {"slug": "outgrown-spreadsheet", "i": 10, "t": "خمس علامات إنكم كبرتوا على الإكسل.", "url": "/ar/notes/outgrown-spreadsheet/"}], [{"slug": "five-numbers-monthly", "i": 18, "t": "تقرير شهري بصفحة وحدة: خمس أرقام.", "url": "/ar/notes/five-numbers-monthly/"}, {"slug": "risk-list-15-min", "i": 9, "t": "قائمة مخاطر بـ 15 دقيقة.", "url": "/ar/notes/risk-list-15-min/"}, {"slug": "five-money-leaks", "i": 22, "t": "خمس أماكن المصاري بتطلع منها بهدوء.", "url": "/ar/notes/five-money-leaks/"}]], "offer": ["العمليات والحوكمة", "إعداد سير العمل والأنظمة", "العمليات والحوكمة", "التمكين والتحول الرقمي", "إدارة المخاطر"], "L": {"score_of": "من 10", "weakest": "ابدأوا من هون", "fix_h": "قوائم مجانية لأضعف نقاطكم", "rel_off": "هاد النوع من الشغل جزء من خدمة", "rel_off2": "عنا.", "answered": "جاوبتوا"}}</script>
 </main>
-<footer class="foot t-ink"><div class="wrap row">
-  <a class="brand" href="/ar/"><img src="/logo-white.png" alt="" width="26" height="26"><span dir="ltr" lang="en">OOS · Order of Systems · engineering change.</span></a>
+<footer class="foot t-ink" data-name="OOS"><div class="wrap row">
+  <a class="brand" href="/ar/"><img src="/logo-white.png" alt="OOS" width="74" height="20"><span dir="ltr" lang="en">OOS · Order of Systems · engineering change.</span></a>
   <nav><a href="/ar/library/">المكتبة</a><a href="/ar/tools/">أدوات</a><a href="/ar/start/">Links</a><span class="socials-f" data-socials></span></nav>
   <span class="mut">© <span data-year>2026</span> OOS · عمّان، الأردن</span>
 </div><div class="wrap"><p class="mut" style="font-size:13px;margin-top:14px">بدون كوكيز. منعدّ الزيارات بس، مش مين انتو.</p></div></footer>
 <script type="application/json" id="ui">{"sending": "عم نبعت…", "sent": "شكراً. رسالتكم بالطريق. منرد خلال يومين عمل.", "err_name": "ضيفوا اسمكم لو سمحتوا.", "err_email": "ضيفوا إيميل صحيح لو سمحتوا.", "err_msg": "اكتبوا رسالة قصيرة لو سمحتوا.", "err_send": "للأسف ما انبعتت. ابعتولنا على", "off_form": "الإرسال لسا مش مفعّل.", "join_ok": "صرتوا معنا. شوفوا إيميلكم، في رسالة ترحيب.", "join_auto": "أهلاً فيكم بمجتمع OOS. كل أسبوع رح يوصلكم نظام واحد مفيد لشغلكم، بكلام واضح، بنفس اليوم اللي بينزل فيه على الموقع. ابدأوا من هون: فحص الأنظمة بدقيقتين https://oshakkman.github.io/ar/tools/systems-check/ . engineering change. — OOS، ترتيب الأنظمة", "res_ok": "انبعتت. شوفوا إيميلكم.", "copied": "انتسخت", "linkc": "الرابط انتسخ", "score_of": "من 10", "lang": "ar"}</script>
-<script src="/assets/site.js?v=5" defer></script>
+<script src="/assets/site.js?v=6" defer></script>
 </body></html>

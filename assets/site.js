@@ -12,17 +12,73 @@ const store = { get(k, d) { try { const v = localStorage.getItem('oos.' + k); re
 function track(name) { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: name, title: name, event: true }) } catch (e) {} }
 if (C.GOATCOUNTER) { const s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.dataset.goatcounter = 'https://' + C.GOATCOUNTER + '.goatcounter.com/count'; document.head.appendChild(s) }
 
-/* ---------- header ---------- */
-const top = $('.top'), menu = $('.menu');
-if (menu) menu.addEventListener('click', () => { const o = top.classList.toggle('open'); menu.setAttribute('aria-expanded', o) });
-$$('.nav a').forEach(a => a.addEventListener('click', () => { top && top.classList.remove('open'); menu && menu.setAttribute('aria-expanded', 'false') }));
+/* ---------- header, bands, rail and node field (same system as the home page) ---------- */
+const top = $('.top'), mb = $('#mb'), mm = $('#mm');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (RM) document.documentElement.classList.add('rm');
+const pad2 = n => String(n).padStart(2, '0');
+if (mb && mm) {
+  mb.addEventListener('click', () => { const o = mm.hidden; mm.hidden = !o; mb.setAttribute('aria-expanded', o); if (o) top.classList.remove('clear') });
+  $$('a', mm).forEach(a => a.addEventListener('click', () => { mm.hidden = true; mb.setAttribute('aria-expanded', 'false') }));
+}
 $$('[data-lang]').forEach(a => a.addEventListener('click', () => store.set('lang', a.dataset.lang)));
 $$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
-/* dark header over the ink hero, light after it */
-const hero = $('.hero');
-if (top && hero) {
-  const set = () => { const dark = hero.getBoundingClientRect().bottom > 64; top.classList.toggle('dark', dark); const img = $('.brand img', top); if (img) img.src = dark ? '/logo-white.png' : '/logo-black.png' };
-  addEventListener('scroll', set, { passive: true }); set();
+const bands = $$('main section[class*="t-"], .foot');
+if (bands.length && top) {
+  document.documentElement.classList.add('tone');
+  const toneOf = b => (b.className.match(/t-(ink|soft|gold|ocean|white)/) || [0, 'soft'])[1];
+  const named = bands.filter(b => b.tagName === 'SECTION');
+  const nameOf = b => (b.dataset.name || ($('h1,h2', b) || {}).textContent || '').trim();
+  const snl = $('#snl'), cur = $('#cur'), prog = $('#prog');
+  if (snl) {
+    snl.innerHTML = named.map((b, k) => { if (!b.id) b.id = 's' + (k + 1); return '<li><a href="#' + b.id + '"><span></span><i></i></a></li>' }).join('');
+    $$('a span', snl).forEach((sp, k) => sp.textContent = nameOf(named[k]));
+  }
+  if ($('#snOf')) $('#snOf').textContent = '/ ' + pad2(named.length);
+  if (named.length < 2) { if ($('.sn')) $('.sn').hidden = true; if (cur) cur.hidden = true }
+  if ($('.qbar')) document.body.classList.add('qpage');
+  let last = -1;
+  const tick = () => {
+    const vh = innerHeight, mid = vh * .45;
+    let k = 0; bands.forEach((b, n) => { if (b.getBoundingClientRect().top <= mid) k = n });
+    const b = bands[k], t = toneOf(b);
+    if (document.body.dataset.tone !== t) document.body.dataset.tone = t;
+    top.classList.toggle('clear', scrollY < 24 && (!mm || mm.hidden));
+    const p = scrollY / Math.max(1, document.documentElement.scrollHeight - vh);
+    if (prog) prog.style.transform = 'scaleX(' + Math.min(1, p) + ')';
+    const nk = named.indexOf(b) >= 0 ? named.indexOf(b) : named.length - 1;
+    if (nk !== last && snl) {
+      last = nk; $$('a', snl).forEach((a, n) => a.setAttribute('aria-current', n === nk));
+      if ($('#snN')) $('#snN').textContent = pad2(nk + 1); if ($('#snT')) $('#snT').textContent = nameOf(named[nk]);
+    }
+    if (!RM) $$('main .sec').forEach(s => { const r = s.getBoundingClientRect(); const e = Math.max(0, Math.min(1, (vh - r.top) / (vh * .55))); s.style.setProperty('--e', r.top < 0 ? 1 : e.toFixed(3)) });
+  };
+  addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
+}
+/* node field: a quiet live trace of connected points, as on the home page */
+const cv = $('#cv');
+if (cv && cv.getContext && !RM) {
+  const g = cv.getContext('2d'); let W = 0, H = 0, P = [];
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const size = () => {
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(46, W * H / 26000));
+    P = Array.from({ length: n }, (_, i) => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18, g: i % 9 === 0 }));
+  };
+  size(); addEventListener('resize', size);
+  const draw = () => {
+    const fg = getComputedStyle(document.body).color;
+    g.clearRect(0, 0, W, H);
+    for (const p of P) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1 }
+    g.lineWidth = 1; g.strokeStyle = fg;
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+      const a = P[i], b = P[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 150) { g.globalAlpha = (1 - d / 150) * .14; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke() }
+    }
+    for (const p of P) { g.globalAlpha = p.g ? .9 : .22; g.fillStyle = p.g ? '#E2A811' : fg; g.beginPath(); g.arc(p.x, p.y, p.g ? 3 : 1.8, 0, 7); g.fill() }
+    g.globalAlpha = 1; requestAnimationFrame(draw);
+  };
+  requestAnimationFrame(draw);
 }
 
 /* ---------- release dates: a note goes live on its posting day ---------- */
@@ -226,6 +282,6 @@ if (sd && ll) {
 /* ---------- gentle reveal ---------- */
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target) } }), { rootMargin: '0px 0px -8% 0px' });
-  $$('.hd, .card:not([hidden]), .prin li, .step, .blk, .quote, .defb').forEach(el => { el.classList.add('rv'); io.observe(el) });
+  $$('.hd, .card:not([hidden]), .prin li, .step, .blk, .quote, .defb, .stats li').forEach(el => { el.classList.add('rv'); io.observe(el) });
 }
 })();

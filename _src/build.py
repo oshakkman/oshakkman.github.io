@@ -9,7 +9,7 @@ from strings import L, OFFERS, Q_AREA, AREA_NOTES, AREA_OFFER, STARTER, NOTE_TOO
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://oshakkman.github.io'
-V = '5'  # bump to make browsers fetch new css/js
+V = '6'  # bump to make browsers fetch new css/js
 D = json.load(open(os.path.join(ROOT, '_src/posts.json'), encoding='utf-8'))
 POSTS, SERIES = D['posts'], D['series']
 SLUG_I = {p['slug']: i for i, p in enumerate(POSTS)}
@@ -42,6 +42,17 @@ def sub_of(p, lang):
 def href(lang, path):
     return (L[lang]['pre'] + path) if path != '/' else (L[lang]['pre'] + '/' if lang == 'ar' else '/')
 
+
+ANCH = {'en': {'talk': '/#start', 'offer': '/#places', 'port': '/#portfolio', 'join': '/library/#join'},
+        'ar': {'talk': '/ar/#talk', 'offer': '/ar/#offerings', 'port': '/ar/#portfolio', 'join': '/ar/#join'}}
+def A(lang, k): return ANCH[lang][k]
+NM = {'en': {'lib': 'Library', 'all': 'All notes', 'chk': 'Systems check', 'join': 'Join', 'note': 'The note', 'read': 'Read', 'tools': 'Tools',
+             'week': "This week's note", 'stats': [('30', 'notes'), ('6', 'series'), ('2', 'languages'), ('0 JOD', 'to read')], 'port': 'Portfolio', 'brand': 'Order of Systems',
+             'how': 'How it works', 'how3': [('Read', 'Three minutes, one idea, in plain words.'), ('Use', 'Tick the checklist. It remembers where you stopped.'), ('Share', 'Copy it, print it or send it to your team.')]},
+      'ar': {'lib': 'المكتبة', 'all': 'كل الملاحظات', 'chk': 'فحص الأنظمة', 'join': 'انضموا', 'note': 'الملاحظة', 'read': 'اقرأوا', 'tools': 'أدوات',
+             'week': 'ملاحظة هالأسبوع', 'stats': [('30', 'ملاحظة'), ('6', 'سلاسل'), ('2', 'لغتين'), ('ببلاش', 'للقراءة')], 'port': 'شغلنا', 'brand': 'ترتيب الأنظمة',
+             'how': 'كيف بتشتغل', 'how3': [('اقرأوا', 'ثلاث دقايق، فكرة وحدة، بكلام بسيط.'), ('استعملوا', 'علّموا على القائمة. بتتذكر وين وقفتوا.'), ('شاركوا', 'انسخوها، اطبعوها أو ابعثوها لفريقكم.')]}}
+
 def head(lang, title, desc, path, extra=''):
     T = L[lang]
     alt = href(T['other'], path)
@@ -67,28 +78,32 @@ def head(lang, title, desc, path, extra=''):
 '''
 
 def header(lang, active, path, dark=False):
-    T = L[lang]
-    def a(key, p, cur):
-        return f'<a href="{href(lang, p)}"{" aria-current=page" if cur == active else ""}>{T[key]}</a>'
-    return f'''<body>
+    T = L[lang]; N = NM[lang]
+    def a(label, p, cur, cls='lk'):
+        return f'<a class="{cls}" href="{p}"{' aria-current="true"' if cur == active else ''}>{label}</a>'
+    links = a(T['nav_library'], href(lang, '/library/'), 'lib') + a(T['nav_tools'], href(lang, '/tools/'), 'tools') + a(T['nav_offer'], A(lang, 'offer'), 'x') + a(N['port'], A(lang, 'port'), 'x')
+    other = f'<a class="hw" href="{href(T['other'], path)}" lang="{T['other']}" data-lang="{T['other']}">{T['other_label']}</a>'
+    return f'''<body data-tone="ink">
 <a class="skip" href="#main">{T['skip']}</a>
-<header class="top{' dark' if dark else ''}" id="top"><div class="wrap bar">
-  <a class="brand" href="{href(lang, '/')}" aria-label="OOS — Order of Systems"><img src="/{'logo-white' if dark else 'logo-black'}.png" alt="" width="30" height="30"><span>OOS<i class="d">.</i></span></a>
-  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="{T['menu']}"><span></span><span></span></button>
-  <nav class="nav" id="nav">
-    {a('nav_library', '/library/', 'lib')}{a('nav_tools', '/tools/', 'tools')}<a href="{href(lang, '/')}#offerings">{T['nav_offer']}</a>
-    <a class="lang" href="{href(T['other'], path)}" lang="{T['other']}" data-lang="{T['other']}">{T['other_label']}</a>
-    <a class="cta" href="{href(lang, '/')}#talk">{T['nav_talk']}</a>
-  </nav>
-</div></header>
+<canvas id="cv" aria-hidden="true"></canvas>
+<header class="top clear" id="top">
+  <div class="bar">
+    <a class="brand" href="{href(lang, '/')}" aria-label="OOS — Order of Systems"><img class="lb" src="/logo-black.png" alt="OOS" width="96" height="26"><img class="lw" src="/logo-white.png" alt="" width="96" height="26"><span>{N['brand']}</span></a>
+    <nav class="mid" aria-label="{T['menu']}">{links}</nav>
+    <div class="rt">{other}<a class="btn gp" href="{A(lang, 'talk')}">{T['nav_talk']}</a><button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mm" aria-label="{T['menu']}"><i></i><i></i></button></div>
+  </div>
+  <nav class="mm" id="mm" aria-label="{T['menu']}" hidden>{links}{other}<a class="btn gp" href="{A(lang, 'talk')}">{T['nav_talk']}</a></nav>
+  <div class="prog" id="prog"></div>
+</header>
+<nav class="sn" aria-label="Page sections"><ol id="snl"></ol></nav><p class="cur" id="cur" aria-hidden="true"><b id="snN">01</b><span class="mut" id="snOf">/ 01</span><span id="snT"></span></p>
 <main id="main">
 '''
 
 def footer(lang):
     T = L[lang]
     return f'''</main>
-<footer class="foot t-ink"><div class="wrap row">
-  <a class="brand" href="{href(lang, '/')}"><img src="/logo-white.png" alt="" width="26" height="26"><span dir="ltr" lang="en">OOS · Order of Systems · engineering change.</span></a>
+<footer class="foot t-ink" data-name="OOS"><div class="wrap row">
+  <a class="brand" href="{href(lang, '/')}"><img src="/logo-white.png" alt="OOS" width="74" height="20"><span dir="ltr" lang="en">OOS · Order of Systems · engineering change.</span></a>
   <nav><a href="{href(lang, '/library/')}">{T['nav_library']}</a><a href="{href(lang, '/tools/')}">{T['nav_tools']}</a><a href="{href(lang, '/start/')}">Links</a><span class="socials-f" data-socials></span></nav>
   <span class="mut">© <span data-year>2026</span> OOS · {T['foot_amman']}</span>
 </div><div class="wrap"><p class="mut" style="font-size:13px;margin-top:14px">{T['privacy_note']}</p></div></footer>
@@ -205,18 +220,41 @@ def join_form(lang, where):
 
 # ---------------- library ----------------
 def library(lang):
-    T = L[lang]; path = '/library/'
-    ser = ''.join(f'<button type="button" aria-pressed="false" data-f="{k}">{e(v[lang])}</button>' for k, v in SERIES.items())
+    T = L[lang]; N = NM[lang]; path = '/library/'
+    cnt = {k: sum(1 for p in POSTS if p['series'] == k) for k in SERIES}
+    ser = ''.join(f'<button type="button" aria-pressed="false" data-f="{k}"><span class="n">0{n+1}</span><span>{e(v[lang])}</span><b>{cnt[k]}</b></button>' for n, (k, v) in enumerate(SERIES.items()))
     cards = ''.join(card(p, lang) for p in POSTS)
+    feats = ''.join(card(p, lang, feat=True) for p in POSTS)
+    stats = ''.join(f'<li><b>{e(v)}</b><span>{e(k)}</span></li>' for v, k in N['stats'])
+    how = ''.join(f'<li><span class="n">0{k+1}</span><b>{e(h)}<i class="d">.</i></b><p class="mut">{e(t)}</p></li>' for k, (h, t) in enumerate(N['how3']))
     return head(lang, T['lib_h'], T['lib_p'], path) + header(lang, 'lib', path) + f'''
-<section class="sec tight"><div class="wrap">
-  <div class="hd"><p class="kick">{T['nav_library']}</p><h1 style="font-size:clamp(36px,6vw,72px)">{dot(T['lib_h'])}</h1><p>{e(T['lib_p'])}</p></div>
-  <div class="filters" role="group"><button type="button" aria-pressed="true" data-f="">{T['f_all']}</button>{ser}</div>
-  <div class="grid g3" data-lib>{cards}</div>
-  <p class="empty" data-empty hidden>{T['lib_empty']}</p>
-  <p class="soon" data-soon hidden><span><b data-count></b> {T['coming']} <b data-next></b></span><a class="btn sm" href="#join">{T['join_btn']}</a></p>
+<section class="sec lhero t-ink" data-name="{N['lib']}"><div class="wrap">
+  <p class="kick">{T['nav_library']} · <span lang="en">EN</span> / <span lang="ar">عربي</span></p>
+  <h1 class="lt">{dot(T['lib_h'])}</h1>
+  <p class="lede2">{e(T['lib_p'])}</p>
+  <ul class="stats">{stats}</ul>
+  <p class="kick" style="margin-top:clamp(36px,5vw,56px)">{N['week']}</p>
+  <div class="grid" data-latest="1" style="margin-top:14px">{feats}</div>
 </div></section>
-<section class="sec tight t-ocean" id="join"><div class="wrap join">
+<section class="sec t-soft" id="notes" data-name="{N['all']}"><div class="wrap">
+  <div class="hd"><h2>{dot(N['all'])}</h2><p>{e(N['how3'][0][1])} {e(N['how3'][1][1])}</p></div>
+  <div class="libx">
+    <div class="filters" role="group" aria-label="{N['all']}"><button type="button" aria-pressed="true" data-f=""><span class="n">00</span><span>{T['f_all']}</span><b>{len(POSTS)}</b></button>{ser}</div>
+    <div><div class="grid g2" data-lib>{cards}</div>
+    <p class="empty" data-empty hidden>{T['lib_empty']}</p>
+    <p class="soon" data-soon hidden><span><b data-count></b> {T['coming']} <b data-next></b></span><a class="btn sm" href="#join">{T['join_btn']}</a></p></div>
+  </div>
+</div></section>
+<section class="sec tight t-white" data-name="{N['how']}"><div class="wrap">
+  <div class="hd"><h2>{dot(N['how'])}</h2></div><ol class="prin p3">{how}</ol>
+</div></section>
+<section class="sec t-gold" data-name="{N['chk']}"><div class="wrap" style="display:grid;gap:12px">
+  <p class="kick">{T['chk_k']}</p><h2 class="big-q">{e(T['chk_h'])}?</h2>
+  <div class="scale" aria-hidden="true">{''.join('<i class="on"></i>' if k < 6 else '<i></i>' for k in range(10))}</div>
+  <p style="font-size:clamp(17px,1.5vw,20px);max-width:56ch">{e(T['chk_p'])}</p>
+  <div class="btns" style="margin-top:18px"><a class="btn arrow" href="{href(lang, '/tools/systems-check/')}">{T['chk_cta']} </a><a class="btn line" href="{href(lang, '/tools/risk-list/')}">{T['risk_title']}</a></div>
+</div></section>
+<section class="sec t-ocean" id="join" data-name="{N['join']}"><div class="wrap join">
   <div class="hd" style="margin:0"><p class="kick">{T['join_k']}</p><h2>{dot(T['join_h'])}</h2><p>{e(T['join_p'])}</p></div>{join_form(lang, 'library')}
 </div></section>
 ''' + footer(lang)
@@ -268,12 +306,12 @@ def note(p, lang):
     desc = (sub or cap.split('\n')[0])[:160]
     return head(lang, h, desc, path) + header(lang, 'lib', path) + f'''
 <article data-note data-i="{i}" data-slug="{slug}"{starter}>
-<section class="note-hd t-soft"><div class="wrap">
+<section class="note-hd t-ink" data-name="{NM[lang]['note']}"><div class="wrap">
   <div class="meta"><a class="tag" href="{href(lang, '/library/')}" style="text-decoration:none">{e(ser)}</a><span>{T['no']} {i+1:02d}</span><span data-date></span></div>
   <h1>{dot(h)}</h1>{f'<p class="sub">{e(sub)}</p>' if sub and p[lang][0]['t'] == 'cover' else ''}
   <div class="tools noprint" data-unlocked><button class="btn sm line" type="button" data-copy>{T['copy']}</button><button class="btn sm line" type="button" data-print>{T['print']}</button><button class="btn sm line" type="button" data-share>{T['share']}</button></div>
 </div></section>
-<div class="wrap art">
+<section class="t-soft nbody" data-name="{NM[lang]['read']}"><div class="wrap art">
   <div class="body">
     <div class="locked" data-locked hidden><p class="kick">{T['no']} {i+1:02d}</p><h2>{T['locked_h']} <span data-date-long></span><i class="d">.</i></h2><p>{e(T['locked_p'])}</p>{join_form(lang, 'locked')}</div>
     <div class="body" data-unlocked>
@@ -287,9 +325,9 @@ def note(p, lang):
   <aside class="side noprint">
     {tool_box}
     <div class="box"><h3>{T['side_join_h']}<i class="d">.</i></h3><p class="mut">{e(T['side_join_p'])}</p>{join_form(lang, 'note:' + slug)}</div>
-    <div class="box gold"><h3>{T['side_talk_h']}</h3><p>{e(T['side_talk_p'])}</p><a class="btn sm" href="{href(lang, '/')}#talk">{T['side_talk_b']}</a></div>
+    <div class="box gold"><h3>{T['side_talk_h']}</h3><p>{e(T['side_talk_p'])}</p><a class="btn sm" href="{A(lang,'talk')}">{T['side_talk_b']}</a></div>
   </aside>
-</div>
+</div></section>
 </article>
 <script type="application/json" id="ndata">{json.dumps({'titles': [title_of(q, lang) for q in POSTS], 'slugs': [q['slug'] for q in POSTS], 'starter': STARTER, 'L': {k: T[k] for k in ('prev', 'next', 'next_on', 'copied', 'linkc')}}, ensure_ascii=False)}</script>
 ''' + footer(lang)
@@ -298,7 +336,7 @@ def note(p, lang):
 def tools_index(lang):
     T = L[lang]; path = '/tools/'
     return head(lang, T['tools_h'], T['tools_p'], path) + header(lang, 'tools', path) + f'''
-<section class="sec tight"><div class="wrap">
+<section class="sec t-ink" data-name="{NM[lang]['tools']}"><div class="wrap">
   <div class="hd"><p class="kick">{T['nav_tools']}</p><h1 style="font-size:clamp(36px,6vw,72px)">{dot(T['tools_h'])}</h1><p>{e(T['tools_p'])}</p></div>
   <div class="grid g2">
     <a class="card t-gold" href="{href(lang, '/tools/systems-check/')}" style="min-height:260px"><span class="tag">2 min</span><h3 style="font-size:clamp(24px,2.6vw,34px)">{dot(T['chk_title'])}</h3><p>{e(T['tool1_d'])}</p><span class="go arrow">{T['open_tool']} </span></a>
@@ -314,7 +352,7 @@ def check(lang):
     data = {'area': Q_AREA, 'areas': T['areas'], 'band': T['band'], 'notes': [[{'slug': s, 'i': SLUG_I[s], 't': title_of(POSTS[SLUG_I[s]], lang), 'url': href(lang, f'/notes/{s}/')} for s in a] for a in AREA_NOTES],
             'offer': [OFFERS[lang][k][0] for k in AREA_OFFER], 'L': {k: T[k] for k in ('score_of', 'weakest', 'fix_h', 'rel_off', 'rel_off2', 'answered')}}
     return head(lang, T['chk_title'], T['tool1_d'], path) + header(lang, 'tools', path) + f'''
-<section class="sec tight t-soft"><div class="wrap" style="max-width:880px">
+<section class="sec tight t-soft" data-name="{NM[lang]['chk']}"><div class="wrap" style="max-width:880px">
   <div class="hd"><p class="kick">{T['nav_tools']} · 2 min</p><h1 style="font-size:clamp(32px,5vw,60px)">{e(T['chk_h'])}?</h1><p>{e(T['chk_lead'])}</p></div>
   <div class="quiz" data-quiz>{qs}</div>
   <div data-result hidden style="margin-top:28px"></div>
@@ -333,14 +371,14 @@ def risk(lang):
     data = {'lv': T['risk_lv'], 'iv': T['risk_iv'], 'ph': T['risk_ph'], 'own': T['risk_own'], 'ex': T['risk_ex'], 'cols': c}
     leg = T['risk_leg']
     return head(lang, T['risk_title'], T['tool2_d'], path) + header(lang, 'tools', path) + f'''
-<section class="sec tight t-soft"><div class="wrap">
+<section class="sec tight t-soft" data-name="{T['risk_title']}"><div class="wrap">
   <div class="hd"><p class="kick">{T['nav_tools']} · 15 min</p><h1 style="font-size:clamp(32px,5vw,60px)">{dot(T['risk_title'])}</h1><p>{e(T['risk_lead'])}</p></div>
   <div class="rk-h"><span>{c[0]}</span><span>{c[1]}</span><span>{c[2]}</span><span>{c[3]}</span><span>{c[4]}</span><span></span></div>
   <div class="risks" data-risks></div>
   <div class="btns noprint" style="margin-top:16px"><button class="btn" type="button" data-add>+ {T['risk_add']}</button><button class="btn line" type="button" data-print>{T['print']}</button><button class="btn line" type="button" data-copy>{T['copy']}</button></div>
   <div class="legend" style="margin-top:22px"><span><i style="background:var(--ink)"></i>{leg[0]}</span><span><i style="background:var(--gold)"></i>{leg[1]}</span><span><i style="background:#fff;border:1px solid #ccc"></i>{leg[2]}</span></div>
   <p class="mut" style="margin-top:14px;max-width:70ch;font-size:15px">{e(T['risk_note'])}</p>
-  <div class="box ink noprint" style="margin-top:28px;max-width:560px"><h3>{T['side_talk_h']}</h3><p>{e(T['side_talk_p'])}</p><a class="btn gold sm" href="{href(lang, '/')}#talk">{T['side_talk_b']}</a></div>
+  <div class="box ink noprint" style="margin-top:28px;max-width:560px"><h3>{T['side_talk_h']}</h3><p>{e(T['side_talk_p'])}</p><a class="btn gold sm" href="{A(lang,'talk')}">{T['side_talk_b']}</a></div>
 </div></section>
 <script type="application/json" id="rdata">{json.dumps(data, ensure_ascii=False)}</script>
 ''' + footer(lang)
@@ -357,9 +395,9 @@ def start(lang):
     <a class="hl" data-latest-link href="{href(lang, '/library/')}"><b>{T['bio_week']}</b><span data-latest-title>{T['bio_week_s']}</span></a>
     <a href="{href(lang, '/tools/systems-check/')}"><b>{T['chk_title']}</b><span>{T['bio_chk_s']}</span></a>
     <a href="{href(lang, '/library/')}"><b>{T['nav_library']}</b><span>{T['bio_lib_s']}</span></a>
-    <a href="{href(lang, '/')}#join" data-join-link><b>{T['join_btn']}</b><span>{T['bio_join_s']}</span></a>
+    <a href="{A(lang,'join')}" data-join-link><b>{T['join_btn']}</b><span>{T['bio_join_s']}</span></a>
     <a href="https://oshakkman.github.io/Rafiq-by-OOS/guide/{'ar.html' if lang == 'ar' else ''}"><b>RAFIQ</b><span>{T['bio_raf_s']}</span></a>
-    <a href="{href(lang, '/')}#talk"><b>{T['nav_talk']}</b><span>{T['bio_talk_s']}</span></a>
+    <a href="{A(lang,'talk')}"><b>{T['nav_talk']}</b><span>{T['bio_talk_s']}</span></a>
   </nav>
   <p style="margin-top:22px;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap"><a href="{href(T['other'], path)}" lang="{T['other']}" data-lang="{T['other']}" style="opacity:.75">{T['other_label']}</a><a href="{href(lang, '/')}" style="opacity:.75">{T['home']} →</a></p>
 </div></main>
@@ -370,7 +408,7 @@ def start(lang):
 def notfound():
     T = L['en']
     return head('en', 'Page not found', T['nf_p'], '/404.html') + header('en', '', '/') + f'''
-<section class="sec"><div class="wrap" style="display:grid;gap:18px;justify-items:start">
+<section class="sec t-ink" data-name="404"><div class="wrap" style="display:grid;gap:18px;justify-items:start">
   <p class="kick">404</p><h1 style="font-size:clamp(34px,6vw,70px)">{dot(T['nf_h'])}</h1><p class="mut">{T['nf_p']}</p>
   <div class="btns"><a class="btn" href="/library/">{T['nav_library']}</a><a class="btn line" href="/">{T['home']}</a></div>
   <p lang="ar" dir="rtl" class="mut">{L['ar']['nf_p']} <a href="/ar/">{L['ar']['home']}</a></p>
