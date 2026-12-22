@@ -94,11 +94,12 @@ body[data-tone=ink] .lb,body[data-dark]:not([data-tone=gold]) .lb{display:none!i
     <nav class="mid" aria-label="Sections">
             <a class="lk" href="#what">What we do</a>
       <a class="lk" href="/library/">Library</a>
+      <a class="lk" href="/kit/">Free kit</a>
       <a class="lk" href="/portfolio/">Portfolio</a>
     </nav>
     <div class="rt"><a class="btn gp" href="#start">Let's talk</a><button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mm" aria-label="Open menu"><i></i><i></i></button></div>
   </div>
-  <nav class="mm" id="mm" aria-label="Menu" hidden><a href="#what">What we do</a><a href="/library/">Library</a><a href="/portfolio/">Portfolio</a><a class="btn gp" href="#start">Let's talk</a></nav>
+  <nav class="mm" id="mm" aria-label="Menu" hidden><a href="#what">What we do</a><a href="/library/">Library</a><a href="/kit/">Free kit</a><a href="/portfolio/">Portfolio</a><a class="btn gp" href="#start">Let's talk</a></nav>
   <div class="prog" id="prog"></div>
 </header>
 
@@ -376,7 +377,7 @@ a.wt:hover .go2::after{transform:translate(2px,-2px)}
     <div class="nav2"><button type="button" id="lPrev" aria-label="Previous"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="lNext" aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
   <div class="track" id="track" tabindex="0" aria-label="Latest from the Library"></div>
   <div class="dots2" id="ldots" aria-hidden="true"></div>
-  <div class="more"><a class="ghost2 dk" href="/library/">Open the Library <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <div class="more"><a class="btn" href="/kit/" style="margin-inline-end:12px">Get the free Starter Kit</a><a class="ghost2 dk" href="/library/">Open the Library <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </section>
 
 <section class="band work" id="work" data-tone="white" data-f="2" data-name="Portfolio" aria-labelledby="workT">
@@ -569,7 +570,8 @@ pickO(0);
  fetch('/library/latest.json').then(r=>r.json()).then(D=>{
   const notes=D.notes.map(n=>({type:'note',date:n.starter&&rel(n.i)>TODAY?D.launch:rel(n.i),live:n.starter||rel(n.i)<=TODAY,t:n.en.t,d:n.en.s,tag:n.series,url:n.url}));
   const files=D.files.map(f=>({type:f.type,date:f.date,live:f.date<=TODAY,t:f.en.t,d:f.en.d,tag:'',url:typeof f.url==='string'?f.url:f.url.en,dl:/\.(pdf|xlsx)$/.test(typeof f.url==='string'?f.url:f.url.en)}));
-  const items=[...files,...notes].filter(x=>x.live).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10);
+  const byNew=(a,b)=>b.date.localeCompare(a.date);
+  const items=[...files.filter(x=>x.live).sort(byNew).slice(0,6),...notes.filter(x=>x.live).sort(byNew).slice(0,4)].sort(byNew);
   const newest=items.length?items[0].date:'';
   track.innerHTML=items.map(x=>`<a class="lc" href="${x.url}"${x.dl?' download':''}${/^https?:/.test(x.url)?' target="_blank" rel="noopener"':''}>${cover(x.type,x.t)}<div class="bd"><p class="tp"><b class="${x.date===newest?'nw':''}">${x.date===newest?'New · ':''}${TYPE[x.type]}</b>${x.tag?'<span>'+x.tag+'</span>':''}</p><h3>${x.t}</h3><p>${x.d}</p></div></a>`).join('');
   dots.innerHTML=items.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');

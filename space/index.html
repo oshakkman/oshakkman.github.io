@@ -2,259 +2,125 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SPACE — Your Loyalty System · OOS</title>
-<meta name="description" content="SPACE is a loyalty system a busy business runs from the counter. No app store, no plastic cards, no monthly software fee. Try the live demo.">
-<meta property="og:title" content="SPACE — Your Loyalty System"><meta property="og:description" content="A loyalty system you run from the counter. Try the live demo."><meta property="og:image" content="https://oshakkman.github.io/og.jpg">
+<title>SPACE — Your loyalty system. · OOS — Order of Systems</title>
+<meta name="description" content="A rewards system a busy shop runs from the counter. No app store, no plastic cards, no monthly fee. One rule anyone can repeat: every 1 JOD is 1 star.">
+<link rel="canonical" href="https://oshakkman.github.io/space/">
+<link rel="alternate" hreflang="en" href="https://oshakkman.github.io/space/"><link rel="alternate" hreflang="ar" href="https://oshakkman.github.io/ar/space/">
+<meta property="og:type" content="website"><meta property="og:title" content="SPACE — Your loyalty system. · OOS — Order of Systems"><meta property="og:description" content="A rewards system a busy shop runs from the counter. No app store, no plastic cards, no monthly fee. One rule anyone can repeat: every 1 JOD is 1 star.">
+<meta property="og:url" content="https://oshakkman.github.io/space/"><meta property="og:image" content="https://oshakkman.github.io/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#111214">
-<link rel="icon" href="/favicon.png">
+<link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&family=Readex+Pro:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<script>document.documentElement.classList.add('js')</script>
+<script src="/config.js?v=6"></script>
 <style>
-:root{--ink:#111214;--soft:#F4F2ED;--ocean:#1A7AA3;--gold:#E2A811;--mut:#a9adb3;--line:rgba(255,255,255,.12);--h:Unbounded,sans-serif;--b:"Readex Pro",sans-serif}
-[dir=rtl]{--h:Alexandria,sans-serif}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--ink);color:#fff;font:400 17px/1.6 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:inherit}button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-h1,h2,h3{font-family:var(--h);font-weight:600;line-height:1.05;margin:0;letter-spacing:-.02em;text-wrap:balance}
-[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{letter-spacing:0;line-height:1.3}
-h2{font-size:clamp(30px,4.4vw,56px)}h3{font-size:20px;line-height:1.25}
-.d{color:var(--gold);font-style:normal}
-p{margin:0}
-.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,20px)}
-.sec{padding:clamp(72px,10vw,128px) 0}
-.kick{font:500 12px/1.2 var(--h);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:flex;gap:10px;align-items:center}
-.kick::before{content:"";width:18px;height:2px;background:var(--gold)}
-[dir=rtl] .kick{letter-spacing:0;font-size:13px}
-.mut{color:var(--mut)}
-.lead{font-size:clamp(17px,1.5vw,20px);color:var(--mut);max-width:56ch}
-.soft{background:var(--soft);color:var(--ink);--mut:#5b5f64;--line:rgba(17,18,20,.12)}
-.gold{background:var(--gold);color:var(--ink);--mut:#3d3a30;--line:rgba(17,18,20,.18)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:12px;border:2px solid currentColor;background:transparent;text-decoration:none;font-weight:600;cursor:pointer;box-shadow:4px 4px 0 0 var(--gold);transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 0 var(--gold)}
-.btn:active{transform:translate(4px,4px);box-shadow:none}
-.btn.pri{background:var(--gold);border-color:var(--gold);color:var(--ink);box-shadow:4px 4px 0 0 #fff}
-.gold .btn{box-shadow:4px 4px 0 0 var(--ink)}
-.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-/* top */
-.top{position:sticky;top:0;z-index:20;background:rgba(17,18,20,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
-.top .oos{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 12px var(--h);letter-spacing:.14em;color:var(--mut)}
-.top .oos img{height:22px;width:auto}
-.top .rt{margin-inline-start:auto;display:flex;gap:10px;align-items:center}
-.lang{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:none;cursor:pointer}
-.demo-tag{font-size:12px;color:var(--ink);background:var(--gold);padding:4px 10px;border-radius:99px;font-weight:600}
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,80px);align-items:center;min-height:calc(100svh - 64px);padding:48px max(5vw,20px)}
-.wm{font:700 clamp(64px,12vw,160px)/.9 Unbounded,sans-serif;letter-spacing:-.04em;direction:ltr;text-align:start}
-[dir=rtl] .wm,[dir=rtl] .sub{text-align:right}
-.sub{font:500 clamp(20px,2.2vw,28px)/1.2 var(--h);margin-top:14px}
-.hero .lead{margin-top:22px}
-.hero .row{margin-top:30px}
-/* card */
-.stage{perspective:1200px;display:grid;place-items:center;min-height:360px;position:relative}
-.ring{position:absolute;inset:8% 4%;border:1px solid rgba(226,168,17,.28);border-radius:50%;transform:rotateX(70deg)}
-.ring.b{inset:18% 14%;border-color:rgba(26,122,163,.45)}
-.card{position:relative;width:min(100%,380px);aspect-ratio:1.586;border-radius:22px;padding:22px 24px;display:grid;grid-template-rows:auto 1fr auto;background:linear-gradient(#1c1d20,#1c1d20) padding-box;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08);transform:rotateY(-12deg) rotateX(8deg);transition:transform .6s cubic-bezier(.2,.7,.2,1);direction:ltr}
-.card:hover{transform:rotateY(0) rotateX(0)}
-.card .t{display:flex;justify-content:space-between;align-items:center;font:700 22px Unbounded,sans-serif}
-.card .rk{font:600 11px var(--b);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--gold);color:var(--gold);padding:5px 10px;border-radius:99px}
-.card .bal{align-self:center;font:700 clamp(54px,7vw,72px)/1 Unbounded,sans-serif}
-.card .bal small{font-size:.4em;color:var(--gold);margin-inline-start:6px}
-.card .who{display:flex;justify-content:space-between;align-items:end;font-size:13px;color:var(--mut)}
-.card .who b{display:block;color:#fff;font-size:16px}
-.card .bump{position:absolute;top:18px;right:24px;font:700 18px Unbounded,sans-serif;color:var(--gold);opacity:0;transform:translateY(8px)}
-.card .bump.go{animation:bump 1.6s ease-out}
-@keyframes bump{15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
-/* steps */
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
-.step{border-top:2px solid var(--ink);padding-top:18px;display:grid;gap:8px}
-.step .n{font:600 12px var(--h);color:var(--ocean)}
-/* simulator */
-.sim{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;margin-top:40px;align-items:start}
-.pane{border:1px solid var(--line);border-radius:22px;padding:clamp(20px,2.4vw,30px);background:rgba(255,255,255,.03)}
-.pane h3{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.pane h3 span{font:500 12px var(--b);color:var(--mut);letter-spacing:.04em}
-label.f{display:grid;gap:8px;margin-top:20px;font-weight:600;font-size:15px}
-input[type=number]{width:100%;min-height:52px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);padding:0 16px;font:600 20px var(--b);direction:ltr}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:none;cursor:pointer;font-size:14px}
-.chip:hover{border-color:var(--gold)}
-.tg{display:grid;gap:10px;margin-top:20px}
-.tg label{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:15px}
-.tg input{appearance:none;width:44px;height:26px;border-radius:99px;background:rgba(255,255,255,.18);position:relative;cursor:pointer;flex:none;transition:background .2s}
-.tg input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
-.tg input:checked{background:var(--gold)}.tg input:checked::after{transform:translateX(18px)}
-.tg select{min-height:36px;border-radius:8px;border:1px solid var(--line);background:#1c1d20;padding:0 10px}
-.calc{margin-top:20px;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:6px;font-size:15px}
-.calc div{display:flex;justify-content:space-between;gap:10px}.calc .tot{font:600 20px var(--h);padding-top:8px;border-top:1px dashed var(--line);margin-top:6px}
-.calc .tot b{color:var(--gold)}
-.pane .row{margin-top:20px}
-.next{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;margin-top:22px}
-.next svg{width:72px;height:72px;transform:rotate(-90deg)}
-.next circle{fill:none;stroke-width:8}.next .bg{stroke:rgba(255,255,255,.1)}.next .fg{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset .8s}
-.rw{display:grid;gap:10px;margin-top:22px}
-.rw>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
-.rw b{font-size:15px}.rw span{display:block;font-size:13px;color:var(--mut)}
-.rw button{min-height:38px;padding:0 14px;border-radius:99px;border:0;background:var(--gold);color:var(--ink);font-weight:600;cursor:pointer}
-.rw button[disabled]{background:rgba(255,255,255,.1);color:var(--mut);cursor:not-allowed}
-.hist{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:6px;font-size:14px;color:var(--mut);max-height:150px;overflow:auto}
-.hist li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
-.hist li b{color:#fff}
-.note{font-size:13px;color:var(--mut);margin-top:16px}
-.reset{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font-size:14px;padding:0}
-/* rules */
-.dec{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.dec li{background:var(--ink);padding:24px;display:grid;gap:10px;align-content:start}
-.dec .n{font:600 12px var(--h);color:var(--gold)}
-.dec p{color:var(--mut);font-size:15px}
-.fit{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.fit span{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:15px}
-.setup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
-.setup div{display:grid;gap:8px;border-top:2px solid var(--ink);padding-top:16px}
-.setup b{font:600 13px var(--h);color:var(--ocean)}
-.foot{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--mut)}
-.foot .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
-.rv{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
-@media(max-width:900px){.hero,.sim{grid-template-columns:minmax(0,1fr)}.stage{min-height:280px;order:-1}.g3,.setup{grid-template-columns:minmax(0,1fr)}.top .oos span{display:none}}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.card,.card .bump{transition:none;animation:none}}
-</style>
-</head>
-<body>
-<header class="top"><div class="wrap">
-  <a class="oos" href="/"><img src="/logo-white.png" alt="OOS" width="81" height="22"><span>ORDER OF SYSTEMS</span></a>
-  <div class="rt"><span class="demo-tag" data-t="demo">Live demo</span><button class="lang" id="lang" type="button" lang="ar">عربي</button></div>
-</div></header>
-
-<main>
-<section class="wrap hero">
-  <div>
-    <p class="kick" data-t="k1">An OOS product · loyalty system</p>
-    <h1 class="wm" aria-label="SPACE">SPACE<i class="d">.</i></h1>
-    <p class="sub" dir="ltr" data-t="sub">Your Loyalty System.</p>
-    <p class="lead" data-t="lead">Turn first visits into regulars. A rewards system a busy business runs from the counter: no app store, no plastic cards, no monthly software fee.</p>
-    <div class="row"><a class="btn pri" href="#try" data-t="try">Try it now</a><a class="btn" href="/files/space-loyalty-system.pdf" download data-t="pdf">2-page guide (PDF)</a></div>
+.sph{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
+.sph .wm{font:700 clamp(64px,10vw,150px)/.9 Unbounded,sans-serif;letter-spacing:-.05em;direction:ltr;text-align:start}
+.sph .wm i{color:#E2A811;font-style:normal}.sph .sb{font:600 clamp(22px,2.6vw,34px)/1.2 Unbounded,sans-serif;margin:10px 0 18px}
+[dir=rtl] .sph .sb{font-family:Alexandria,sans-serif}
+.pcard{background:#1A7AA3;color:#fff;border-radius:26px;padding:26px;box-shadow:10px 10px 0 #E2A811;display:grid;gap:16px;max-width:380px;justify-self:center;width:100%}
+.pcard .r1{display:flex;justify-content:space-between;align-items:center;font:600 12px Unbounded,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.pcard .big{font:700 64px/1 Unbounded,sans-serif;direction:ltr;text-align:start}.pcard .big small{font:500 16px "Readex Pro",sans-serif;margin-inline-start:8px}
+.pbar{height:12px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:#E2A811;transition:width .6s}
+.pcard .lab{font-size:14px;opacity:.9}.pcard.ok{background:#111214}
+.pcard .bump{animation:bump .5s}@keyframes bump{40%{transform:scale(1.12)}}
+.rules{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.rules li{list-style:none;background:var(--bg);padding:22px;display:grid;gap:8px;align-content:start}
+.rules b{font:600 18px/1.25 Unbounded,sans-serif}[dir=rtl] .rules b{font-family:Alexandria,sans-serif}
+.rules .n{font:700 13px Unbounded,sans-serif;color:#1A7AA3}
+.walk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start}
+.wstep{border:2px solid var(--fg);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:14px;min-height:330px;align-content:start;background:var(--bg)}
+.wstep .cnt{font:600 12px Unbounded,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#1A7AA3}
+.wstep h3{font-size:clamp(24px,2.6vw,34px);line-height:1.15}
+.wstep .tap{background:var(--card,#F4F2ED);border-radius:14px;padding:14px 16px;font-size:15px;display:grid;gap:4px}.wstep .tap span{font:600 11px Unbounded,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.dots{display:flex;gap:6px}.dots i{width:28px;height:5px;border-radius:9px;background:var(--line)}.dots i.on{background:#E2A811}
+.wnav{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto}
+.hist{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px;font-size:14px;max-height:190px;overflow:auto}
+.hist li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:6px}.hist b{direction:ltr}
+.endg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.endg div{border-top:3px solid #E2A811;padding-top:12px}.endg b{display:block;font:700 clamp(26px,3vw,40px)/1.1 Unbounded,sans-serif}
+.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.try .form{display:grid;gap:14px}.try .chk{display:flex;gap:10px;align-items:center;font-size:16px}.try .chk input{width:20px;height:20px;accent-color:#1A7AA3}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.g3 div{border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:8px;align-content:start}
+.g3 b{font:600 20px Unbounded,sans-serif}[dir=rtl] .g3 b{font-family:Alexandria,sans-serif}
+@media(max-width:1000px){.rules{grid-template-columns:1fr 1fr}.endg{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.sph,.walk,.try,.g3{grid-template-columns:1fr}}
+@media(max-width:520px){.rules{grid-template-columns:1fr}}
+</style><script>if(new URLSearchParams(location.search).get('lang')==='ar')location.replace('/ar/space/')</script></head>
+<body data-tone="ink">
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="cv" aria-hidden="true"></canvas>
+<header class="top clear" id="top">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="OOS — Order of Systems"><img class="lb" src="/logo-black.png" alt="OOS" width="96" height="26"><img class="lw" src="/logo-white.png" alt="" width="96" height="26"><span>Order of Systems</span></a>
+    <nav class="mid" aria-label="Menu"><a class="lk" href="/#what">What we do</a><a class="lk" href="/library/">Library</a><a class="lk" href="/kit/">Free kit</a><a class="lk" href="/portfolio/" aria-current="true">Portfolio</a></nav>
+    <div class="rt"><a class="hw" href="/ar/space/" lang="ar" data-lang="ar">عربي</a><a class="btn gp" href="/#start">Let's talk</a><button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mm" aria-label="Menu"><i></i><i></i></button></div>
   </div>
-  <div class="stage" aria-hidden="true"><div class="ring"></div><div class="ring b"></div>
-    <div class="card" id="card"><div class="t">SPACE<span class="rk" id="cRank">Member</span></div>
-      <div class="bal"><span id="cBal">10</span><small>★</small></div>
-      <div class="who"><div><span data-t="member">Member</span><b data-t="sample">Sample member</b></div><span dir="ltr">SPC-2580</span></div>
-      <span class="bump" id="bump"></span></div>
+  <nav class="mm" id="mm" aria-label="Menu" hidden><a class="lk" href="/#what">What we do</a><a class="lk" href="/library/">Library</a><a class="lk" href="/kit/">Free kit</a><a class="lk" href="/portfolio/" aria-current="true">Portfolio</a><a class="hw" href="/ar/space/" lang="ar" data-lang="ar">عربي</a><a class="btn gp" href="/#start">Let's talk</a></nav>
+  <div class="prog" id="prog"></div>
+</header>
+<nav class="sn" aria-label="Page sections"><ol id="snl"></ol></nav><p class="cur" id="cur" aria-hidden="true"><b id="snN">01</b><span class="mut" id="snOf">/ 01</span><span id="snT"></span></p>
+<main id="main">
+
+<section class="sec lhero t-ink" data-name="SPACE"><div class="wrap sph">
+  <div><p class="kick">Built by OOS · Live demo</p><h1 class="wm" lang="en">SPACE<i>.</i></h1><p class="sb">Your loyalty system.</p><p class="lede">A rewards system a busy shop runs from the counter. No app store, no plastic cards, no monthly fee. One rule anyone can repeat: every 1 JOD is 1 star.</p>
+  <div class="btns" style="margin-top:24px"><a class="btn gold arrow" href="#walk">Follow one customer </a><a class="btn line" href="/files/space-loyalty-system.pdf" download>2-page guide (PDF)</a></div></div>
+  <div class="pcard" aria-hidden="true"><div class="r1"><span>SPACE<i style="color:#E2A811;font-style:normal">.</i></span><span>Lina</span></div><div class="big"><span>70</span><small>stars</small></div><div class="pbar"><i style="width:100%"></i></div><p class="lab">Free coffee ready</p></div>
+</div></section>
+<section class="sec t-soft" data-name="The rules"><div class="wrap"><div class="hd"><p class="kick">The rules</p><h2>Five rules. That is the whole system<i class="d">.</i></h2></div><ul class="rules" style="padding:0;margin:0"><li><span class="n">01</span><b>1 JOD = 1 star</b><span class="mut">Every purchase, rounded down.</span></li><li><span class="n">02</span><b>Back within 21 days: +3</b><span class="mut">Rewards the habit, not the spend.</span></li><li><span class="n">03</span><b>Quiet hours: double stars</b><span class="mut">Fills the slow hours you choose.</span></li><li><span class="n">04</span><b>Bring a friend: +25 / +15</b><span class="mut">You get 25, your friend gets 15.</span></li><li><span class="n">05</span><b>60 stars = a free coffee</b><span class="mut">New members start with 10. Bigger rewards at 150 and 300.</span></li></ul></div></section>
+<section class="sec t-white" id="walk" data-name="Walk-through"><div class="wrap">
+  <div class="hd"><p class="kick">Walk-through</p><h2>Follow one customer, step by step<i class="d">.</i></h2><p>Lina, a regular at a small café in Amman. Press Next.</p></div>
+  <div class="walk">
+    <div class="wstep"><div class="dots" id="wdots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="cnt" id="wcnt"></p><h3 id="wh"></h3><p class="mut" id="wp" style="font-size:17px"></p>
+      <div class="tap"><span>What the staff tap</span><b id="wtap"></b></div>
+      <div class="wnav"><button class="btn line" type="button" id="wback">Back</button><button class="btn gold arrow" type="button" id="wnext">Next </button><button class="btn gold" type="button" id="wagain" hidden>Start again</button></div></div>
+    <div class="pcard" id="wpass"><div class="r1"><span>SPACE<i style="color:#E2A811;font-style:normal">.</i></span><span>Lina’s pass</span></div><div class="big"><span>0</span><small>stars</small></div><div class="pbar"><i></i></div><p class="lab"></p><div><p class="kick" style="color:inherit;opacity:.8">History</p><ul class="hist" id="whist"></ul></div></div>
   </div>
-</section>
-
-<section class="sec soft"><div class="wrap">
-  <p class="kick" data-t="k2">How it works</p>
-  <h2 data-t="h2">Three steps. One rule<i class="d">.</i></h2>
-  <div class="g3">
-    <div class="step rv"><span class="n">01</span><h3 data-t="s1">Join at the counter.</h3><p class="mut" data-t="s1p">Staff sign the client up with a phone number. They get 10 stars and a pass that installs like an app.</p></div>
-    <div class="step rv"><span class="n">02</span><h3 data-t="s2">Earn on every visit.</h3><p class="mut" data-t="s2p">1 JOD = 1 star. Extra stars for quiet hours, coming back soon and bringing a friend.</p></div>
-    <div class="step rv"><span class="n">03</span><h3 data-t="s3">Use them at the counter.</h3><p class="mut" data-t="s3p">Stars turn into free add-ons and services. The client shows the pass, staff confirm in one tap.</p></div>
-  </div>
+  <div id="wend" hidden><h3 style="margin-top:34px">What the owner got<i class="d">.</i></h3><div class="endg"><div><b>4</b><span class="mut">visits in three weeks, instead of one</span></div><div><b>1</b><span class="mut">new customer, brought by Lina</span></div><div><b>27 JOD</b><span class="mut">spent by Lina</span></div><div><b>1 coffee</b><span class="mut">the cost of the reward</span></div></div></div>
 </div></section>
-
-<section class="sec" id="try"><div class="wrap">
-  <p class="kick" data-t="k3">Try it</p>
-  <h2 data-t="h3">You are the staff. Add a visit<i class="d">.</i></h2>
-  <p class="lead" style="margin-top:14px" data-t="l3">Type what the client paid and switch the conditions. The pass updates the way it would at a real counter.</p>
-  <div class="sim">
-    <div class="pane">
-      <h3><span data-t="desk" style="font:600 20px var(--h);color:#fff;letter-spacing:-.01em">Staff desk</span><span data-t="pin">PIN protected</span></h3>
-      <label class="f"><span data-t="paid">Amount paid (JOD)</span><input type="number" id="amt" min="0" step="0.5" value="12" inputmode="decimal"></label>
-      <div class="chips" id="svc"></div>
-      <div class="tg">
-        <label><span data-t="q">Quiet hours (×2 stars)</span><input type="checkbox" id="tQ"></label>
-        <label><span data-t="st">Came back within 21 days (+3)</span><input type="checkbox" id="tS" checked></label>
-        <label><span data-t="inv">First visit with an invite code (+15)</span><input type="checkbox" id="tI"></label>
-        <label><span data-t="rk">Rank</span><select id="tR"><option value="0" data-t="r0">Member</option><option value="10" data-t="r1">Orbiter +10%</option><option value="20" data-t="r2">Commander +20%</option></select></label>
-      </div>
-      <div class="calc" id="calc" aria-live="polite"></div>
-      <div class="row"><button class="btn pri" id="add" type="button" data-t="add">Confirm and add stars</button><button class="reset" id="reset" type="button" data-t="reset">Start over</button></div>
-    </div>
-    <div class="pane">
-      <h3><span data-t="pass" style="font:600 20px var(--h);color:#fff;letter-spacing:-.01em">Member pass</span><span data-t="phone">On the client's phone</span></h3>
-      <div class="next"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" id="ring" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="264"/></svg>
-        <div><b id="nT" style="font:600 18px var(--h)"></b><p class="mut" id="nP" style="font-size:14px"></p></div></div>
-      <div class="rw" id="rw"></div>
-      <ul class="hist" id="hist"></ul>
-      <p class="note" data-t="note">Sample data. Nothing is saved or sent.</p>
-    </div>
-  </div>
+<section class="sec t-soft" data-name="Try it"><div class="wrap">
+  <div class="hd"><p class="kick">Try it</p><h2>Now you run the counter<i class="d">.</i></h2><p>Type an amount and add stars. Sample data only: nothing is saved or sent.</p></div>
+  <div class="try"><div class="form"><label>Amount (JOD)<input id="tamt" type="number" min="1" step="1" value="5" inputmode="numeric" dir="ltr"></label>
+    <label class="chk"><input type="checkbox" id="tq"> Quiet hour (double stars)</label>
+    <div class="btns"><button class="btn gold" type="button" id="tadd">Add stars</button><button class="btn line" type="button" id="tuse">Use reward</button><button class="btn line" type="button" id="treset">Start over</button></div></div>
+    <div class="pcard" id="tpass"><div class="r1"><span>SPACE<i style="color:#E2A811;font-style:normal">.</i></span><span>Demo</span></div><div class="big"><span>0</span><small>stars</small></div><div class="pbar"><i></i></div><p class="lab"></p><div><p class="kick" style="color:inherit;opacity:.8">History</p><ul class="hist" id="thist"></ul></div></div></div>
 </div></section>
-
-<section class="sec" style="padding-top:0"><div class="wrap">
-  <p class="kick" data-t="k4">The thinking</p>
-  <h2 data-t="h4">Why it works<i class="d">.</i></h2>
-  <ol class="dec">
-    <li class="rv"><span class="n">01</span><h3 data-t="d1">One rule anyone can repeat.</h3><p data-t="d1p">1 JOD = 1 star. If a client cannot explain it to a friend in one line, it will not spread.</p></li>
-    <li class="rv"><span class="n">02</span><h3 data-t="d2">Rewards that fill quiet hours.</h3><p data-t="d2p">Double stars at slow times move visits to empty seats, without discounting busy hours.</p></li>
-    <li class="rv"><span class="n">03</span><h3 data-t="d3">Reward the habit, not the spend.</h3><p data-t="d3p">A bonus for coming back within 21 days builds a rhythm. Ranks and a birthday gift do the rest.</p></li>
-    <li class="rv"><span class="n">04</span><h3 data-t="d4">Two taps for staff.</h3><p data-t="d4p">Phone number, amount paid, confirm. The system applies every rule, so nobody does maths at the counter.</p></li>
-    <li class="rv"><span class="n">05</span><h3 data-t="d5">Owned, not rented.</h3><p data-t="d5p">Member data sits in a sheet the owner controls. Nothing to cancel, nothing locked in.</p></li>
-  </ol>
-  <p class="kick" style="margin-top:48px" data-t="k5">Made for businesses with regulars</p>
-  <div class="fit"><span data-t="f1">Cafés</span><span data-t="f2">Salons and barbers</span><span data-t="f3">Gyms and studios</span><span data-t="f4">Clinics</span><span data-t="f5">Car wash and services</span></div>
-</div></section>
-
-<section class="sec soft"><div class="wrap">
-  <p class="kick" data-t="k6">Setup</p>
-  <h2 data-t="h6">Live in four weeks<i class="d">.</i></h2>
-  <div class="setup">
-    <div class="rv"><b data-t="w1">Week 1</b><h3 data-t="w1h">Your rules.</h3><p class="mut" data-t="w1p">A short workshop: earning rate, rewards, quiet hours and ranks that fit your margins.</p></div>
-    <div class="rv"><b data-t="w2">Week 2</b><h3 data-t="w2h">Set up.</h3><p class="mut" data-t="w2p">Your brand on the pass, the staff desk and the sheet you own.</p></div>
-    <div class="rv"><b data-t="w3">Week 3</b><h3 data-t="w3h">Train and launch.</h3><p class="mut" data-t="w3p">A 20-minute staff session, counter posters with a QR code, and the first members.</p></div>
-    <div class="rv"><b data-t="w4">Week 4</b><h3 data-t="w4h">Review.</h3><p class="mut" data-t="w4p">What is working: return visits, quiet-hour traffic, invites used. Then we tune it.</p></div>
-  </div>
-</div></section>
-
-<section class="sec gold"><div class="wrap" style="display:grid;gap:16px;justify-items:start">
-  <p class="kick" data-t="k7">Let's talk</p>
-  <h2 data-t="h7">Want SPACE for your business<i class="d" style="color:var(--ink)">?</i></h2>
-  <p class="lead" data-t="l7">Tell us about your regulars. We will tell you honestly if SPACE fits.</p>
-  <div class="row" style="margin-top:10px"><a class="btn" href="/#start" data-t="talk">Let's talk</a><a class="btn" href="/files/space-loyalty-system.pdf" download data-t="pdf">2-page guide (PDF)</a></div>
-</div></section>
-</main>
-<footer class="foot"><div class="wrap"><span>SPACE · <span data-t="by">an OOS product</span> · engineering change.</span><a href="/portfolio/" data-t="more">More of our work →</a></div></footer>
-
-<script>
-(()=>{const $=s=>document.querySelector(s),D=document;
-const AR={demo:'نسخة تجريبية',k1:'منتج من OOS · نظام ولاء',sub:'Your Loyalty System.',lead:'حوّلوا أول زيارة لزبون دايم. نظام مكافآت بيشتغل من الكاونتر: بدون متجر تطبيقات، بدون بطاقات بلاستيك، وبدون اشتراك شهري.',try:'جرّبوه هلأ',pdf:'دليل من صفحتين (PDF)',member:'عضو',sample:'عضو تجريبي',
-k2:'كيف بيشتغل',h2:'ثلاث خطوات. قاعدة وحدة',s1:'التسجيل عالكاونتر.',s1p:'الموظف بيسجّل الزبون برقم موبايله. بياخد 10 نجوم وبطاقة بتنزل زي التطبيق.',s2:'نجوم بكل زيارة.',s2p:'دينار = نجمة. ونجوم زيادة بالأوقات الهادية، إذا رجع بسرعة، وإذا جاب صاحبه.',s3:'استعملوها عالكاونتر.',s3p:'النجوم بتصير إضافات وخدمات ببلاش. الزبون بيفرجي البطاقة، والموظف بيأكّد بكبسة.',
-k3:'جرّبوه',h3:'إنتوا الموظف. ضيفوا زيارة',l3:'اكتبوا قديش دفع الزبون وغيّروا الشروط. البطاقة بتتحدّث زي ما بتصير عالكاونتر الحقيقي.',desk:'شاشة الموظف',pin:'محمية برمز',paid:'المبلغ المدفوع (دينار)',q:'وقت هادي (نجوم ×2)',st:'رجع خلال 21 يوم (+3)',inv:'أول زيارة بكود دعوة (+15)',rk:'الرتبة',r0:'عضو',r1:'Orbiter ‎+10%',r2:'Commander ‎+20%',add:'أكّدوا وضيفوا النجوم',reset:'من الأول',pass:'بطاقة العضو',phone:'على موبايل الزبون',note:'بيانات تجريبية. ولا إشي بينحفظ أو بينبعث.',
-k4:'التفكير',h4:'ليش بيزبط',d1:'قاعدة وحدة الكل بيحفظها.',d1p:'دينار = نجمة. إذا الزبون ما قدر يشرحها لصاحبه بجملة، ما رح تنتشر.',d2:'مكافآت بتعبّي الأوقات الهادية.',d2p:'نجوم دبل بالأوقات الهادية بتنقل الزيارات للكراسي الفاضية، بدون خصم على وقت العجقة.',d3:'كافئوا العادة مش المبلغ.',d3p:'بونص إذا رجعوا خلال 21 يوم بيبني روتين. والرتب وهدية عيد الميلاد بيكمّلوا.',d4:'كبستين للموظف.',d4p:'رقم الموبايل، المبلغ، تأكيد. النظام بيطبّق كل القواعد، وما حدا بيحسب عالكاونتر.',d5:'إلكم، مش إيجار.',d5p:'بيانات الأعضاء بشيت صاحب المحل بيتحكّم فيه. ما في إشي تلغوه ولا إشي مقفول عليكم.',
-k5:'معمول لأي بزنس إله زباين دايمين',f1:'كافيهات',f2:'صالونات وحلّاقين',f3:'جيمات واستوديوهات',f4:'عيادات',f5:'غسيل سيارات وخدمات',
-k6:'التجهيز',h6:'شغّال خلال أربع أسابيع',w1:'الأسبوع 1',w1h:'قواعدكم.',w1p:'جلسة قصيرة: نسبة النجوم، المكافآت، الأوقات الهادية والرتب اللي بتناسب أرباحكم.',w2:'الأسبوع 2',w2h:'التجهيز.',w2p:'هويتكم على البطاقة، شاشة الموظف، والشيت اللي بتملكوه.',w3:'الأسبوع 3',w3h:'تدريب وإطلاق.',w3p:'جلسة 20 دقيقة للموظفين، بوسترات عالكاونتر بكود QR، وأول الأعضاء.',w4:'الأسبوع 4',w4h:'مراجعة.',w4p:'شو اللي ماشي: الزيارات المتكررة، الحركة بالأوقات الهادية، الدعوات. وبعدين بنظبطه.',
-k7:'خلّينا نحكي',h7:'بدكم SPACE لشغلكم<i class="d" style="color:var(--ink)">؟</i>',l7:'احكولنا عن زباينكم الدايمين. وبنقلكم بصراحة إذا SPACE بيناسبكم.',talk:'خلّينا نحكي',by:'منتج من OOS',more:'شوفوا شغلنا ←'};
-const EN={};D.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
-const L={en:{svc:[['Coffee',3.5],['Lunch',9],['Standard service',12],['Premium service',25]],r:[['Free add-on',60],['Free standard service',150],['Premium service',300]],base:'Base stars',qx:'Quiet hours ×2',rb:'Rank bonus',sb:'Streak bonus',ib:'Invite bonus',tot:'Stars this visit',next:'Next reward',left:n=>n+' stars to go',all:'Every reward unlocked',use:'Use',joined:'Joined',visit:'Visit',used:'Used',ranks:['Member','Orbiter','Commander']},
-ar:{svc:[['قهوة',3.5],['غدا',9],['خدمة عادية',12],['خدمة مميزة',25]],r:[['إضافة ببلاش',60],['خدمة عادية ببلاش',150],['خدمة مميزة',300]],base:'نجوم أساسية',qx:'وقت هادي ×2',rb:'بونص الرتبة',sb:'بونص الرجعة',ib:'بونص الدعوة',tot:'نجوم هالزيارة',next:'المكافأة الجاية',left:n=>'باقي '+n+' نجمة',all:'كل المكافآت مفتوحة',use:'استعملوا',joined:'تسجيل',visit:'زيارة',used:'استعمال',ranks:['Member','Orbiter','Commander']}};
-let lang='en',bal=10,life=10,hist=[];
-const amt=$('#amt'),tQ=$('#tQ'),tS=$('#tS'),tI=$('#tI'),tR=$('#tR');
-function calc(){const a=Math.max(0,+amt.value||0),base=Math.floor(a),q=tQ.checked?base:0,r=Math.floor((base+q)*(+tR.value)/100),s=tS.checked?3:0,i=tI.checked?15:0;return{base,q,r,s,i,t:base+q+r+s+i}}
-function drawCalc(){const T=L[lang],c=calc(),row=(k,v)=>v?`<div><span>${k}</span><span>+${v}</span></div>`:'';
-  $('#calc').innerHTML=row(T.base,c.base)+row(T.qx,c.q)+row(T.rb,c.r)+row(T.sb,c.s)+row(T.ib,c.i)+`<div class="tot"><span>${T.tot}</span><b>+${c.t} ★</b></div>`}
-function drawPass(){const T=L[lang];$('#cBal').textContent=bal;const rk=life>=800?2:life>=300?1:0;$('#cRank').textContent=T.ranks[rk];
-  const nx=T.r.find(([,c])=>c>bal);$('#nT').textContent=nx?T.next+': '+nx[0]:T.all;$('#nP').textContent=nx?T.left(nx[1]-bal):'';
-  $('#ring').style.strokeDashoffset=nx?264*(1-bal/nx[1]):0;
-  $('#rw').innerHTML=T.r.map(([n,c],k)=>`<div><div><b>${n}</b><span>${c} ★</span></div><button type="button" data-k="${k}" ${bal<c?'disabled':''}>${T.use}</button></div>`).join('');
-  $('#hist').innerHTML=hist.slice().reverse().map(([k,v])=>`<li><span>${T[k]}</span><b>${v>0?'+':''}${v} ★</b></li>`).join('')}
-function svc(){$('#svc').innerHTML=L[lang].svc.map(([n,p])=>`<button class="chip" type="button" data-p="${p}">${n} · ${p}</button>`).join('')}
-$('#svc').onclick=e=>{const b=e.target.closest('[data-p]');if(b){amt.value=b.dataset.p;drawCalc()}};
-[amt,tQ,tS,tI,tR].forEach(x=>x.addEventListener('input',drawCalc));
-$('#add').onclick=()=>{const c=calc();if(!c.t)return;bal+=c.t;life+=c.t;hist.push(['visit',c.t]);if(tI.checked){tI.checked=false}drawCalc();drawPass();const b=$('#bump');b.textContent='+'+c.t+' ★';b.classList.remove('go');void b.offsetWidth;b.classList.add('go')};
-$('#rw').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b||b.disabled)return;const c=L[lang].r[+b.dataset.k][1];bal-=c;hist.push(['used',-c]);drawPass()};
-$('#reset').onclick=()=>{bal=10;life=10;hist=[['joined',10]];drawPass()};
-function setLang(l){lang=l;const ar=l==='ar';D.documentElement.lang=l;D.documentElement.dir=ar?'rtl':'ltr';
-  D.querySelectorAll('[data-t]').forEach(e=>{const v=ar?AR[e.dataset.t]:EN[e.dataset.t];if(v!=null)e.innerHTML=ar&&/^h[2346]$/.test(e.dataset.t)?v+'<i class="d">.</i>':v});
-  $('#lang').textContent=ar?'English':'عربي';$('#lang').lang=ar?'en':'ar';svc();drawCalc();drawPass();try{localStorage.setItem('space-lang',l)}catch(e){}}
-$('#lang').onclick=()=>setLang(lang==='en'?'ar':'en');
-hist=[['joined',10]];
-let pref='en';try{pref=new URLSearchParams(location.search).get('lang')||localStorage.getItem('space-lang')||'en'}catch(e){}
-setLang(pref==='ar'?'ar':'en');
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-D.querySelectorAll('.rv').forEach(e=>io.observe(e));
+<section class="sec t-white" data-name="What you get"><div class="wrap"><div class="hd"><p class="kick">What you get</p><h2>Simple for staff, clear for the owner<i class="d">.</i></h2></div><div class="g3"><div><b>For customers</b><p class="mut">A pass on their phone that shows stars and the next reward. Arabic and English.</p></div><div><b>For staff</b><p class="mut">Two taps at the counter: find the customer, type the amount. A PIN keeps it safe.</p></div><div><b>For the owner</b><p class="mut">All data in a Google Sheet you own: who comes back, who brought whom, which rewards work.</p></div></div></div></section>
+<section class="sec t-soft" data-name="Setup"><div class="wrap"><div class="hd"><p class="kick">Setup</p><h2>Live in four weeks<i class="d">.</i></h2></div><ol class="prin p3 p4"><li><span class="n">01</span><b>Week 1<i class="d">.</i></b><p class="mut">We agree your rules: earning rate, rewards, quiet hours.</p></li><li><span class="n">02</span><b>Week 2<i class="d">.</i></b><p class="mut">We set up the pass, the staff screen and your sheet.</p></li><li><span class="n">03</span><b>Week 3<i class="d">.</i></b><p class="mut">We train the staff and print the QR posters.</p></li><li><span class="n">04</span><b>Week 4<i class="d">.</i></b><p class="mut">Launch, then a review after the first month.</p></li></ol></div></section>
+<section class="sec t-gold" data-name="Let’s talk"><div class="wrap"><div class="hd"><h2>Want SPACE for your business<i class="d">.</i></h2><p>Cafés, salons, barbers, gyms, clinics: any business with regulars.</p></div>
+  <div class="btns" style="margin-top:22px"><a class="btn arrow" href="/#start">Let’s talk </a><a class="btn line" href="/files/space-loyalty-system.pdf" download>2-page guide (PDF)</a><a class="btn line arrow" href="/portfolio/">See all our work </a></div></div></section>
+<script type="application/json" id="spd">{"steps": [{"h": "Lina joins at the counter", "p": "She scans the QR code by the till. Her pass opens on her phone and installs like an app, with 10 welcome stars. Nothing to download.", "tap": "New member → type her phone number", "add": 10, "log": "Joined: welcome gift"}, {"h": "She buys a coffee and a cake: 6 JOD", "p": "The staff type the amount. Six JOD is six stars. That is the only sum anyone needs to know.", "tap": "Lina → type 6 → Confirm", "add": 6, "log": "Purchase 6 JOD"}, {"h": "She comes back five days later: 4 JOD", "p": "Four stars for the coffee, plus 3 for coming back within 21 days. The system adds the bonus by itself.", "tap": "Lina → type 4 → Confirm", "add": 7, "log": "Purchase 4 JOD + return bonus 3"}, {"h": "She drops in at 3 pm, a quiet hour: 5 JOD", "p": "The owner chose 2 to 5 pm as quiet hours. Stars are doubled, so Lina gets 10. Slow hours start to fill.", "tap": "Lina → type 5 → Confirm", "add": 10, "log": "Purchase 5 JOD × 2 (quiet hour)"}, {"h": "She brings her friend Dana", "p": "Dana joins with Lina’s invite code. Dana starts with 15 stars, Lina gets 25. A new customer, brought by an old one.", "tap": "New member → Dana → invite code LINA25", "add": 25, "log": "Invited Dana +25"}, {"h": "Two more visits: 12 JOD in total", "p": "Lina now has 70 stars. Her pass shows that a free coffee is ready.", "tap": "Lina → type 12 → Confirm", "add": 12, "log": "Purchases 12 JOD"}, {"h": "She uses the reward", "p": "The staff tap Use. 60 stars come off, Lina gets her coffee, and keeps the other 10 for next time.", "tap": "Lina → Rewards → Free coffee → Use", "add": -60, "log": "Used: free coffee −60"}], "stars": "stars", "to": "to a free coffee", "ready": "Free coffee ready", "step": "Step", "of": "of", "rw": [[60, "Free coffee"], [150, "Free lunch"], [300, "Premium treat"]], "next_rw": "Next reward", "to_next": "Next reward", "ready_t": "Ready to use:", "togo": "to"}</script><script>
+(()=>{const S=JSON.parse(document.getElementById('spd').textContent);const $=s=>document.querySelector(s);
+function card(root,stars,goal,lab){root.querySelector('.big span').textContent=stars;const ok=stars>=goal;root.classList.toggle('ok',ok);
+ root.querySelector('.pbar i').style.width=Math.min(100,stars/goal*100)+'%';root.querySelector('.lab').textContent=ok?S.ready:(goal-stars)+' '+S.stars+' '+lab;
+ const b=root.querySelector('.big');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+/* walk-through */
+let k=0;const W=S.steps,N=W.length;const pc=$('#wpass'),hl=$('#whist');
+function draw(){const st=W[k];let t=0,log=[];for(let i=0;i<=k;i++){t+=W[i].add;log.push([W[i].log,(W[i].add>0?'+':'')+(W[i].add||'')])}
+ $('#wcnt').textContent=S.step+' '+(k+1)+' '+S.of+' '+N;$('#wh').textContent=st.h;$('#wp').textContent=st.p;$('#wtap').textContent=st.tap;
+ document.querySelectorAll('#wdots i').forEach((d,i)=>d.classList.toggle('on',i<=k));
+ card(pc,t,60,S.to);hl.innerHTML=log.reverse().map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('');
+ $('#wback').disabled=k===0;$('#wnext').hidden=k===N-1;$('#wagain').hidden=k!==N-1;$('#wend').hidden=k!==N-1}
+$('#wnext').onclick=()=>{if(k<N-1){k++;draw()}};$('#wback').onclick=()=>{if(k>0){k--;draw()}};$('#wagain').onclick=()=>{k=0;draw()};draw();
+/* try it */
+let s=0;const tc=$('#tpass'),th=$('#thist');const RW=S.rw;
+function tdraw(){const av=RW.filter(r=>r[0]<=s).pop(),nx=RW.find(r=>r[0]>s);card(tc,s,nx?nx[0]:s||1,'');
+ const togo=nx?(nx[0]-s)+' '+S.stars+' '+S.togo+' '+nx[1]:'';tc.classList.toggle('ok',!!av);
+ tc.querySelector('.lab').textContent=av?(S.ready_t+' '+av[1]+(nx?' · '+togo:'')):togo;$('#tuse').disabled=!av}
+$('#tadd').onclick=()=>{const a=Math.floor(parseFloat($('#tamt').value)||0);if(a<=0)return;const q=$('#tq').checked;const add=q?a*2:a;s+=add;
+ th.insertAdjacentHTML('afterbegin',`<li><span>${a} JOD${q?' × 2':''}</span><b>+${add}</b></li>`);tdraw()};
+$('#tuse').onclick=()=>{const g=RW.filter(r=>r[0]<=s).pop();if(!g)return;s-=g[0];th.insertAdjacentHTML('afterbegin',`<li><span>${g[1]}</span><b>−${g[0]}</b></li>`);tdraw()};
+$('#treset').onclick=()=>{s=0;th.innerHTML='';tdraw()};tdraw();
 })();
 </script>
-</body>
-</html>
+</main>
+<footer class="foot t-ink" data-name="OOS"><div class="wrap row">
+  <a class="brand" href="/"><img src="/logo-white.png" alt="OOS" width="74" height="20"><span dir="ltr" lang="en">OOS · Order of Systems · engineering change.</span></a>
+  <nav><a href="/library/">Library</a><a href="/tools/">Tools</a><a href="/start/">Links</a><span class="socials-f" data-socials></span></nav>
+  <span class="mut">© <span data-year>2026</span> OOS · Amman, Jordan</span>
+</div><div class="wrap"><p class="mut" style="font-size:13px;margin-top:14px">No cookies. We only count visits, never who you are.</p></div></footer>
+<script type="application/json" id="ui">{"sending": "Sending…", "sent": "Thank you. Your message is on its way. We reply within two working days.", "err_name": "Please add your name.", "err_email": "Please add a valid email.", "err_msg": "Please write a short message.", "err_send": "Sorry, that didn't send. Please email us at", "off_form": "Sending isn't switched on yet.", "join_ok": "You're in. Check your inbox for a welcome note.", "join_auto": "Welcome to the OOS community. Every week you will get one useful system for your business, in plain words, the same day it goes live on the website. Start here: the 2-minute systems check at https://oshakkman.github.io/tools/systems-check/ . engineering change. — OOS, Order of Systems", "res_ok": "Sent. Check your inbox.", "kit_ok": "Done. Your downloads are open below.", "kit_auto": "Thank you for getting the OOS Starter Kit. All ten templates (PDF and Excel, English and Arabic) are here: https://oshakkman.github.io/kit/ . Start with the one that hurts most this week. Every week we send one new system in plain words. Want help setting these up for your team? Just reply to this email. engineering change. — OOS, Order of Systems", "copied": "Copied", "linkc": "Link copied", "score_of": "out of 10", "lang": "en"}</script>
+<script src="/assets/site.js?v=6" defer></script>
+</body></html>

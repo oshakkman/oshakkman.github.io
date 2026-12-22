@@ -189,6 +189,22 @@ $$('[data-socials]').forEach(el => { el.innerHTML = SOC.map(([k, n]) => `<a href
 $$('[data-follow]').forEach(el => el.hidden = !SOC.length);
 $$('[data-wa]').forEach(el => { if (C.WHATSAPP_CHANNEL) { el.hidden = false; $('a', el).href = C.WHATSAPP_CHANNEL; $('a', el).addEventListener('click', () => track('whatsapp-click')) } });
 
+/* ---------- starter kit: one short form opens every download ---------- */
+let kitWant = '';
+function kitOpen(now) {
+  if (now) store.set('kit', 1);
+  if (!store.get('kit', 0)) return;
+  $$('[data-kit-locked]').forEach(el => el.hidden = true); $$('[data-kit-open]').forEach(el => el.hidden = false);
+  if (now && kitWant) { const a = document.createElement('a'); a.href = kitWant; a.download = ''; document.body.appendChild(a); a.click(); a.remove(); kitWant = '' }
+}
+kitOpen(false);
+document.addEventListener('click', ev => {
+  const a = ev.target.closest && ev.target.closest('[data-kit-dl]'); if (!a) return;
+  if (store.get('kit', 0)) { track('kit/' + a.getAttribute('href').split('/').pop()); return }
+  ev.preventDefault(); kitWant = a.getAttribute('href'); const g = document.getElementById('get');
+  if (g) { g.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => { const i = g.querySelector('input[name=name]'); i && i.focus({ preventScroll: true }) }, 500) }
+});
+
 /* ---------- forms (FormSubmit) ---------- */
 const okEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 async function send(payload) {
@@ -204,16 +220,17 @@ $$('form[data-form]').forEach(f => f.addEventListener('submit', async ev => {
   ev.preventDefault(); const st = $('.st', f), kind = f.dataset.form, btn = $('button[type=submit]', f), fd = new FormData(f);
   const v = k => (fd.get(k) || '').toString().trim(); const fail = m => { st.className = 'st err'; st.textContent = m };
   if (v('_honey')) return;
-  if (kind === 'talk' && !v('name')) return fail(UI.err_name);
+  if ((kind === 'talk' || kind === 'kit') && !v('name')) return fail(UI.err_name);
   if (!okEmail(v('email'))) return fail(UI.err_email);
   if (kind === 'talk' && v('message').length < 3) return fail(UI.err_msg);
   let payload;
   if (kind === 'talk') payload = { _subject: 'New message from the OOS website', name: v('name'), email: v('email'), company: v('company'), message: v('message'), came_from: src() };
+  else if (kind === 'kit') payload = { _subject: 'New Starter Kit lead: ' + v('name'), name: v('name'), email: v('email'), whatsapp: v('whatsapp'), business: v('business'), team_size: v('team'), biggest_time_sink: v('pain'), came_from: src(), _autoresponse: UI.kit_auto };
   else if (kind === 'join') payload = { _subject: 'New community sign-up', email: v('email'), signed_up_on: f.dataset.where, came_from: src(), _autoresponse: UI.join_auto };
   else payload = Object.assign({ _subject: 'Systems check result', email: v('email'), came_from: src(), _autoresponse: UI.join_auto + '\n\n' + (window.__oosResult || '') }, window.__oosResultData || {});
   st.className = 'st'; st.textContent = UI.sending; btn.disabled = true;
-  try { await send(payload); st.className = 'st ok'; st.textContent = kind === 'talk' ? UI.sent : kind === 'join' ? UI.join_ok : UI.res_ok; f.reset(); track('form/' + kind) }
-  catch (e) { fail(e.message === 'off' ? UI.off_form : UI.err_send + ' ' + (C.FORM_TO.includes('@') ? C.FORM_TO : 'the email on this page')) }
+  try { await send(payload); st.className = 'st ok'; st.textContent = kind === 'talk' ? UI.sent : kind === 'join' ? UI.join_ok : kind === 'kit' ? UI.kit_ok : UI.res_ok; f.reset(); track('form/' + kind); if (kind === 'kit') kitOpen(true) }
+  catch (e) { if (kind === 'kit') { kitOpen(true); return } fail(e.message === 'off' ? UI.off_form : UI.err_send + ' ' + (C.FORM_TO.includes('@') ? C.FORM_TO : 'the email on this page')) }
   finally { btn.disabled = false }
 }));
 

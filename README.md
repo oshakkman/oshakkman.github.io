@@ -56,10 +56,9 @@ GitHub Pages, Netlify (free plan), FormSubmit, GoatCounter: 0. A domain is the o
 
 engineering change.
 
-## Adding a file to the Library (PDF, Excel, tool)
-1. Put the file in the `files/` folder.
-2. Add one entry to `_src/resources.json` (type, date, link, English and Arabic title and line).
-3. Run `python3 _src/build.py`. It shows first in the home page carousel and in the Library's "Templates and files".
+## Free Starter Kit (/kit/)
+Ten templates (PDF and Excel, English and Arabic), each tied to a "Steal this" post. Visitors fill one short form (name, email, business type, team size); the details arrive by email through FormSubmit, then every download opens. Words live in `_src/kit.py`.
+Rebuild the files: `cd _src && python3 kit_build.py && node kit_pdf.js && python3 kit_build.py zip`, then `python3 _src/build.py`.
 
 ## SPACE demo
-`/space/` is a stand-alone page (English and Arabic toggle). The 2-page guide is `files/space-loyalty-system.pdf`.
+`/space/` and `/ar/space/` are built by `_src/space_page.py`: a 7-step walk-through of one customer, plus a try-it counter. The 2-page guide is `files/space-loyalty-system.pdf`.

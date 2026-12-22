@@ -82,7 +82,7 @@ def header(lang, active, path, dark=False):
     T = L[lang]; N = NM[lang]
     def a(label, p, cur, cls='lk'):
         return f'<a class="{cls}" href="{p}"{' aria-current="true"' if cur == active else ''}>{label}</a>'
-    links = a(T['off_k'], A(lang, 'what'), 'what') + a(T['nav_library'], href(lang, '/library/'), 'lib') + a(T['nav_tools'], href(lang, '/tools/'), 'tools') + a(N['port'], A(lang, 'port'), 'port')
+    links = a(T['off_k'], A(lang, 'what'), 'what') + a(T['nav_library'], href(lang, '/library/'), 'lib') + a(KT[lang]['nav'], href(lang, '/kit/'), 'kit') + a(N['port'], A(lang, 'port'), 'port')
     other = f'<a class="hw" href="{href(T['other'], path)}" lang="{T['other']}" data-lang="{T['other']}">{T['other_label']}</a>'
     return f'''<body data-tone="ink">
 <a class="skip" href="#main">{T['skip']}</a>
@@ -108,7 +108,7 @@ def footer(lang):
   <nav><a href="{href(lang, '/library/')}">{T['nav_library']}</a><a href="{href(lang, '/tools/')}">{T['nav_tools']}</a><a href="{href(lang, '/start/')}">Links</a><span class="socials-f" data-socials></span></nav>
   <span class="mut">© <span data-year>2026</span> OOS · {T['foot_amman']}</span>
 </div><div class="wrap"><p class="mut" style="font-size:13px;margin-top:14px">{T['privacy_note']}</p></div></footer>
-<script type="application/json" id="ui">{json.dumps(dict({k: T[k] for k in ('sending','sent','err_name','err_email','err_msg','err_send','off_form','join_ok','join_auto','res_ok','copied','linkc','score_of')}, lang=lang), ensure_ascii=False)}</script>
+<script type="application/json" id="ui">{json.dumps(dict({k: T[k] for k in ('sending','sent','err_name','err_email','err_msg','err_send','off_form','join_ok','join_auto','res_ok','kit_ok','kit_auto','copied','linkc','score_of')}, lang=lang), ensure_ascii=False)}</script>
 <script src="/assets/site.js?v={V}" defer></script>
 </body></html>
 '''
@@ -268,6 +268,9 @@ def portfolio(lang):
 
 
 # ---------------- library feed (home carousel) ----------------
+from kit import KIT
+from space_page import space_page
+KIT_BY_POST = {it['post']: (n, it) for n, it in enumerate(KIT, 1)}
 RES = json.load(open(os.path.join(os.path.dirname(__file__), 'resources.json'), encoding='utf-8'))['items']
 def latest_feed():
     notes = [{'i': i, 'starter': p['slug'] in STARTER, 'series': SERIES[p['series']]['en'], 'series_ar': SERIES[p['series']]['ar'],
@@ -283,10 +286,82 @@ def files_cards(lang):
     for r in sorted(RES, key=lambda x: x['date'], reverse=True):
         u = r['url'] if isinstance(r['url'], str) else r['url'][lang]
         dl = u.endswith(('.pdf', '.xlsx'))
+        kitc = r['type'] in ('pdf', 'excel')
         ext = ' target="_blank" rel="noopener"' if u.startswith('http') else ''
         out += (f'<a class="card" href="{u}"{" download" if dl else ""}{ext}><div class="meta"><span class="tag">{FL[lang][r["type"]]}</span></div>'
-                f'<h3>{dot(r[lang]["t"])}</h3><p class="mut" style="font-size:15px">{e(r[lang]["d"])}</p><span class="go arrow">{FL[lang]["get"] if dl else FL[lang]["open"]} </span></a>')
+                f'<h3>{dot(r[lang]["t"])}</h3><p class="mut" style="font-size:15px">{e(r[lang]["d"])}</p><span class="go arrow">{FL[lang]["get"] if (dl or kitc) else FL[lang]["open"]} </span></a>')
     return out
+
+# ---------------- starter kit ----------------
+KT = {'en': {'nav': 'Free kit', 'k': 'Free · PDF and Excel · English and Arabic', 'h': 'The OOS Starter Kit',
+             'p': 'Ten templates to run your business on systems, not on memory. Each one goes with a post in our weekly series, and takes under 30 minutes to use.',
+             'fh': 'Get all ten, free', 'fp': 'Tell us a little about your business. We send one useful system a week. No spam, and you can leave any time.',
+             'name': 'Your name', 'email': 'Email', 'wa': 'WhatsApp (optional)', 'biz': 'Type of business', 'team': 'Team size', 'pain': 'What takes most of your time right now? (optional)',
+             'bizo': ['Shop or retail', 'Café or restaurant', 'Clinic or health', 'Services or agency', 'Trading or distribution', 'Non-profit', 'Other'],
+             'teamo': ['Just me', '2 to 5', '6 to 20', '21 to 50', 'More than 50'], 'btn': 'Get the kit', 'pick': 'Choose',
+             'on_h': 'You’re in', 'on_p': 'Download anything below. We also sent the links to your email.', 'zip': 'Download all ten (zip)',
+             'in': 'What’s inside', 'post': 'Goes with the post', 'get': 'Download', 'alt': 'عربي', 'lock': 'Fill the short form above to download.',
+             'hh': 'Want these running in your team', 'hp': 'We set up the systems behind these templates in four weeks, train your team, and hand them over.', 'hb': 'Book a free 20-minute call',
+             'box': 'Free template', 'boxb': 'Get it free', 'priv': 'We only use your details to send you the kit and our weekly system.'},
+      'ar': {'nav': 'العدّة ببلاش', 'k': 'ببلاش · PDF و Excel · عربي وإنجليزي', 'h': 'عدّة البداية من OOS',
+             'p': 'عشر نماذج عشان شغلكم يمشي على أنظمة، مش على الذاكرة. كل وحدة إلها بوست بسلسلتنا الأسبوعية، وبتاخذ أقل من 30 دقيقة.',
+             'fh': 'خذوا العشرة ببلاش', 'fp': 'احكولنا شوي عن شغلكم. منبعث نظام واحد مفيد كل أسبوع. بدون إزعاج، وبتقدروا تطلعوا أي وقت.',
+             'name': 'الاسم', 'email': 'الإيميل', 'wa': 'واتساب (اختياري)', 'biz': 'نوع الشغل', 'team': 'حجم الفريق', 'pain': 'شو أكثر إشي بياخذ من وقتكم هالفترة؟ (اختياري)',
+             'bizo': ['محل أو تجزئة', 'كافيه أو مطعم', 'عيادة أو صحة', 'خدمات أو وكالة', 'تجارة أو توزيع', 'منظمة غير ربحية', 'غير هيك'],
+             'teamo': ['أنا لحالي', '2 لـ 5', '6 لـ 20', '21 لـ 50', 'أكثر من 50'], 'btn': 'بدي العدّة', 'pick': 'اختاروا',
+             'on_h': 'صرتوا معنا', 'on_p': 'نزّلوا اللي بدكم إياه تحت. وبعثنالكم الروابط عالإيميل كمان.', 'zip': 'نزّلوا العشرة مع بعض (zip)',
+             'in': 'شو جوّا العدّة', 'post': 'إلها بوست', 'get': 'نزّلوا', 'alt': 'English', 'lock': 'عبّوا النموذج القصير فوق عشان تنزّلوا.',
+             'hh': 'بدكم هالأنظمة تشتغل عند فريقكم', 'hp': 'منجهّز الأنظمة اللي ورا هالنماذج بأربع أسابيع، مندرّب فريقكم، ومنسلّمكم إياها.', 'hb': 'احجزوا مكالمة 20 دقيقة ببلاش',
+             'box': 'نموذج ببلاش', 'boxb': 'خذوه ببلاش', 'priv': 'منستعمل معلوماتكم بس عشان نبعتلكم العدّة والنظام الأسبوعي.'}}
+
+
+def kit_box(p, lang):
+    if p['id'] not in KIT_BY_POST: return ''
+    n, it = KIT_BY_POST[p['id']]; K = KT[lang]
+    return (f'<div class="box gold"><p class="kick">{K["box"]} · {n:02d}</p><h3>{dot(it[lang]["t"])}</h3><p>{e(it[lang]["line"])}</p>'
+            f'<a class="btn sm arrow" href="{href(lang, "/kit/")}#{it["slug"]}">{K["boxb"]} </a></div>')
+
+
+def kit(lang):
+    T = L[lang]; K = KT[lang]; path = '/kit/'; other = 'ar' if lang == 'en' else 'en'
+    by_post = {p['id']: p for p in POSTS}
+    opts = lambda xs: f'<option value="">{K["pick"]}</option>' + ''.join(f'<option>{e(x)}</option>' for x in xs)
+    cards = ''
+    for n, it in enumerate(KIT, 1):
+        c = it[lang]; ext = it['type']; ps = by_post.get(it['post'])
+        tag = 'PDF' if ext == 'pdf' else 'Excel'
+        post = f'<p class="mut" style="font-size:13px">{K["post"]}: <a href="{href(lang, "/notes/" + ps["slug"] + "/")}">{e(title_of(ps, lang))}</a></p>' if ps else ''
+        cards += (f'<article class="kc" id="{it["slug"]}"><div class="kn"><b>{n:02d}</b><span class="tag">{tag}</span></div><h3>{dot(c["t"])}</h3><p class="mut">{e(c["line"])}</p>{post}'
+                  f'<div class="kb"><a class="btn sm gold arrow" data-kit-dl href="/files/kit/{it["slug"]}-{lang}.{ext}" download>{K["get"]} </a>'
+                  f'<a class="lk2" data-kit-dl href="/files/kit/{it["slug"]}-{other}.{ext}" download lang="{other}">{K["alt"]}</a></div></article>')
+    return head(lang, K['h'], K['p'], path) + header(lang, 'kit', path) + f'''
+<section class="sec lhero t-ink" data-name="{K['nav']}"><div class="wrap kithero">
+  <div><p class="kick">{K['k']}</p><h1 class="lt">{dot(K['h'])}</h1><p class="lede" style="max-width:620px">{e(K['p'])}</p></div>
+  <div class="kitform" id="get">
+    <div data-kit-locked>
+      <h2 style="font-size:clamp(24px,2.6vw,34px)">{dot(K['fh'])}</h2><p class="mut" style="margin:8px 0 16px">{e(K['fp'])}</p>
+      <form class="form" data-form="kit" novalidate>
+        <label>{K['name']}<input name="name" autocomplete="name" required></label>
+        <label>{K['email']}<input name="email" type="email" autocomplete="email" required placeholder="you@company.com" dir="ltr"></label>
+        <label>{K['wa']}<input name="whatsapp" type="tel" autocomplete="tel" dir="ltr" placeholder="+962"></label>
+        <div class="two"><label>{K['biz']}<select name="business">{opts(K['bizo'])}</select></label><label>{K['team']}<select name="team">{opts(K['teamo'])}</select></label></div>
+        <label>{K['pain']}<input name="pain"></label>
+        <label class="hp" aria-hidden="true">Website<input name="_honey" tabindex="-1" autocomplete="off"></label>
+        <button class="btn gold arrow" type="submit">{K['btn']} </button><p class="st" role="status"></p>
+        <p class="mut" style="font-size:12px">{e(K['priv'])}</p>
+      </form>
+    </div>
+    <div data-kit-open hidden><h2 style="font-size:clamp(24px,2.6vw,34px)">{dot(K['on_h'])}</h2><p class="mut" style="margin:8px 0 16px">{e(K['on_p'])}</p>
+      <a class="btn gold arrow" href="/files/kit/oos-starter-kit-{lang}.zip" download data-kit-dl>{K['zip']} </a></div>
+  </div>
+</div></section>
+<section class="sec t-soft" data-name="{K['in']}"><div class="wrap">
+  <div class="hd"><h2>{dot(K['in'])}</h2><p class="mut" data-kit-locked>{e(K['lock'])}</p></div>
+  <div class="kgrid">{cards}</div>
+</div></section>
+<section class="sec t-ink" data-name="{K['hh']}"><div class="wrap"><div class="hd"><h2>{dot(K['hh'])}</h2><p>{e(K['hp'])}</p></div>
+  <div class="btns" style="margin-top:22px"><a class="btn gold arrow" href="{A(lang, 'talk')}">{K['hb']} </a></div></div></section>
+''' + footer(lang)
 
 # ---------------- library ----------------
 def library(lang):
@@ -397,6 +472,7 @@ def note(p, lang):
     <p class="noprint"><a href="{href(lang, '/library/')}" class="arrow" style="font-weight:500">{T['back_lib']} </a></p>
   </div>
   <aside class="side noprint">
+    {kit_box(p, lang)}
     {tool_box}
     <div class="box"><h3>{T['side_join_h']}<i class="d">.</i></h3><p class="mut">{e(T['side_join_p'])}</p>{join_form(lang, 'note:' + slug)}</div>
     <div class="box gold"><h3>{T['side_talk_h']}</h3><p>{e(T['side_talk_p'])}</p><a class="btn sm" href="{A(lang,'talk')}">{T['side_talk_b']}</a></div>
@@ -504,6 +580,8 @@ def main():
         write(pre + '/tools/systems-check/', check(lang))
         write(pre + '/tools/risk-list/', risk(lang))
         write(pre + '/start/', start(lang))
+        write(pre + '/kit/', kit(lang))
+        write(pre + '/space/', space_page(lang, head, header, footer, href, A, dot))
         for p in POSTS:
             write(pre + f"/notes/{p['slug']}/", note(p, lang))
     for i, p in enumerate(POSTS):
@@ -515,7 +593,7 @@ def main():
     urls = []
     for lang in ('en', 'ar'):
         pre = L[lang]['pre']
-        urls += [pre + '/', pre + '/library/', pre + '/portfolio/', pre + '/tools/', pre + '/tools/systems-check/', pre + '/tools/risk-list/'] + [pre + f"/notes/{p['slug']}/" for p in POSTS]
+        urls += [pre + '/', pre + '/library/', pre + '/portfolio/', pre + '/tools/', pre + '/tools/systems-check/', pre + '/tools/risk-list/', pre + '/kit/', pre + '/space/'] + [pre + f"/notes/{p['slug']}/" for p in POSTS]
     write('/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls) + '</urlset>\n')
     write('/robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
     print('built', 2 * (6 + len(POSTS)) + 2 * len(POSTS) + 1, 'pages')

@@ -500,3 +500,20 @@ html,main{overflow-x:clip}
 #week .wrap{display:block;min-width:0}
 .htrack{width:100%;max-width:100%;min-width:0}
 .wt2 .tag{justify-self:start}
+
+/* starter kit */
+.kithero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:start}
+.kitform{background:var(--bg2,#1b1c1f);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:clamp(20px,3vw,32px)}
+.kitform .form{display:grid;gap:12px}.kitform .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kitform select{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit}
+.kitform select option{color:#111214}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-top:8px}
+.kc{display:grid;gap:10px;align-content:start;background:var(--card,#fff);border:1px solid var(--line);border-radius:20px;padding:22px;scroll-margin-top:110px}
+.kc:target{outline:3px solid #E2A811;outline-offset:3px}
+.kc .kn{display:flex;justify-content:space-between;align-items:center}.kc .kn b{font:700 28px/1 Unbounded,sans-serif;color:#1A7AA3}
+.kc h3{font-size:20px;line-height:1.2}.kc .kb{display:flex;gap:14px;align-items:center;margin-top:6px}
+.kc .lk2{font-size:14px;color:inherit;text-decoration:underline}
+.box.gold{background:#E2A811;color:#111214;border-color:#E2A811}.box.gold .btn{background:#111214;color:#fff}
+@media(max-width:900px){.kithero{grid-template-columns:1fr}}
+@media(max-width:480px){.kitform .two{grid-template-columns:1fr}}
+.kithero h1.lt{font-size:clamp(44px,5.4vw,84px)}

@@ -1,20 +1,227 @@
 {
-  "_how": "Add a file or link here and it appears first in the Library carousel on the home page and in the Library's Files section. Put the file in /files/. type: pdf, excel, tool or guide. date: YYYY-MM-DD (newest shows first). Then run: python3 _src/build.py",
-  "items": [
-    {"type": "pdf", "date": "2026-12-22", "url": "/files/space-loyalty-system.pdf",
-     "en": {"t": "SPACE — Your Loyalty System", "d": "Two pages: how a counter-run loyalty system works, and what it takes to set up."},
-     "ar": {"t": "SPACE — نظام الولاء", "d": "صفحتين: كيف بيشتغل نظام ولاء من الكاونتر، وشو بدّه ليتجهّز."}},
-    {"type": "excel", "date": "2026-12-22", "url": "/files/risk-register-template.xlsx",
-     "en": {"t": "Risk register template", "d": "Score each risk 1 to 5. Colours tell you what needs a plan this week."},
-     "ar": {"t": "نموذج سجل المخاطر", "d": "قيّموا كل خطر من 1 لـ 5. الألوان بتقلكم شو بدّه خطة هالأسبوع."}},
-    {"type": "guide", "date": "2026-12-18", "url": {"en": "https://oshakkman.github.io/Rafiq-by-OOS/guide/pdf/rafiq-tour-en.pdf", "ar": "https://oshakkman.github.io/Rafiq-by-OOS/guide/pdf/rafiq-tour-ar.pdf"},
-     "en": {"t": "RAFIQ: a guided tour", "d": "Your money coach, screen by screen."},
-     "ar": {"t": "RAFIQ: جولة مع الشرح", "d": "مدرّب المصاري، شاشة شاشة."}},
-    {"type": "tool", "date": "2026-12-15", "url": {"en": "/tools/systems-check/", "ar": "/ar/tools/systems-check/"},
-     "en": {"t": "Systems check", "d": "Ten questions. See where your business leaks time."},
-     "ar": {"t": "فحص الأنظمة", "d": "عشر أسئلة. شوفوا وين شغلكم بيضيّع وقت."}},
-    {"type": "tool", "date": "2026-12-15", "url": {"en": "/tools/risk-list/", "ar": "/ar/tools/risk-list/"},
-     "en": {"t": "15-minute risk list", "d": "List, score and assign your top risks in one sitting."},
-     "ar": {"t": "قائمة المخاطر بربع ساعة", "d": "اكتبوا، قيّموا ووزّعوا أهم المخاطر بجلسة وحدة."}}
-  ]
+ "_how": "Library files. Kit items are generated from _src/kit.py (python3 scratch: see README). Tools: add by hand.",
+ "items": [
+  {
+   "type": "pdf",
+   "date": "2026-12-22",
+   "slug": "sop-template",
+   "post": "p05",
+   "n": 1,
+   "url": {
+    "en": "/kit/#sop-template",
+    "ar": "/ar/kit/#sop-template"
+   },
+   "en": {
+    "t": "One-page SOP template",
+    "d": "Write down one task so anyone can do it. Twenty minutes, one page."
+   },
+   "ar": {
+    "t": "نموذج إجراء عمل بصفحة وحدة",
+    "d": "اكتبوا مهمة وحدة بطريقة أي حدا يقدر يعملها. عشرين دقيقة، صفحة وحدة."
+   }
+  },
+  {
+   "type": "excel",
+   "date": "2026-12-22",
+   "slug": "decision-map",
+   "post": "p08",
+   "n": 2,
+   "url": {
+    "en": "/kit/#decision-map",
+    "ar": "/ar/kit/#decision-map"
+   },
+   "en": {
+    "t": "Who decides what: decision map",
+    "d": "Give every common decision one decider. Stop being the bottleneck."
+   },
+   "ar": {
+    "t": "مين بيقرّر شو: خريطة القرارات",
+    "d": "أعطوا كل قرار متكرر شخص واحد بيقرّره. وبطّلوا تكونوا عنق الزجاجة."
+   }
+  },
+  {
+   "type": "excel",
+   "date": "2026-12-22",
+   "slug": "risk-register",
+   "post": "p10",
+   "n": 3,
+   "url": {
+    "en": "/kit/#risk-register",
+    "ar": "/ar/kit/#risk-register"
+   },
+   "en": {
+    "t": "Risk register",
+    "d": "Score each risk 1 to 3. The colours show what needs a plan this week."
+   },
+   "ar": {
+    "t": "سجل المخاطر",
+    "d": "قيّموا كل خطر من 1 لـ 3. الألوان بتقلكم شو بدّه خطة هالأسبوع."
+   }
+  },
+  {
+   "type": "pdf",
+   "date": "2026-12-22",
+   "slug": "handover-checklist",
+   "post": "p13",
+   "n": 4,
+   "url": {
+    "en": "/kit/#handover-checklist",
+    "ar": "/ar/kit/#handover-checklist"
+   },
+   "en": {
+    "t": "Handover checklist",
+    "d": "Fill it before anyone takes leave, so the holiday is actually a holiday."
+   },
+   "ar": {
+    "t": "قائمة التسليم قبل الإجازة",
+    "d": "عبّوها قبل ما حدا ياخذ إجازة، عشان الإجازة تكون إجازة فعلاً."
+   }
+  },
+  {
+   "type": "pdf",
+   "date": "2026-12-22",
+   "slug": "approval-rules",
+   "post": "p14",
+   "n": 5,
+   "url": {
+    "en": "/kit/#approval-rules",
+    "ar": "/ar/kit/#approval-rules"
+   },
+   "en": {
+    "t": "Approval rules, on one page",
+    "d": "Set a limit, one place to ask, and a default. No more chasing."
+   },
+   "ar": {
+    "t": "قواعد الموافقات بصفحة وحدة",
+    "d": "حد للمبلغ، مكان واحد للطلب، وقاعدة افتراضية. خلص ملاحقة."
+   }
+  },
+  {
+   "type": "excel",
+   "date": "2026-12-22",
+   "slug": "monthly-report",
+   "post": "p19",
+   "n": 6,
+   "url": {
+    "en": "/kit/#monthly-report",
+    "ar": "/ar/kit/#monthly-report"
+   },
+   "en": {
+    "t": "Monthly report: five numbers",
+    "d": "Ten minutes on the first Sunday of the month. The sheet flags anything that moved more than 10%."
+   },
+   "ar": {
+    "t": "التقرير الشهري: خمس أرقام",
+    "d": "عشر دقايق أول أحد من كل شهر. الشيت بيعلّم أي رقم تغيّر أكثر من 10%."
+   }
+  },
+  {
+   "type": "pdf",
+   "date": "2026-12-22",
+   "slug": "meeting-decisions",
+   "post": "p20",
+   "n": 7,
+   "url": {
+    "en": "/kit/#meeting-decisions",
+    "ar": "/ar/kit/#meeting-decisions"
+   },
+   "en": {
+    "t": "Meeting sheet that ends with decisions",
+    "d": "Agenda as questions, an owner and date for everything, three lines after."
+   },
+   "ar": {
+    "t": "ورقة اجتماع بتخلص بقرارات",
+    "d": "جدول أعمال على شكل أسئلة، مسؤول وتاريخ لكل إشي، وثلاث سطور بعدها."
+   }
+  },
+  {
+   "type": "pdf",
+   "date": "2026-12-22",
+   "slug": "onboarding-5-days",
+   "post": "p22",
+   "n": 8,
+   "url": {
+    "en": "/kit/#onboarding-5-days",
+    "ar": "/ar/kit/#onboarding-5-days"
+   },
+   "en": {
+    "t": "Five-day onboarding plan",
+    "d": "A new hire productive in five days, without you in every step."
+   },
+   "ar": {
+    "t": "خطة استلام موظف جديد بخمس أيام",
+    "d": "الموظف الجديد بيصير منتج بخمس أيام، بدون ما تكونوا بكل خطوة."
+   }
+  },
+  {
+   "type": "excel",
+   "date": "2026-12-22",
+   "slug": "money-leaks",
+   "post": "p23",
+   "n": 9,
+   "url": {
+    "en": "/kit/#money-leaks",
+    "ar": "/ar/kit/#money-leaks"
+   },
+   "en": {
+    "t": "Money leaks check",
+    "d": "Find the five quiet leaks. Put a JOD number on each and see the yearly cost."
+   },
+   "ar": {
+    "t": "فحص تسريب المصاري",
+    "d": "لاقوا الخمس تسريبات الهادية. حطّوا رقم بالدينار لكل وحدة وشوفوا الكلفة بالسنة."
+   }
+  },
+  {
+   "type": "pdf",
+   "date": "2026-12-22",
+   "slug": "workflow-map",
+   "post": "p25",
+   "n": 10,
+   "url": {
+    "en": "/kit/#workflow-map",
+    "ar": "/ar/kit/#workflow-map"
+   },
+   "en": {
+    "t": "Workflow map on one page",
+    "d": "Draw one workflow, circle the waits, fix the longest one first."
+   },
+   "ar": {
+    "t": "خريطة مسار شغل بصفحة وحدة",
+    "d": "ارسموا مسار شغل واحد، دوّروا على أماكن الانتظار، وصلّحوا الأطول أول."
+   }
+  },
+  {
+   "type": "tool",
+   "date": "2026-12-15",
+   "url": {
+    "en": "/tools/systems-check/",
+    "ar": "/ar/tools/systems-check/"
+   },
+   "en": {
+    "t": "Systems check",
+    "d": "Ten questions. See where your business leaks time."
+   },
+   "ar": {
+    "t": "فحص الأنظمة",
+    "d": "عشر أسئلة. شوفوا وين شغلكم بيضيّع وقت."
+   }
+  },
+  {
+   "type": "tool",
+   "date": "2026-12-15",
+   "url": {
+    "en": "/tools/risk-list/",
+    "ar": "/ar/tools/risk-list/"
+   },
+   "en": {
+    "t": "15-minute risk list",
+    "d": "List, score and assign your top risks in one sitting."
+   },
+   "ar": {
+    "t": "قائمة المخاطر بربع ساعة",
+    "d": "اكتبوا، قيّموا ووزّعوا أهم المخاطر بجلسة وحدة."
+   }
+  }
+ ]
 }
