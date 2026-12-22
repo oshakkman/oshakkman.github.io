@@ -11,7 +11,8 @@ from strings import L, OFFERS, Q_AREA, AREA_NOTES, AREA_OFFER, STARTER, NOTE_TOO
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://oshakkman.github.io'
-V = '8'  # bump to make browsers fetch new css/js
+V = '9'
+RESOURCES = False  # Library, notes, kit, tools and research are hidden for now: their pages redirect home  # bump to make browsers fetch new css/js
 D = json.load(open(os.path.join(ROOT, '_src/posts.json'), encoding='utf-8'))
 POSTS, SERIES = D['posts'], D['series']
 SLUG_I = {p['slug']: i for i, p in enumerate(POSTS)}
@@ -76,6 +77,7 @@ def head(lang, title, desc, path, extra=''):
 <link rel="stylesheet" href="/assets/site.css?v={V}"><link rel="stylesheet" href="/assets/corporate.css?v={V}">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/config.js?v={V}"></script>
+<script src="/assets/view.js?v={V}" defer></script>
 {extra}</head>
 '''
 
@@ -83,7 +85,7 @@ def header(lang, active, path, dark=False):
     T = L[lang]; N = NM[lang]
     def a(label, p, cur, cls='lk'):
         return f'<a class="{cls}" href="{p}"{' aria-current="true"' if cur == active else ''}>{label}</a>'
-    links = a(T['off_k'], A(lang, 'what'), 'what') + a(T['nav_library'], href(lang, '/library/'), 'lib') + a(KT[lang]['nav'], href(lang, '/kit/'), 'kit') + a(N['port'], A(lang, 'port'), 'port')
+    links = a(T['off_k'], A(lang, 'what'), 'what') + ((a(T['nav_library'], href(lang, '/library/'), 'lib') + a(KT[lang]['nav'], href(lang, '/kit/'), 'kit')) if RESOURCES else '') + a(N['port'], A(lang, 'port'), 'port')
     other = f'<a class="hw" href="{href(T['other'], path)}" lang="{T['other']}" data-lang="{T['other']}">{T['other_label']}</a>'
     return f'''<body data-tone="ink">
 <a class="skip" href="#main">{T['skip']}</a>
@@ -106,7 +108,7 @@ def footer(lang):
     return f'''</main>
 <footer class="foot t-ink" data-name="OOS"><div class="wrap row">
   <a class="brand" href="{href(lang, '/')}"><img src="/logo-white.png" alt="OOS" width="74" height="20"><span dir="ltr" lang="en">OOS · Order of Systems · engineering change.</span></a>
-  <nav><a href="{href(lang, '/library/')}">{T['nav_library']}</a><a href="{href(lang, '/tools/')}">{T['nav_tools']}</a><a href="{href(lang, '/start/')}">Links</a><span class="socials-f" data-socials></span></nav>
+  <nav><a href="{A(lang, 'port')}">{NM[lang]['port']}</a><a href="{A(lang, 'talk')}">{T['nav_talk']}</a><span class="socials-f" data-socials></span></nav>
   <span class="mut">© <span data-year>2026</span> OOS · {T['foot_amman']}</span>
 </div><div class="wrap"><p class="mut" style="font-size:13px;margin-top:14px">{T['privacy_note']}</p></div></footer>
 <script type="application/json" id="ui">{json.dumps(dict({k: T[k] for k in ('sending','sent','err_name','err_email','err_msg','err_send','off_form','join_ok','join_auto','res_ok','kit_ok','kit_auto','copied','linkc','score_of')}, lang=lang), ensure_ascii=False)}</script>
@@ -159,7 +161,7 @@ def home(lang):
     prin = ''.join(f'<li><span class="n">0{k+1}</span><b>{e(x)}</b></li>' for k, x in enumerate(T['pr']))
     offers = ''.join(f'<button class="otab" type="button" role="tab" id="ot{k}" aria-controls="opan" aria-selected="{"true" if k == 0 else "false"}" tabindex="{0 if k == 0 else -1}" data-k="{k}"><span class="n">0{k+1}</span><span>{e(o[0])}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' for k, o in enumerate(OFFERS[lang]))
     off_rel = {0: 'risk-list-15-min', 1: 'decision-map', 2: 'why-new-tools-fail', 3: 'map-a-workflow'}
-    odata = [{'h': o[0], 'lead': o[1], 'items': o[2], 'rel': title_of(POSTS[SLUG_I[off_rel[k]]], lang), 'url': href(lang, f"/notes/{off_rel[k]}/")} for k, o in enumerate(OFFERS[lang])]
+    odata = [{'h': o[0], 'lead': o[1], 'items': o[2], 'rel': '' if not RESOURCES else title_of(POSTS[SLUG_I[off_rel[k]]], lang), 'url': href(lang, f"/notes/{off_rel[k]}/")} for k, o in enumerate(OFFERS[lang])]
     W = WHO[lang]; how = ''.join(f'<li><span class="n">0{k+1}</span><b>{e(h)}<i class="d">.</i></b><p class="mut">{e(t)}</p></li>' for k, (h, t) in enumerate(PF[lang]['how']))
     tiles = work_cards(lang)
     return head(lang, 'OOS — Order of Systems', T['site_desc'], path) + header(lang, 'home', path, dark=True) + f'''
@@ -168,7 +170,7 @@ def home(lang):
   <h1 style="margin-top:22px" lang="en" dir="ltr">Order of Systems<i class="d">.</i></h1>
   <div class="def"><span class="ph ltr">{e(L['en']['phon'])}</span><span class="ar" lang="ar">ترتيب الأنظمة</span><p>{e(T['def'])}</p></div>
   <p class="slg"><b class="ltr" lang="en">engineering change<i class="d">.</i></b><span>{e(T['slg2'])}</span></p>
-  <div class="btns"><a class="btn gold arrow" href="{href(lang, '/tools/systems-check/')}">{T['hero_cta1']} </a><a class="btn line" href="{href(lang, '/library/')}">{T['hero_cta2']}</a></div>
+  <div class="btns"><a class="btn gold arrow" href="{A(lang, 'talk')}">{T['nav_talk']} </a><a class="btn line" href="{A(lang, 'port')}">{NM[lang]['port']}</a></div>
 </div></section>
 
 <section class="sec t-soft" id="who" data-name="{W['k']}"><div class="wrap">
@@ -182,20 +184,9 @@ def home(lang):
   <script type="application/json" id="odata">{json.dumps({'o': odata, 'typ': T['typ'], 'look': T['look'], 'sf': T['start_free']}, ensure_ascii=False)}</script>
 </div></section>
 
-<section class="sec t-soft" id="week" data-name="{NM[lang]['lib']}"><div class="wrap">
-  <div class="row hd" style="max-width:none"><div style="display:grid;gap:14px;max-width:720px"><p class="kick">{NM[lang]['lib']}</p><h2>{dot(W['lh'])}</h2><p>{e(W['lp'])}</p></div>
-  <a class="btn line arrow" href="{href(lang, '/library/')}">{T['all_notes']} </a></div>
-  <div class="htrack" data-latest="8" style="margin-top:22px">{files_cards(lang)}{cards}</div>
-</div></section>
-
 <section class="sec t-white" id="portfolio" data-name="{NM[lang]['port']}"><div class="wrap">
   <div class="hd"><p class="kick">{NM[lang]['port']}</p><h2>{dot(W['wh'])}</h2></div>
   {tiles}
-</div></section>
-
-<section class="sec t-ocean" id="join"><div class="wrap join">
-  <div class="hd" style="margin:0"><p class="kick">{T['join_k']}</p><h2>{dot(T['join_h'])}</h2><p>{e(T['join_p'])}</p></div>
-  {join_form(lang, 'home')}
 </div></section>
 
 <section class="sec t-gold" id="talk"><div class="wrap talk">
@@ -588,7 +579,7 @@ def notfound():
     return head('en', 'Page not found', T['nf_p'], '/404.html') + header('en', '', '/') + f'''
 <section class="sec t-ink" data-name="404"><div class="wrap" style="display:grid;gap:18px;justify-items:start">
   <p class="kick">404</p><h1 style="font-size:clamp(34px,6vw,70px)">{dot(T['nf_h'])}</h1><p class="mut">{T['nf_p']}</p>
-  <div class="btns"><a class="btn" href="/library/">{T['nav_library']}</a><a class="btn line" href="/">{T['home']}</a></div>
+  <div class="btns"><a class="btn" href="/">{T['home']}</a><a class="btn line" href="/#work">Work</a></div>
   <p lang="ar" dir="rtl" class="mut">{L['ar']['nf_p']} <a href="/ar/">{L['ar']['home']}</a></p>
 </div></section>
 ''' + footer('en')
@@ -632,12 +623,23 @@ def main():
         write(f'/r/{f["n"]:02d}/', redirect(f'/research/#r{f["n"]:02d}', 'r%02d' % f['n']))
         write(f'/ra/{f["n"]:02d}/', redirect(f'/ar/research/#r{f["n"]:02d}', 'r%02d' % f['n']))
     write('/library/latest.json', latest_feed())
+    if not RESOURCES:
+        home_of = lambda pre: (pre + '/') if pre else '/'
+        go = lambda to: f'<!doctype html><meta charset="utf-8"><title>OOS</title><meta name="robots" content="noindex"><link rel="canonical" href="{to}"><script>location.replace("{to}")</script><meta http-equiv="refresh" content="0;url={to}"><a href="{to}">{to}</a>'
+        for lang in ('en', 'ar'):
+            pre = L[lang]['pre']
+            for pth in ['/library/', '/kit/', '/tools/', '/tools/systems-check/', '/tools/risk-list/', '/research/', '/start/'] + [f"/notes/{p['slug']}/" for p in POSTS]:
+                write(pre + pth, go(home_of(pre)))
+        for d, pre in (('t', ''), ('ta', '/ar'), ('n', ''), ('a', '/ar'), ('r', ''), ('ra', '/ar')):
+            base = os.path.join(ROOT, d)
+            if os.path.isdir(base):
+                for sub in os.listdir(base): write(f'/{d}/{sub}/', go(home_of(pre)))
     write('/404.html', notfound())
     # sitemap
     urls = []
     for lang in ('en', 'ar'):
         pre = L[lang]['pre']
-        urls += [pre + '/', pre + '/library/', pre + '/tools/', pre + '/tools/systems-check/', pre + '/tools/risk-list/', pre + '/kit/', pre + '/space/', pre + '/research/'] + [pre + f"/notes/{p['slug']}/" for p in POSTS]
+        urls += [pre + '/', pre + '/space/'] + ([pre + '/library/', pre + '/tools/', pre + '/kit/', pre + '/research/'] + [pre + f"/notes/{p['slug']}/" for p in POSTS] if RESOURCES else [])
     write('/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls) + '</urlset>\n')
     write('/robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
     print('built', 2 * (6 + len(POSTS)) + 2 * len(POSTS) + 1, 'pages')

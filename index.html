@@ -93,13 +93,11 @@ body[data-tone=ink] .lb,body[data-dark]:not([data-tone=gold]) .lb{display:none!i
     <a class="brand" href="#hero" aria-label="OOS, Order of Systems, back to top"><img class="lb" src="logo-black.png" alt="OOS" width="96" height="26"><img class="lw" src="logo-white.png" alt="" width="96" height="26"><span>Order of Systems</span></a>
     <nav class="mid" aria-label="Sections">
             <a class="lk" href="#what">What we do</a>
-      <a class="lk" href="/library/">Library</a>
-      <a class="lk" href="/kit/">Free kit</a>
       <a class="lk" href="#work">Work</a>
     </nav>
     <div class="rt"><a class="btn gp" href="#start">Let's talk</a><button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mm" aria-label="Open menu"><i></i><i></i></button></div>
   </div>
-  <nav class="mm" id="mm" aria-label="Menu" hidden><a href="#what">What we do</a><a href="/library/">Library</a><a href="/kit/">Free kit</a><a href="#work">Work</a><a class="btn gp" href="#start">Let's talk</a></nav>
+  <nav class="mm" id="mm" aria-label="Menu" hidden><a href="#what">What we do</a><a href="#work">Work</a><a class="btn gp" href="#start">Let's talk</a></nav>
   <div class="prog" id="prog"></div>
 </header>
 
@@ -371,14 +369,7 @@ a.wt:hover .go2::after{transform:translate(2px,-2px)}
 </section>
 
 
-<section class="band lib" id="library" data-tone="soft" data-f="3" data-name="Library" aria-labelledby="libT">
-  <div class="top2 rv"><div><p class="kk">Library</p><h2 id="libT">Free systems, every week<i class="d">.</i></h2>
-    <p class="mut">The latest notes, templates, PDFs and tools. Read them in three minutes, use them the same day.</p></div>
-    <div class="nav2"><button type="button" id="lPrev" aria-label="Previous"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="lNext" aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
-  <div class="track" id="track" tabindex="0" aria-label="Latest from the Library"></div>
-  <div class="dots2" id="ldots" aria-hidden="true"></div>
-  <div class="more"><a class="btn" href="/kit/" style="margin-inline-end:12px">Get the free Starter Kit</a><a class="ghost2 dk" href="/library/">Open the Library <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-</section>
+
 
 <section class="band work" id="work" data-tone="white" data-f="2" data-name="Work" aria-labelledby="workT">
   <div class="rv"><p class="kk">Work</p><h2 id="workT">Real work, running today<i class="d">.</i></h2></div>
@@ -434,7 +425,7 @@ form{display:grid;gap:20px}
 .foot b{font-family:Unbounded,sans-serif;letter-spacing:.04em;font-size:14px}
 @media(max-width:900px){.foot{padding-bottom:72px}}
 </style>
-<footer class="foot"><div><b>OOS</b> <span class="mut">· Order of Systems · engineering change.</span> <a href="#work" class="mut">· Work</a> <a href="/library/" class="mut">· Library</a></div><span class="mut">© <span id="yr">2026</span> OOS · Amman, Jordan</span></footer>
+<footer class="foot"><div><b>OOS</b> <span class="mut">· Order of Systems · engineering change.</span> <a href="#work" class="mut">· Work</a> <a href="#start" class="mut">· Let’s talk</a></div><span class="mut">© <span id="yr">2026</span> OOS · Amman, Jordan</span></footer>
 
 <style>
 .ibx{position:fixed;inset:0;z-index:50;background:var(--soft);color:var(--ink);overflow:auto;--bg:var(--soft);--fg:var(--ink);--mut:#4f5357;--ln:17,18,20;--dot:var(--gold);--ac:var(--ocean)}
@@ -544,7 +535,7 @@ pickO(0);
  show(0,false)}
 
 /* ---------- library carousel: newest notes, files and tools ---------- */
-{const track=$('#track'),dots=$('#ldots'),C=window.OOS_CONFIG||{};
+if(document.getElementById('track')){const track=$('#track'),dots=$('#ldots'),C=window.OOS_CONFIG||{};
  const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
  const ST=(C.CAMPAIGN_START||'2027-01-03').split('-').map(Number),TODAY=ymd(new Date());
  const rel=i=>ymd(new Date(ST[0],ST[1]-1,ST[2]+Math.floor(i/3)*7+[0,2,4][i%3],12));
@@ -730,6 +721,7 @@ addEventListener('load',()=>{layout();onScroll()});D.fonts?.ready.then(()=>{layo
 }
 </script>
 
-<link rel="stylesheet" href="/assets/sections.css?v=2"><link rel="stylesheet" href="/assets/corporate.css?v=8"><script src="/assets/sections.js?v=1" defer></script>
+<link rel="stylesheet" href="/assets/sections.css?v=2"><link rel="stylesheet" href="/assets/corporate.css?v=9"><script src="/assets/sections.js?v=1" defer></script>
+<script src="/assets/view.js?v=9" defer></script>
 </body>
 </html>
