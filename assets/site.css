@@ -45,8 +45,8 @@ p{margin:0}
 .menu span{display:block;width:20px;height:1.6px;background:currentColor;margin:5px auto;transition:transform .3s var(--ease)}
 @media(max-width:860px){
   .menu{display:block}
-  .nav{position:fixed;inset:64px 0 auto 0;flex-direction:column;align-items:stretch;gap:2px;padding:12px max(5vw,20px) 22px;background:inherit;backdrop-filter:inherit;-webkit-backdrop-filter:inherit;border-bottom:1px solid rgba(127,127,127,.2);transform:translateY(-8px);opacity:0;pointer-events:none;transition:all .3s var(--ease)}
-  .top{background:rgba(255,255,255,.97)}.top.dark{background:rgba(17,18,20,.97)}
+  .nav{position:fixed;inset:64px 0 auto 0;flex-direction:column;align-items:stretch;gap:2px;padding:12px max(5vw,20px) 22px;background:#fff;color:var(--ink);border-bottom:1px solid rgba(127,127,127,.2);transform:translateY(-8px);opacity:0;pointer-events:none;transition:all .3s var(--ease)}
+  .top{background:rgba(255,255,255,.97)}.top.dark{background:rgba(17,18,20,.97)}.top.dark .nav{background:#111214;color:#fff}
   .nav a{padding:14px 12px;font-size:17px}
   .open .nav{transform:none;opacity:1;pointer-events:auto}
   .open .menu span:first-child{transform:translateY(3.3px) rotate(45deg)}.open .menu span:last-child{transform:translateY(-3.3px) rotate(-45deg)}

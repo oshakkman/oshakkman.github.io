@@ -384,7 +384,8 @@ def redirect(to, pid):
 def main():
     for lang in ('en', 'ar'):
         pre = L[lang]['pre']
-        write(pre + '/', home(lang))
+        # English home is the approved hand-made design (index.html); keep it.
+        if lang != 'en': write(pre + '/', home(lang))
         write(pre + '/library/', library(lang))
         write(pre + '/tools/', tools_index(lang))
         write(pre + '/tools/systems-check/', check(lang))
