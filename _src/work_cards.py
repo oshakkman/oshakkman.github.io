@@ -8,7 +8,7 @@ CARDS = [
   'vis': f'<span class="lg sp">SP{TRI}CE</span><span class="cap">BARBERSHOP</span>',
   'en': ('Loyalty system', 'Stars for regulars, run from the counter.', 'Take the guided tour'),
   'ar': ('نظام ولاء', 'نجوم للزباين الدايمين، من الكاونتر.', 'خذوا الجولة')},
- {'id': 'rafiq', 'u': {'en': 'https://oshakkman.github.io/Rafiq-by-OOS/guide/', 'ar': 'https://oshakkman.github.io/Rafiq-by-OOS/guide/ar.html'}, 'ext': True,
+ {'id': 'rafiq', 'u': {'en': 'https://oshakkman.github.io/Rafiq/guide/', 'ar': 'https://oshakkman.github.io/Rafiq/guide/ar.html'}, 'ext': True,
   'vis': '<img class="rmk" src="/assets/rafiq-mark.png" alt="" width="46" height="46"><span class="lg rf">rafiq<i>.</i></span>',
   'en': ('Money coach app', 'Plan the month. Know what you can spend today.', 'See the app'),
   'ar': ('تطبيق مدرّب مصاري', 'خطّطوا الشهر، واعرفوا قديش بتقدروا تصرفوا اليوم.', 'شوفوا التطبيق')},

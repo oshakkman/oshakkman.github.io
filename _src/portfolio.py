@@ -3,7 +3,7 @@ No invented clients or results: every project here exists and every link is real
 
 SPACE_DEMO = '/space/'
 SPACE_PDF = '/files/space-loyalty-system.pdf'
-RAFIQ = {'en': 'https://oshakkman.github.io/Rafiq-by-OOS/guide/', 'ar': 'https://oshakkman.github.io/Rafiq-by-OOS/guide/ar.html'}
+RAFIQ = {'en': 'https://oshakkman.github.io/Rafiq/guide/', 'ar': 'https://oshakkman.github.io/Rafiq/guide/ar.html'}
 OSAMA = 'https://osamashakman.net'
 TRASANA = 'https://trasana.netlify.app'
 

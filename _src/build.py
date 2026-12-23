@@ -441,7 +441,7 @@ def blocks(p, lang):
             opts = ''.join(f'<button type="button" aria-pressed="false"><b>{"ABCD"[k] if lang == "en" else "أبجد"[k]}</b><span>{e(o)}</span></button>' for k, o in enumerate(s['opts']))
             out.append(f'<div class="blk"><div class="poll" data-poll>{opts}<div class="ans" hidden><p>{e(T["poll_ans"])}</p><p style="margin-top:12px"><a class="btn sm arrow" href="{href(lang, "/tools/systems-check/")}">{T["poll_cta"]} </a></p></div></div></div>')
         elif t == 'phone':
-            out.append(f'<div class="defb" style="background:var(--ink)"><div class="w" style="font-size:clamp(26px,3.4vw,40px)">{dot(s["h"])}</div><p style="margin-top:12px">{e(s["b"])}</p><p style="margin-top:20px"><a class="btn gold sm" href="https://oshakkman.github.io/Rafiq-by-OOS/guide/{"ar.html" if lang == "ar" else ""}" target="_blank" rel="noopener">{L[lang]["raf_b"]} ↗</a></p></div>')
+            out.append(f'<div class="defb" style="background:var(--ink)"><div class="w" style="font-size:clamp(26px,3.4vw,40px)">{dot(s["h"])}</div><p style="margin-top:12px">{e(s["b"])}</p><p style="margin-top:20px"><a class="btn gold sm" href="https://oshakkman.github.io/Rafiq/guide/{"ar.html" if lang == "ar" else ""}" target="_blank" rel="noopener">{L[lang]["raf_b"]} ↗</a></p></div>')
         elif t == 'site':
             out.append(f'<div class="defb" style="background:var(--ocean)"><div class="w ltr" style="font-size:clamp(26px,3.4vw,40px)">{e(s["d"])}</div><p style="margin-top:12px">{e(s["h"])}</p><p style="margin-top:20px"><a class="btn sm" style="background:#fff;color:var(--ink);border-color:#fff" href="https://osamashakman.net" target="_blank" rel="noopener">{L[lang]["osa_b"]} ↗</a></p></div>')
     return '\n'.join(out)
@@ -549,7 +549,7 @@ def start(lang):
     <a href="{href(lang, '/tools/systems-check/')}"><b>{T['chk_title']}</b><span>{T['bio_chk_s']}</span></a>
     <a href="{href(lang, '/library/')}"><b>{T['nav_library']}</b><span>{T['bio_lib_s']}</span></a>
     <a href="{A(lang,'join')}" data-join-link><b>{T['join_btn']}</b><span>{T['bio_join_s']}</span></a>
-    <a href="https://oshakkman.github.io/Rafiq-by-OOS/guide/{'ar.html' if lang == 'ar' else ''}"><b>RAFIQ</b><span>{T['bio_raf_s']}</span></a>
+    <a href="https://oshakkman.github.io/Rafiq/guide/{'ar.html' if lang == 'ar' else ''}"><b>RAFIQ</b><span>{T['bio_raf_s']}</span></a>
     <a href="{A(lang,'talk')}"><b>{T['nav_talk']}</b><span>{T['bio_talk_s']}</span></a>
   </nav>
   <p style="margin-top:22px;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap"><a href="{href(T['other'], path)}" lang="{T['other']}" data-lang="{T['other']}" style="opacity:.75">{T['other_label']}</a><a href="{href(lang, '/')}" style="opacity:.75">{T['home']} →</a></p>
