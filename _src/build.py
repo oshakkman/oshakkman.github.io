@@ -77,7 +77,6 @@ def head(lang, title, desc, path, extra=''):
 <link rel="stylesheet" href="/assets/site.css?v={V}"><link rel="stylesheet" href="/assets/corporate.css?v={V}">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/config.js?v={V}"></script>
-<script src="/assets/view.js?v={V}" defer></script>
 {extra}</head>
 '''
 
@@ -604,7 +603,9 @@ def main():
     for lang in ('en', 'ar'):
         pre = L[lang]['pre']
         # English home is the approved hand-made design (index.html); keep it.
-        if lang != 'en': write(pre + '/', home(lang))
+        # The Arabic home is built from the English one (_src/home_ar.py), so both share one design.
+        if lang != 'en':
+            import home_ar; home_ar.build()
         _lib = library(lang); R = RT[lang]
         _lib = _lib.replace('</main>', f'<section class="sec t-soft" data-name="{R["k"]}"><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px"><div><p class="kick">{R["k"]}</p><h2 style="font-size:clamp(24px,2.6vw,34px)">{dot(R["lib"])}</h2><p class="mut" style="max-width:56ch">{R["lib_p"]}</p></div><a class="btn" href="{href(lang, "/research/")}">{R["cta"]}</a></div></section></main>', 1)
         write(pre + '/library/', _lib)
