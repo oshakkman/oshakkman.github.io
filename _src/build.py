@@ -11,7 +11,7 @@ from strings import L, OFFERS, Q_AREA, AREA_NOTES, AREA_OFFER, STARTER, NOTE_TOO
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://oshakkman.github.io'
-V = '10'
+V = '11'
 RESOURCES = False  # Library, notes, kit, tools and research are hidden for now: their pages redirect home  # bump to make browsers fetch new css/js
 D = json.load(open(os.path.join(ROOT, '_src/posts.json'), encoding='utf-8'))
 POSTS, SERIES = D['posts'], D['series']
@@ -103,14 +103,25 @@ def header(lang, active, path, dark=False):
 <main id="main">
 '''
 
+def foot_html(lang, home=False):
+    T = L[lang]; ar = lang == 'ar'
+    h = (lambda k: {'talk': '#start', 'what': '#what', 'port': '#work'}[k]) if home else (lambda k: A(lang, k))
+    X = {'en': ('Explore', 'What we do', 'Work', 'Let’s talk', 'Studio', 'Amman, Jordan', 'Every message is read by a person. Reply within two working days.', 'Back to top', 'Order of Systems'),
+         'ar': ('تصفّحوا', 'شو منعمل', 'شغلنا', 'خلّينا نحكي', 'الاستوديو', 'عمّان، الأردن', 'كل رسالة بيقراها إنسان. منرد خلال يومين عمل.', 'لفوق', 'ترتيب الأنظمة')}[lang]
+    yr = 'id="yr" ' if home else ''
+    return f'''<footer class="foot ft" data-name="OOS"><div class="ft-in">
+  <div class="ft-top">
+    <div class="ft-brand"><a href="{'#hero' if home else href(lang, '/')}" class="ft-logo" aria-label="OOS"><img src="/logo-white.png" alt="OOS" width="96" height="26"></a>
+      <p class="ft-name">{X[8]}<i>.</i></p><p class="ft-slg"><span dir="ltr" lang="en">engineering change.</span></p></div>
+    <nav class="ft-col" aria-label="{X[0]}"><p class="ft-h">{X[0]}</p><a href="{h('what')}">{X[1]}</a><a href="{h('port')}">{X[2]}</a><a href="{h('talk')}">{X[3]}</a></nav>
+    <div class="ft-col"><p class="ft-h">{X[4]}</p><span>{X[5]}</span><a href="{h('talk')}" class="ft-cta">{X[3]} <span aria-hidden="true">{'←' if ar else '→'}</span></a><span class="ft-soc" data-socials></span><small class="ft-note">{X[6]}</small></div>
+  </div>
+  <div class="ft-bot"><span>© <span {yr}data-year>2026</span> OOS · {X[5]}</span><span class="ft-priv">{T['privacy_note']}</span><a href="#" class="ft-up" onclick="scrollTo({{top:0,behavior:'smooth'}});return false">{X[7]} <span aria-hidden="true">↑</span></a></div>
+</div></footer>'''
+
 def footer(lang):
     T = L[lang]
-    return f'''</main>
-<footer class="foot t-ink" data-name="OOS"><div class="wrap row">
-  <a class="brand" href="{href(lang, '/')}"><img src="/logo-white.png" alt="OOS" width="74" height="20"><span dir="ltr" lang="en">OOS · Order of Systems · engineering change.</span></a>
-  <nav><a href="{A(lang, 'port')}">{NM[lang]['port']}</a><a href="{A(lang, 'talk')}">{T['nav_talk']}</a><span class="socials-f" data-socials></span></nav>
-  <span class="mut">© <span data-year>2026</span> OOS · {T['foot_amman']}</span>
-</div><div class="wrap"><p class="mut" style="font-size:13px;margin-top:14px">{T['privacy_note']}</p></div></footer>
+    return '</main>\n' + foot_html(lang) + f'''
 <script type="application/json" id="ui">{json.dumps(dict({k: T[k] for k in ('sending','sent','err_name','err_email','err_msg','err_send','off_form','join_ok','join_auto','res_ok','kit_ok','kit_auto','copied','linkc','score_of')}, lang=lang), ensure_ascii=False)}</script>
 <script src="/assets/site.js?v={V}" defer></script>
 </body></html>

@@ -30,4 +30,5 @@ addEventListener('DOMContentLoaded',()=>{
  if(!seen)setTimeout(()=>{tip.hidden=false},1600);
  const done=()=>{tip.hidden=true;try{localStorage.setItem(K+'_tip','1')}catch(e){}};
  w.querySelector('.vw-ta').onclick=()=>{done();open(true)};w.querySelector('.vw-tn').onclick=done;
+ const ft=document.querySelector('footer.ft');if(ft&&'IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(x=>{document.documentElement.classList.toggle('ft-on',x.isIntersecting);if(x.isIntersecting&&!tip.hidden)done()}),{rootMargin:'0px 0px -40px 0px'}).observe(ft);
  apply()})})();
