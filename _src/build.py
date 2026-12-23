@@ -11,7 +11,7 @@ from strings import L, OFFERS, Q_AREA, AREA_NOTES, AREA_OFFER, STARTER, NOTE_TOO
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://oshakkman.github.io'
-V = '9'
+V = '10'
 RESOURCES = False  # Library, notes, kit, tools and research are hidden for now: their pages redirect home  # bump to make browsers fetch new css/js
 D = json.load(open(os.path.join(ROOT, '_src/posts.json'), encoding='utf-8'))
 POSTS, SERIES = D['posts'], D['series']
