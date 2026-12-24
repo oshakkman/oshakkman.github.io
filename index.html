@@ -86,20 +86,75 @@ body[data-tone=ink] .lb,body[data-dark]:not([data-tone=gold]) .lb{display:none!i
 .top .mm{display:grid;gap:4px;padding:8px max(4vw,16px) 18px;background:var(--bg);border-bottom:1px solid rgba(var(--ln),.1)}
 .top .mm[hidden]{display:none}.top .mm a{padding:12px 4px;text-decoration:none;font-size:17px;border-bottom:1px solid rgba(var(--ln),.08)}.mm .btn{margin-top:10px;justify-content:center;border-bottom:0}
 @media(max-width:900px){.top .mid,.top .rt .hw,.brand span{display:none}.top .bar{grid-template-columns:1fr auto}}
-@media(max-width:760px){.top .rt .btn{display:none}.mb{display:grid}}
+@media(max-width:760px){.top .rt .btn{display:none}}
+</style>
+<style>
+/* ---------- staggered menu: ink and gold layers slide in, then the panel; items rise one by one ---------- */
+.top{z-index:40}
+.top .bar{grid-template-columns:1fr auto!important}
+.smt{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 6px 0 14px;border:0;border-radius:99px;background:transparent;color:var(--fg);font:600 13px "Readex Pro",sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:color .4s .15s}
+.smt-t{position:relative;height:1.3em;overflow:hidden;min-width:4.6em;text-align:start}
+.smt-i{display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.16,1,.3,1)}.smt-i span{height:1.3em;line-height:1.3em}
+.smt-x{position:relative;width:16px;height:16px}
+.smt-x i{position:absolute;left:0;top:50%;width:16px;height:2px;margin-top:-1px;border-radius:2px;background:currentColor;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.smt-x i:last-child{transform:rotate(90deg)}
+html.sm-on .smt{color:#111214}
+html.sm-on .smt-i{transform:translateY(-50%)}
+html.sm-on .smt-x i:first-child{transform:rotate(45deg)}html.sm-on .smt-x i:last-child{transform:rotate(-45deg)}
+html.sm-on .top{background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.sm-on .top .prog{opacity:0}
+.sm{position:fixed;inset:0;z-index:35;pointer-events:none}
+html.sm-on .sm{pointer-events:auto}
+.sm-dim{position:absolute;inset:0;background:rgba(17,18,20,.42);opacity:0;transition:opacity .5s}
+html.sm-on .sm-dim{opacity:1}
+.sm-l,.sm-p{position:absolute;top:0;bottom:0;right:0;width:min(560px,100vw);transform:translateX(102%);transition:transform .38s cubic-bezier(.55,0,.75,0)}
+[dir=rtl] .sm-l,[dir=rtl] .sm-p{right:auto;left:0;transform:translateX(-102%)}
+.sm-l.l1{background:#111214;transition-delay:.1s}.sm-l.l2{background:#E2A811;transition-delay:.05s}
+.sm-p{background:#F4F2ED;color:#111214;display:flex;flex-direction:column;padding:clamp(104px,14vh,140px) clamp(28px,4.4vw,64px) clamp(28px,4vh,44px);overflow-y:auto;transition-delay:0s}
+html.sm-on .sm-l,html.sm-on .sm-p{transform:none;transition:transform .62s cubic-bezier(.16,1,.3,1)}
+html.sm-on .sm-l.l1{transition-delay:0s}html.sm-on .sm-l.l2{transition-delay:.07s}html.sm-on .sm-p{transition-delay:.15s}
+.sm-list{list-style:none;margin:0;padding:0;display:grid;gap:clamp(6px,1.4vh,14px)}
+.sm-list>li>a{display:flex;align-items:baseline;gap:16px;text-decoration:none;color:#111214}
+.sm-n{font:600 12px "Readex Pro",sans-serif;opacity:.45;translate:0 -.6em;min-width:1.7em}
+.sm-w{display:block;overflow:hidden;padding-bottom:.08em}
+.sm-lb{display:inline-block;font:800 clamp(30px,4.6vh,50px)/1.02 Unbounded,sans-serif;letter-spacing:-.03em;transform:translateY(140%) rotate(9deg);transform-origin:0 100%;transition:transform .3s ease-in,color .25s}
+html.sm-on .sm-lb{transform:none;transition:transform 1s cubic-bezier(.16,1,.3,1) calc(.32s + var(--i)*.07s),color .25s}
+.sm-list>li>a:hover .sm-lb,.sm-list>li>a:focus-visible .sm-lb{color:#1A7AA3}
+.sm-sub{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 4px calc(1.7em + 16px);opacity:0;transition:opacity .3s}
+[dir=rtl] .sm-sub{margin:8px calc(1.7em + 16px) 4px 0}
+html.sm-on .sm-sub{opacity:1;transition:opacity .6s .7s}
+.sm-sub a{font:500 15px "Readex Pro",sans-serif;color:#4f5357;text-decoration:none;border-bottom:1px solid rgba(17,18,20,.2);padding-bottom:2px}
+.sm-sub a:hover{color:#111214;border-color:#E2A811}
+.sm-ft{margin-top:auto;padding-top:28px;display:grid;gap:10px;opacity:0;transform:translateY(16px);transition:opacity .3s,transform .3s}
+html.sm-on .sm-ft{opacity:1;transform:none;transition:opacity .6s .6s,transform .6s cubic-bezier(.16,1,.3,1) .6s}
+.sm-h{font:600 11px "Readex Pro",sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.45}
+.sm-soc{display:flex;flex-wrap:wrap;gap:6px 20px}.sm-soc a{color:#111214;font-weight:500;text-decoration:none}.sm-soc a:hover{color:#1A7AA3}
+.sm-slg{font:700 15px Unbounded,sans-serif;letter-spacing:-.01em}.sm-slg i{color:#E2A811;font-style:normal}
+@media(max-width:600px){html.sm-on .lw{display:none!important}html.sm-on .lb{display:block!important}html.sm-on .top .btn,html.sm-on .top .hw{visibility:hidden}}
+@media(max-width:760px){.smt{padding-inline-start:8px}.smt-t{display:none}}
+@media (prefers-reduced-motion:reduce){.sm *,.sm-l,.sm-p{transition:none!important}}
 </style>
 <header class="top clear" id="top">
   <div class="bar">
     <a class="brand" href="#hero" aria-label="OOS, Order of Systems, back to top"><img class="lb" src="/logo-black.png" alt="OOS" width="96" height="26"><img class="lw" src="/logo-white.png" alt="" width="96" height="26"><span>Order of Systems</span></a>
-    <nav class="mid" aria-label="Sections">
-            <a class="lk" href="#what">What we do</a>
-      <a class="lk" href="#work">Work</a>
-    </nav>
-    <div class="rt"><a class="hw" href="/ar/" lang="ar" hreflang="ar">العربية</a><a class="btn gp" href="#start">Let's talk</a><button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mm" aria-label="Open menu"><i></i><i></i></button></div>
+    <div class="rt"><a class="hw" href="/ar/" lang="ar" hreflang="ar">العربية</a><a class="btn gp" href="#start">Let's talk</a><button class="smt" id="smt" type="button" aria-expanded="false" aria-controls="sm" aria-label="Open menu"><span class="smt-t" aria-hidden="true"><span class="smt-i"><span>Menu</span><span>Close</span></span></span><span class="smt-x" aria-hidden="true"><i></i><i></i></span></button></div>
   </div>
-  <nav class="mm" id="mm" aria-label="Menu" hidden><a href="#what">What we do</a><a href="#work">Work</a><a href="/ar/" lang="ar" hreflang="ar">العربية</a><a class="btn gp" href="#start">Let's talk</a></nav>
   <div class="prog" id="prog"></div>
 </header>
+<div class="sm" id="sm" inert>
+  <div class="sm-dim" id="smDim"></div><div class="sm-l l1"></div><div class="sm-l l2"></div>
+  <aside class="sm-p" aria-label="Menu">
+    <nav aria-label="Menu"><ol class="sm-list">
+      <li style="--i:0"><a href="#hero"><span class="sm-n">01</span><span class="sm-w"><span class="sm-lb">Definition</span></span></a></li>
+      <li style="--i:1"><a href="#story"><span class="sm-n">02</span><span class="sm-w"><span class="sm-lb">Our story</span></span></a></li>
+      <li style="--i:2"><a href="#about"><span class="sm-n">03</span><span class="sm-w"><span class="sm-lb">About</span></span></a><span class="sm-sub"><a href="#about">Who we are</a><a href="#how">How we work</a></span></li>
+      <li style="--i:3"><a href="#capabilities"><span class="sm-n">04</span><span class="sm-w"><span class="sm-lb">Capabilities</span></span></a></li>
+      <li style="--i:4"><a href="#portfolio"><span class="sm-n">05</span><span class="sm-w"><span class="sm-lb">Portfolio</span></span></a></li>
+      <li style="--i:5"><a href="#start"><span class="sm-n">06</span><span class="sm-w"><span class="sm-lb">Let's talk</span></span></a></li>
+    </ol></nav>
+    <div class="sm-ft"><p class="sm-h">Elsewhere</p><p class="sm-soc" id="smSoc"><a href="/ar/" lang="ar" hreflang="ar">العربية</a></p><p class="sm-slg">engineering change<i>.</i></p></div>
+  </aside>
+</div>
 
 <style>
 .sn{position:fixed;z-index:15;right:max(1.6vw,10px);top:50%;translate:0 -50%;pointer-events:none;font:600 12px "Readex Pro",sans-serif;color:var(--fg);transition:color .7s}
@@ -210,7 +265,7 @@ body[data-tone=ink] .lb,body[data-dark]:not([data-tone=gold]) .lb{display:none!i
     <div class="pnl l" aria-hidden="true"></div><div class="pnl r" aria-hidden="true"></div>
     <span class="adot g" aria-hidden="true"></span><span class="adot o" aria-hidden="true"></span>
     <div class="ttl"><h1 class="wm" id="hT" aria-label="OOS: Order of Systems"><span aria-hidden="true">O</span><span class="tl" aria-hidden="true"><b>r</b><b>d</b><b>e</b><b>r</b></span><span class="mo" aria-hidden="true"><span class="U">O</span><span class="L">o</span></span><span class="tl" aria-hidden="true"><b>f</b></span><span aria-hidden="true">S</span><span class="tl" aria-hidden="true"><b>y</b><b>s</b><b>t</b><b>e</b><b>m</b><b>s</b></span><i aria-hidden="true">.</i></h1><p class="wm2" aria-hidden="true"><span class="w"><b>Order</b></span><span class="w"><b>of</b></span><span class="w"><b>Systems<i>.</i></b></span></p></div>
-    <p class="meta tl1">Amman · Jordan</p><p class="meta tr1"><span style="text-transform:none;letter-spacing:.04em">engineering change</span> · Digital Clarity</p><div class="cue" aria-hidden="true"><span class="ms"><i></i></span><span class="sw"><i></i><i></i></span></div>
+    <p class="meta tl1">Amman · Jordan</p><p class="meta tr1"><span style="text-transform:none;letter-spacing:.04em">engineering change.</span></p><div class="cue" aria-hidden="true"><span class="ms"><i></i></span><span class="sw"><i></i><i></i></span></div>
     <div class="aft" id="aft">
       <div class="dict">
         <p class="pos"><span class="ipa">/ˈɔːr·dər əv ˈsɪs·təmz/</span><em>noun</em><span class="arn" lang="ar" dir="rtl">ترتيب الأنظمة</span></p>
@@ -220,8 +275,8 @@ body[data-tone=ink] .lb,body[data-dark]:not([data-tone=gold]) .lb{display:none!i
           <li style="--i:3">Every part connected, with engineering precision.</li>
         </ol>
       </div>
-      <p class="slg"><b>engineering change<i>.</i></b><span>Digital clarity, by design.</span></p>
-      <div class="ctas"><a class="ghost2" href="#work">See our work <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      <p class="slg"><b>engineering change<i>.</i></b></p>
+      <div class="ctas"><a class="ghost2" href="#portfolio">See our work <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     </div>
 
   </div>
@@ -251,19 +306,27 @@ body[data-tone=ink] .lb,body[data-dark]:not([data-tone=gold]) .lb{display:none!i
 .fsnd svg{width:18px;height:18px}
 .film.open .fx,.film.open.muted .fsnd{opacity:1;pointer-events:auto}
 @media(max-width:700px){.fbox{aspect-ratio:16/10}.fx{top:8px;inset-inline-end:8px;width:38px;height:38px}.fsnd{bottom:10px;padding:9px 14px;font-size:13px}}
-@media (prefers-reduced-motion:reduce){.fplay .vp{animation:none}.fscr{transition:none}}
+@media (prefers-reduced-motion:reduce){.fplay .vp{animation:none}}
+/* full-screen film: opens as a circle from the play button and covers the whole screen */
+.fo{position:fixed;inset:0;z-index:100;background:#000;visibility:hidden;clip-path:circle(0px at var(--ox,50%) var(--oy,50%));transition:clip-path .85s cubic-bezier(.7,0,.2,1),visibility 0s .85s}
+.fo.on{visibility:visible;clip-path:circle(150vmax at var(--ox,50%) var(--oy,50%));transition:clip-path .85s cubic-bezier(.7,0,.2,1),visibility 0s}
+.fo video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.fo.cover video{object-fit:cover}
+.fo .fx{position:absolute;z-index:2;top:max(16px,env(safe-area-inset-top));inset-inline-end:max(16px,env(safe-area-inset-right));width:48px;height:48px;border-radius:50%;border:0;background:rgba(17,18,20,.55);color:#fff;font-size:24px;line-height:1;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .4s .6s}
+.fo .fsnd{position:absolute;z-index:2;left:50%;bottom:max(26px,calc(env(safe-area-inset-bottom) + 14px));transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:12px 20px;background:#fff;color:#111214;font:600 14px "Readex Pro",sans-serif;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s .7s;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.fo .fsnd svg{width:18px;height:18px}
+.fo.on .fx{opacity:1;pointer-events:auto}.fo.on.muted .fsnd{opacity:1;pointer-events:auto}
+.fo .fbar{position:absolute;z-index:2;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.15)}.fo .fbar i{display:block;height:100%;width:0;background:#E2A811}
+html.fo-on{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.fo,.fo.on{transition:none}}
+
 </style>
-<section class="film" id="film" data-tone="ink" data-f="1" data-name="Why OOS" aria-labelledby="filmT">
+<section class="film" id="story" data-tone="ink" data-f="1" data-name="Our story" aria-labelledby="filmT">
   <div class="fst">
-    <p class="kk rv">Why OOS</p>
-    <h2 id="filmT" class="rv">Why we started OOS, in 20 seconds<i class="d">.</i></h2>
-    <div class="fbox rv">
-      <div class="fscr"><video id="fv" playsinline preload="none" poster="/assets/film/oos-film-en.jpg?v=12" data-src="/assets/film/oos-film-en.mp4?v=12" aria-label="OOS film: why we started OOS"></video>
-        <button class="fx" type="button" id="fx" aria-label="Close the film">×</button>
-        <button class="fsnd" type="button" id="fsnd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Tap for sound</button></div>
-      <button class="fplay" type="button" id="fplay" aria-label="Play the 20-second film"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
-    </div>
-    <p class="fcap rv" id="fcap">Play the film · 20 seconds</p>
+    <p class="kk rv">Our story</p>
+    <h2 id="filmT" class="rv">Why we started OOS, in 25 seconds<i class="d">.</i></h2>
+    <button class="fplay rv" type="button" id="fplay" aria-label="Play the 25-second film, full screen"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
+    <p class="fcap rv" id="fcap" data-again="Watch again · 25 seconds">Play the film · 25 seconds</p>
   </div>
 </section>
 
@@ -383,18 +446,49 @@ a.wt:hover .go2::after{transform:translate(2px,-2px)}
 @media (prefers-reduced-motion:reduce){.wtr{transition:none}}
 </style>
 
-<section class="band" id="who" data-tone="soft" data-f="2" data-name="Who we are" aria-labelledby="whoT">
+<style>
+/* ---------- how we work: a four-step walk-through; the last step leads to the form ---------- */
+.stp{background:#fff;border-radius:32px;border:1px solid rgba(17,18,20,.08);box-shadow:0 40px 100px -30px rgba(17,18,20,.18);padding:clamp(24px,3vw,36px);display:grid;gap:18px;color:#111214}
+.stp-k{font:600 11px "Readex Pro",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#5d6166;display:flex;align-items:center;gap:10px}
+.stp-k::before{content:"";width:10px;height:10px;background:#E2A811}
+.stp-ind{display:flex;align-items:center}
+.si{position:relative;flex:none;width:42px;height:42px;border-radius:50%;border:2px solid rgba(17,18,20,.14);background:#F4F2ED;color:#5d6166;font:600 14px Unbounded,sans-serif;display:grid;place-items:center;cursor:pointer;transition:background-color .35s,border-color .35s,color .35s,transform .25s}
+.si:hover{transform:scale(1.06)}
+.si svg{position:absolute;width:20px;height:20px;opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s}
+.si.on{background:#fff;border-color:#111214;color:#111214;box-shadow:0 0 0 6px rgba(226,168,17,.28)}
+.si.done{background:#111214;border-color:#111214;color:#E2A811}.si.done span{opacity:0}.si.done svg{opacity:1;transform:none}
+.sc{position:relative;flex:1;height:2px;margin:0 10px;border-radius:2px;background:rgba(17,18,20,.12);overflow:hidden}
+.sc b{position:absolute;inset:0;background:#111214;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.33,1,.68,1)}
+[dir=rtl] .sc b{transform-origin:right}
+.sc.done b{transform:scaleX(1)}
+.stp-view{position:relative;overflow:hidden;transition:height .45s cubic-bezier(.2,.8,.2,1)}
+.ss{padding:6px 2px 2px}
+.ss.in{animation:ssIn .45s cubic-bezier(.2,.8,.2,1) both}.ss.in.back{animation-name:ssBack}
+@keyframes ssIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes ssBack{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+[dir=rtl] .ss.in{animation-name:ssBack}[dir=rtl] .ss.in.back{animation-name:ssIn}
+.ss-k{font:600 12px "Readex Pro",sans-serif;color:#5d6166;margin-bottom:8px}
+.ss h3{font:800 clamp(22px,2.2vw,30px)/1.15 Unbounded,sans-serif;letter-spacing:-.02em;margin-bottom:10px}
+.ss p:last-child{color:#4f5357;font-size:16px;line-height:1.65;max-width:46ch}
+.stp-ft{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding-top:6px}
+.stp-back{margin-inline-end:auto;border:0;background:none;color:#5d6166;font:500 15px "Readex Pro",sans-serif;padding:10px 4px;cursor:pointer}.stp-back:hover{color:#111214}
+.stp-next{min-height:46px;padding:0 26px;border:0;border-radius:99px;background:#111214;color:#fff;font:600 15px "Readex Pro",sans-serif;cursor:pointer;transition:background-color .25s,transform .2s}
+.stp-next:hover{background:#1A7AA3}.stp-next:active{transform:scale(.96)}
+.stp-next.last{background:#E2A811;color:#111214}.stp-next.last:hover{background:#111214;color:#fff}
+@media (prefers-reduced-motion:reduce){.ss.in{animation:none}.stp-view{transition:none}}
+</style>
+<section class="band" id="about" data-tone="soft" data-f="2" data-name="About" aria-labelledby="whoT">
   <div class="who">
-    <div class="rv"><p class="kk">Who we are</p>
+    <div class="rv"><p class="kk">About · Who we are</p>
       <h2 id="whoT">A systems studio in Amman<i class="d">.</i></h2>
       <p class="lede">We bring order to the work behind a business: how decisions get made, how tasks move, how risk is handled, and which tools hold it all together. Then we hand it over, so it runs without us.</p>
       <ul class="facts"><li>English and Arabic</li><li>Built to be owned, not rented</li><li>Real projects, running today</li></ul></div>
-    <ol class="steps rv" aria-label="How we work">
-      <li style="--i:0"><span class="sn2">01</span><div><h3>Listen to the work<i class="d">.</i></h3><p>We watch how things really run before we suggest anything.</p></div></li>
-      <li style="--i:1"><span class="sn2">02</span><div><h3>Find the one rule<i class="d">.</i></h3><p>Every good system has a rule people can repeat. We look for it first.</p></div></li>
-      <li style="--i:2"><span class="sn2">03</span><div><h3>Build the smallest thing that holds<i class="d">.</i></h3><p>Simple tools you own. Nothing you have to rent.</p></div></li>
-      <li style="--i:3"><span class="sn2">04</span><div><h3>Hand it over<i class="d">.</i></h3><p>Guides, training and a check-in, so it keeps running without us.</p></div></li>
-    </ol>
+    <div class="stp rv" id="how" aria-labelledby="howT">
+      <p class="stp-k" id="howT">How we work</p>
+      <div class="stp-ind"><button class="si on" type="button" data-s="0" aria-label="Step 1" aria-current="step"><span>1</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><i class="sc" aria-hidden="true"><b></b></i><button class="si" type="button" data-s="1" aria-label="Step 2" aria-current="false"><span>2</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><i class="sc" aria-hidden="true"><b></b></i><button class="si" type="button" data-s="2" aria-label="Step 3" aria-current="false"><span>3</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><i class="sc" aria-hidden="true"><b></b></i><button class="si" type="button" data-s="3" aria-label="Step 4" aria-current="false"><span>4</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="stp-view" id="stpView" aria-live="polite"><div class="ss" data-s="0"><p class="ss-k">Step 1 of 4</p><h3>Listen to the work<i class="d">.</i></h3><p>We watch how things really run before we suggest anything. No forms to fill, no long workshops.</p></div><div class="ss" data-s="1" hidden><p class="ss-k">Step 2 of 4</p><h3>Find the one rule<i class="d">.</i></h3><p>Every good system has a rule people can repeat. We look for it first, then build around it.</p></div><div class="ss" data-s="2" hidden><p class="ss-k">Step 3 of 4</p><h3>Build the smallest thing that holds<i class="d">.</i></h3><p>Simple tools you own, in the apps you already use. Nothing you have to rent.</p></div><div class="ss" data-s="3" hidden><p class="ss-k">Step 4 of 4</p><h3>Hand it over<i class="d">.</i></h3><p>Guides, training and a check-in, so it keeps running without us. Ready to start? Tell us where it gets messy.</p></div></div>
+      <div class="stp-ft"><button class="stp-back" type="button" id="stpBack" hidden>Back</button><button class="stp-next" type="button" id="stpNext" data-next="Continue" data-done="Let's talk">Continue</button></div>
+    </div>
   </div>
 </section>
 
@@ -453,32 +547,91 @@ a.wt:hover .go2::after{transform:translate(2px,-2px)}
 @media(max-width:900px){.off{grid-template-columns:repeat(2,minmax(0,1fr))}.off li:nth-child(3){border-inline-start:0;padding-inline-start:0}.off li:nth-child(n+3){border-top:1px solid rgba(var(--ln),.16)}.off li:nth-child(2n){padding-inline-end:0}}
 @media(max-width:560px){.off{grid-template-columns:minmax(0,1fr)}.off li{grid-template-columns:30px minmax(0,1fr) 78px;align-items:center;gap:12px;min-height:0;padding:18px 0!important;border-inline-start:0}.off li+li{border-top:1px solid rgba(var(--ln),.16)}.off svg{grid-column:3;grid-row:1;width:78px}.off h3{max-width:none}}
 </style>
-<section class="band env" id="what" data-tone="ink" data-f="4" data-name="What we do" aria-labelledby="envT">
-  <div class="hd rv"><p class="kk">What we do</p><h2 id="envT">Four ways we bring order<i class="d">.</i></h2><p class="mut">Diagnose · Govern · Systemise · Sustain</p></div>
-  <div class="svs rv" id="svs">
-<article class="sv" style="--i:0"><div class="svh"><span class="n">01</span><svg class="g" viewBox="0 0 200 120" aria-hidden="true"><path class="s" d="M20 100L50 78L80 86L110 52L140 60L170 30"/><circle class="n2" cx="20" cy="100" r="5"/><circle class="n2" cx="50" cy="78" r="5"/><circle class="n2" cx="80" cy="86" r="5"/><circle class="n2" cx="110" cy="52" r="5"/><circle class="n2" cx="140" cy="60" r="5"/><circle class="na" cx="170" cy="30" r="6"/><line class="sc" x1="20" y1="12" x2="20" y2="112"/></svg></div><h3>Risk Management<i class="d">.</i></h3><p class="k">Typical situation</p><p class="lead">When the same surprises keep coming back, or big decisions rest on gut feeling alone.</p><p class="k">What we look at</p><ul><li>Where things can go wrong</li><li>How likely each one is, and what it would cost</li><li>Who keeps an eye on what, and how often</li></ul></article>
-<article class="sv" style="--i:1"><div class="svh"><span class="n">02</span><svg class="g" viewBox="0 0 200 120" aria-hidden="true"><path class="s" d="M24 60H100L170 28M100 60L170 92"/><path class="a" d="M100 60L170 28"/><circle class="n2" cx="24" cy="60" r="8"/><circle class="n2" cx="100" cy="60" r="8"/><circle class="na" cx="170" cy="28" r="8"/><circle class="n2" cx="170" cy="92" r="8"/><circle class="mv" r="4.5" style="offset-path:path('M24 60H100L170 28')"/></svg></div><h3>Operations &amp; Governance<i class="d">.</i></h3><p class="k">Typical situation</p><p class="lead">When everything waits for one person, and nobody is quite sure who decides what.</p><p class="k">What we look at</p><ul><li>Roles, approvals and sign-offs</li><li>Policies people can actually follow</li><li>Reporting that shows what matters</li></ul></article>
-<article class="sv" style="--i:2"><div class="svh"><span class="n">03</span><svg class="g" viewBox="0 0 200 120" aria-hidden="true"><line class="s" x1="40" y1="60" x2="160" y2="60"/><circle class="n2" cx="40" cy="60" r="9"/><circle class="n2" cx="160" cy="60" r="9"/><circle class="mv" r="5" style="offset-path:path('M40 60 L160 60')"/></svg></div><h3>Digital Enablement &amp; Transformation<i class="d">.</i></h3><p class="k">Typical situation</p><p class="lead">When the tools are already there, but the work still runs on paper, spreadsheets and chat threads.</p><p class="k">What we look at</p><ul><li>Tools that fit how the business works</li><li>Moving the work over, one step at a time</li><li>Training, so people actually use them</li></ul></article>
-<article class="sv" style="--i:3"><div class="svh"><span class="n">04</span><svg class="g" viewBox="0 0 200 120" aria-hidden="true"><circle class="s" cx="100" cy="60" r="42"/><circle class="n2" cx="100" cy="18" r="7"/><circle class="n2" cx="142" cy="60" r="7"/><circle class="n2" cx="100" cy="102" r="7"/><circle class="n2" cx="58" cy="60" r="7"/><circle class="mv" r="4.5" style="offset-path:path('M100 18A42 42 0 1 1 99.9 18')"/></svg></div><h3>Workflow &amp; Systems Setup<i class="d">.</i></h3><p class="k">Typical situation</p><p class="lead">When the same task is done a different way each time, and things get lost at handover.</p><p class="k">What we look at</p><ul><li>How work flows today, end to end</li><li>Clear steps and checklists</li><li>Simple systems that keep it on track</li></ul></article>
+<style>
+/* ---------- capabilities: flat gold field, heavy type, soft cards with an offset ink shadow (as in the social posts) ---------- */
+.caps{position:relative}
+.cap-hd{position:relative;max-width:1240px;margin:0 auto clamp(30px,4vw,52px);padding-inline-end:clamp(0px,14vw,210px)}
+.caps h2{font:800 clamp(34px,5vw,72px)/1.02 Unbounded,sans-serif;letter-spacing:-.035em;max-width:13ch}
+.cap-lede{margin-top:16px;font-size:clamp(16px,1.35vw,19px);line-height:1.55;max-width:44ch;color:#3b3218}
+.cstamp{position:absolute;inset-inline-end:0;top:8px;display:grid;justify-items:center;gap:2px;padding:10px 16px 8px;border:3px solid #111214;outline:1px solid #111214;outline-offset:-8px;font:800 clamp(22px,2.2vw,32px)/1.1 Alexandria,sans-serif;color:#111214;rotate:-5deg}
+.caps .cstamp{left:auto;right:0}[dir=rtl] .caps .cstamp{right:auto;left:0}
+.cstamp small{font:600 9px "Readex Pro",sans-serif;letter-spacing:.2em}
+.cap-g{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,26px)}
+.cp{background:#F4F2ED;color:#111214;padding:clamp(24px,2.4vw,34px);display:grid;align-content:start;gap:14px;box-shadow:8px 8px 0 #111214;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s cubic-bezier(.2,.8,.2,1)}
+.cp:hover{transform:translate(-4px,-4px);box-shadow:12px 12px 0 #111214}
+.js .cap-g.rv .cp{opacity:0;transform:translateY(30px)}
+.js .cap-g.rv.in .cp{opacity:1;transform:none;transition:opacity .8s calc(var(--i)*.12s),transform .8s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.12s),box-shadow .35s}
+.js .cap-g.rv.in .cp:hover{transform:translate(-4px,-4px)}
+.cp-top{display:flex;justify-content:space-between;align-items:flex-start;min-height:84px}
+.cp-n{font:800 clamp(40px,4vw,56px)/1 Unbounded,sans-serif;color:#E2A811;letter-spacing:-.04em}
+.cp svg.g{width:min(52%,150px);height:auto;aspect-ratio:5/3;overflow:visible;--ln:17,18,20;--dot:#E2A811;--bg:#F4F2ED}
+.cp .g .mv,.cp .g .sc{animation-play-state:running}
+.cp h3{font:800 clamp(19px,1.6vw,23px)/1.18 Unbounded,sans-serif;letter-spacing:-.02em}
+.cp h3 .d{color:#E2A811}
+.cp p{font-size:15.5px;line-height:1.62;color:#3a3d41}
+@media(max-width:900px){.cap-g{grid-template-columns:minmax(0,1fr)}.cap-hd{padding-inline-end:0}.caps .cstamp{position:relative;inset:auto;justify-self:start;margin-top:20px;display:inline-grid}}
+</style>
+<section class="band caps" id="capabilities" data-tone="gold" data-f="4" data-name="Capabilities" aria-labelledby="capT">
+  <div class="cap-hd rv"><p class="kk">Capabilities</p><h2 id="capT">Three ways we bring order<i class="d">.</i></h2>
+    <p class="cap-lede">The thinking banks and big firms pay for, made simple enough for a small business to own.</p>
+    <span class="cstamp" lang="ar" dir="rtl" aria-hidden="true">شو منعمل<small dir="ltr">WHAT WE DO</small></span></div>
+  <div class="cap-g rv">
+<article class="cp" style="--i:0"><div class="cp-top"><span class="cp-n">01</span><svg class="g" viewBox="0 0 200 120" aria-hidden="true"><path class="s" d="M20 100L50 78L80 86L110 52L140 60L170 30"/><circle class="n2" cx="20" cy="100" r="5"/><circle class="n2" cx="50" cy="78" r="5"/><circle class="n2" cx="80" cy="86" r="5"/><circle class="n2" cx="110" cy="52" r="5"/><circle class="n2" cx="140" cy="60" r="5"/><circle class="na" cx="170" cy="30" r="6"/><line class="sc" x1="20" y1="12" x2="20" y2="112"/></svg></div><h3>Risk management &amp; operational excellence<i class="d">.</i></h3><p>Know what could cost you money, time or trust before it happens, and run the day without firefighting. We turn worries into a short list with owners, and daily work into steps anyone can follow.</p></article>
+<article class="cp" style="--i:1"><div class="cp-top"><span class="cp-n">02</span><svg class="g" viewBox="0 0 200 120" aria-hidden="true"><line class="s" x1="40" y1="60" x2="160" y2="60"/><circle class="n2" cx="40" cy="60" r="9"/><circle class="n2" cx="160" cy="60" r="9"/><circle class="mv" r="5" style="offset-path:path('M40 60 L160 60')"/></svg></div><h3>Digital clarity: enablement &amp; transformation<i class="d">.</i></h3><p>The right tools, and the habits to actually use them. We pick what fits how you already work, move it over one step at a time, and train the team until it sticks.</p></article>
+<article class="cp" style="--i:2"><div class="cp-top"><span class="cp-n">03</span><svg class="g" viewBox="0 0 200 120" aria-hidden="true"><circle class="s" cx="100" cy="60" r="42"/><circle class="n2" cx="100" cy="18" r="7"/><circle class="n2" cx="142" cy="60" r="7"/><circle class="n2" cx="100" cy="102" r="7"/><circle class="n2" cx="58" cy="60" r="7"/><circle class="mv" r="4.5" style="offset-path:path('M100 18A42 42 0 1 1 99.9 18')"/></svg></div><h3>Workflow, governance &amp; systems setup<i class="d">.</i></h3><p>A clear path from request to done, and a clear answer to who decides what. We map how work really flows, set the roles and sign-offs, and build simple systems that keep it on track.</p></article>
   </div>
 </section>
 
 
 
 
-<section class="band work" id="work" data-tone="white" data-f="2" data-name="Work" aria-labelledby="workT">
-  <div class="rv"><p class="kk">Work</p><h2 id="workT">Real work, running today<i class="d">.</i></h2></div>
-  <div class="wsl rv" id="wsl" aria-roledescription="carousel" aria-label="Our work">
-  <button class="wnav prev" type="button" id="wPrev" aria-label="Previous project" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <div class="wvp"><div class="wtr" id="wtr">
-<a class="pj ws pj-rafiq" data-i="0" href="https://oshakkman.github.io/Rafiq/guide/" target="_blank" rel="noopener" aria-label="RAFIQ: See the app"><span class="pv" dir="ltr"><img class="rmk" src="/assets/rafiq-mark.png" alt="" width="46" height="46"><span class="lg rf">rafiq<i>.</i></span></span><span class="pb"><span class="pt">Money coach app</span><b class="pn" dir="ltr" lang="en">RAFIQ</b><span class="pd">Plan the month. Know what you can spend today.</span><ul class="pf"><li>Free and private</li><li>English and Arabic</li><li>Works offline on any phone</li></ul><span class="pa">See the app<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
-<a class="pj ws pj-osama" data-i="1" href="https://osamashakman.net" target="_blank" rel="noopener" aria-label="osamashakman.net: Visit the site"><span class="pv" dir="ltr"><span class="lg os" lang="ar" dir="rtl">أسامة شقمان</span><span class="os-en">Captain Osama Shakman</span></span><span class="pb"><span class="pt">Writer’s website</span><b class="pn" dir="ltr" lang="en">osamashakman<wbr>.net</b><span class="pd">A quiet digital library, made for reading.</span><ul class="pf"><li>Arabic first, with English</li><li>Essays, books and lessons</li><li>Monthly newsletter</li></ul><span class="pa">Visit the site<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
-<a class="pj ws pj-space" data-i="2" href="/space/" aria-label="SPACE: Take the guided tour"><span class="pv" dir="ltr"><span class="lg sp">SP<svg viewBox="0 0 20 22" aria-hidden="true"><path d="M10 0 20 22H0Z" fill="#f4efe6"/><path d="M10 7 15 22H5Z" fill="#f28c1b"/></svg>CE</span><span class="cap">BARBERSHOP</span></span><span class="pb"><span class="pt">Loyalty system</span><b class="pn" dir="ltr" lang="en">SPACE</b><span class="pd">Stars for regulars, run from the counter.</span><ul class="pf"><li>1 JOD = 1 star</li><li>Member view and staff desk</li><li>A guided tour shows how it works</li></ul><span class="pa">Take the guided tour<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
-<a class="pj ws pj-trasana" data-i="3" href="https://trasana.netlify.app" target="_blank" rel="noopener" aria-label="tra.sana: Visit the site"><span class="pv" dir="ltr"><svg class="tsl" viewBox="72 89 89 50" role="img" aria-label="tra.sana"><g fill="currentColor"><path d="M 145.582031 125.605469 C 135.980469 126.617188 130.667969 117.707031 134.308594 110.605469 C 135.859375 107.574219 138.488281 105.816406 141.917969 106.230469 C 145.511719 106.667969 148.296875 108.566406 149.273438 112.328125 C 150.179688 115.8125 147.402344 118.945312 144.160156 118.152344 C 142.054688 117.636719 141.675781 116.425781 142.667969 114.535156 C 143.132812 113.648438 145.378906 114.957031 144.613281 112.910156 C 144.144531 111.640625 142.824219 111.171875 141.65625 111.027344 C 140.398438 110.871094 139.367188 111.617188 138.6875 112.777344 C 137.183594 115.351562 138.183594 119.292969 141.023438 120.417969 C 144.503906 121.796875 148.28125 122.328125 151.445312 119.769531 C 154.496094 117.300781 155.0625 113.921875 153.734375 110.183594 C 151.972656 105.230469 149.480469 101.207031 143.707031 100.160156 C 137.894531 99.101562 133.402344 101.5 130.347656 105.867188 C 127.039062 110.597656 127.703125 115.722656 130.792969 120.734375 C 133.382812 124.9375 137.078125 127.269531 141.523438 128.863281 C 142.886719 129.351562 144.542969 130.03125 143.984375 131.980469 C 143.390625 134.042969 141.519531 134.160156 139.964844 133.585938 C 127.777344 129.070312 118.941406 116.410156 126.058594 103.277344 C 131.023438 94.109375 143.015625 91.699219 151.214844 98.308594 C 156.242188 102.359375 158.753906 107.890625 159.085938 114.226562 C 159.425781 120.746094 153.503906 125.558594 145.582031 125.605469 "/><path transform="translate(73.639285 128.786858)" d="M 13.8125 -7.875 L 13.8125 -24.328125 L 19.921875 -24.328125 L 19.921875 -28.390625 L 13.8125 -28.390625 L 13.9375 -36.625 L 7.9375 -36.625 L 4.9375 -28.390625 L 0.640625 -27.859375 L 0.640625 -24.328125 L 4.40625 -24.328125 L 4.40625 -13.171875 C 4.40625 -10.875 4.34375 -9.28125 4.34375 -7.234375 C 4.34375 -1.46875 7.46875 0.9375 12.8125 0.9375 C 17.109375 0.9375 19.875 -0.765625 21.390625 -3.765625 L 19.984375 -5.171875 C 18.8125 -4.34375 17.875 -3.875 16.75 -3.875 C 15.046875 -3.875 13.8125 -5.109375 13.8125 -7.875 Z M 13.8125 -7.875 "/><path transform="translate(94.683372 128.786858)" d="M 1.59375 0 L 18.984375 0 L 18.984375 -2.703125 L 14.34375 -3.703125 L 14.21875 -12.34375 L 14.21875 -16.21875 C 14.875 -19.109375 16.453125 -21.6875 18.15625 -23.34375 L 18.515625 -22.859375 C 19.921875 -20.984375 21.34375 -20.15625 23.09375 -20.15625 C 25.453125 -20.15625 27.15625 -21.859375 27.28125 -24.921875 C 26.75 -27.859375 24.6875 -29.265625 22.15625 -29.265625 C 19.21875 -29.265625 15.8125 -26.75 14.21875 -21.625 L 13.703125 -28.625 L 12.703125 -29.265625 L 1.109375 -25.390625 L 1.109375 -23.046875 L 4.703125 -22.515625 C 4.8125 -20.15625 4.875 -18.984375 4.875 -15.75 L 4.875 -12.34375 L 4.765625 -3.40625 L 1.59375 -2.703125 Z M 1.59375 0 "/></g></svg></span><span class="pb"><span class="pt">Client website</span><b class="pn" dir="ltr" lang="en">tra.sana</b><span class="pd">Breath, practice and writing, in two languages.</span><ul class="pf"><li>Arabic and English</li><li>Made for phones first</li></ul><span class="pa">Visit the site<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
-  </div></div>
-  <button class="wnav next" type="button" id="wNext" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <div class="wft"><span class="wct" id="wct" aria-live="polite"><b>01</b> / 04</span><span class="wdots" id="wdots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span></div>
-</div>
+<style>
+/* ---------- portfolio: cards ride an arc; three in view on computers, one on phones; the logo tilts in 3D ---------- */
+.pfo-hd{max-width:1240px;margin:0 auto}
+.pfo h2{font:800 clamp(30px,4vw,56px)/1.04 Unbounded,sans-serif;letter-spacing:-.03em}
+.arc{position:relative;max-width:1320px;margin:clamp(24px,3vw,40px) auto 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(10px,1.6vw,22px)}
+.arc-vp{position:relative;height:var(--ah,470px);overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.arc-vp.drag{cursor:grabbing}
+.arc-tr{position:absolute;inset:0}
+.ac{position:absolute;left:50%;top:18px;width:var(--cw,300px);margin-left:calc(var(--cw,300px)/-2);display:grid;justify-items:center;text-align:center;gap:10px;padding:18px 18px 22px;border-radius:28px;background:#fff;border:1px solid rgba(17,18,20,.08);color:#111214;text-decoration:none;box-shadow:0 30px 60px -30px rgba(17,18,20,.3);transform-origin:50% 120%;will-change:transform;transition:box-shadow .3s,border-color .3s}
+.ac.anim{transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s,box-shadow .3s}
+.ac:hover{border-color:rgba(17,18,20,.2);box-shadow:0 40px 70px -30px rgba(17,18,20,.38)}
+.ac:focus-visible{outline:3px solid #1A7AA3;outline-offset:4px}
+.ac-lg{display:block;width:100%;perspective:700px}
+.ac .pv{aspect-ratio:1/1!important;min-height:0!important;border:0!important;border-radius:20px;padding:0!important;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 0 0 1px rgba(17,18,20,.05)}
+.ac:hover .pv{transition:transform .12s linear}
+.ac .pv>*{filter:drop-shadow(0 calc(10px + var(--lift,0px)) 14px rgba(17,18,20,.18));transform:translateZ(40px)}
+.ac.pj-rafiq .pv{flex-direction:column!important;gap:14px!important}
+.ac .rmk{width:clamp(64px,7vw,88px)!important;height:auto!important;border-radius:22px!important}
+.ac .lg.rf{font-size:clamp(28px,2.6vw,36px)!important}.ac .lg.os{font-size:clamp(40px,4vw,56px)!important}
+.ac .lg.sp{font-size:clamp(52px,5vw,72px)!important}.ac .tsl{width:clamp(110px,11vw,150px)!important}
+.ac .os-en{font-size:10px!important;letter-spacing:.22em!important}.ac .cap{font-size:9.5px!important;letter-spacing:.32em!important}
+.ac-nm{font:800 clamp(18px,1.5vw,21px)/1.2 Unbounded,sans-serif;letter-spacing:-.02em;margin-top:6px}
+.ac-sl{font-size:14.5px;line-height:1.5;color:#5d6166;max-width:26ch;min-height:3em}
+.ac-go{font:600 13.5px "Readex Pro",sans-serif;color:#1A7AA3;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.ac.now .ac-go,.ac:hover .ac-go,.ac:focus-visible .ac-go{opacity:1;transform:none}
+.arc .wnav{width:clamp(56px,5vw,72px)}
+.arc .wft{grid-column:1/-1}
+@media(max-width:760px){
+  .arc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .arc-vp{grid-column:1/-1;grid-row:1}
+  .arc .wnav.prev{grid-row:2;justify-self:end}.arc .wnav.next{grid-row:2;justify-self:start}.arc .wft{grid-row:3}
+}
+@media (prefers-reduced-motion:reduce){.ac.anim,.ac .pv{transition:none}}
+</style>
+<section class="band pfo" id="portfolio" data-tone="white" data-f="3" data-name="Portfolio" aria-labelledby="pfT">
+  <div class="pfo-hd rv"><p class="kk">Portfolio</p><h2 id="pfT">Built by OOS, running today<i class="d">.</i></h2></div>
+  <div class="arc rv" id="arc" aria-roledescription="carousel" aria-label="Portfolio">
+    <button class="wnav prev" type="button" id="aPrev" aria-label="Previous project" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="arc-vp" id="arcVp"><div class="arc-tr" id="arcTr">
+<a class="ac pj-rafiq" data-i="0" href="https://oshakkman.github.io/Rafiq/guide/" target="_blank" rel="noopener" aria-label="RAFIQ: See the app"><span class="ac-lg"><span class="pv" dir="ltr"><img class="rmk" src="/assets/rafiq-mark.png" alt="" width="46" height="46"><span class="lg rf">rafiq<i>.</i></span></span></span><b class="ac-nm" dir="ltr" lang="en">RAFIQ</b><span class="ac-sl">Plan the month. Know what you can spend today.</span><span class="ac-go">See the app <span aria-hidden="true">↗</span></span></a>
+<a class="ac pj-osama" data-i="1" href="https://osamashakman.net" target="_blank" rel="noopener" aria-label="osamashakman.net: Visit the site"><span class="ac-lg"><span class="pv" dir="ltr"><span class="lg os" lang="ar" dir="rtl">أسامة شقمان</span><span class="os-en">Captain Osama Shakman</span></span></span><b class="ac-nm" dir="ltr" lang="en">osamashakman.net</b><span class="ac-sl">A quiet digital library, made for reading.</span><span class="ac-go">Visit the site <span aria-hidden="true">↗</span></span></a>
+<a class="ac pj-space" data-i="2" href="/space/" aria-label="SPACE: Take the guided tour"><span class="ac-lg"><span class="pv" dir="ltr"><span class="lg sp">SP<svg viewBox="0 0 20 22" aria-hidden="true"><path d="M10 0 20 22H0Z" fill="#f4efe6"/><path d="M10 7 15 22H5Z" fill="#f28c1b"/></svg>CE</span><span class="cap">BARBERSHOP</span></span></span><b class="ac-nm" dir="ltr" lang="en">SPACE</b><span class="ac-sl">Stars for regulars, run from the counter.</span><span class="ac-go">Take the guided tour <span aria-hidden="true">↗</span></span></a>
+<a class="ac pj-trasana" data-i="3" href="https://trasana.netlify.app" target="_blank" rel="noopener" aria-label="tra.sana: Visit the site"><span class="ac-lg"><span class="pv" dir="ltr"><svg class="tsl" viewBox="72 89 89 50" role="img" aria-label="tra.sana"><g fill="currentColor"><path d="M 145.582031 125.605469 C 135.980469 126.617188 130.667969 117.707031 134.308594 110.605469 C 135.859375 107.574219 138.488281 105.816406 141.917969 106.230469 C 145.511719 106.667969 148.296875 108.566406 149.273438 112.328125 C 150.179688 115.8125 147.402344 118.945312 144.160156 118.152344 C 142.054688 117.636719 141.675781 116.425781 142.667969 114.535156 C 143.132812 113.648438 145.378906 114.957031 144.613281 112.910156 C 144.144531 111.640625 142.824219 111.171875 141.65625 111.027344 C 140.398438 110.871094 139.367188 111.617188 138.6875 112.777344 C 137.183594 115.351562 138.183594 119.292969 141.023438 120.417969 C 144.503906 121.796875 148.28125 122.328125 151.445312 119.769531 C 154.496094 117.300781 155.0625 113.921875 153.734375 110.183594 C 151.972656 105.230469 149.480469 101.207031 143.707031 100.160156 C 137.894531 99.101562 133.402344 101.5 130.347656 105.867188 C 127.039062 110.597656 127.703125 115.722656 130.792969 120.734375 C 133.382812 124.9375 137.078125 127.269531 141.523438 128.863281 C 142.886719 129.351562 144.542969 130.03125 143.984375 131.980469 C 143.390625 134.042969 141.519531 134.160156 139.964844 133.585938 C 127.777344 129.070312 118.941406 116.410156 126.058594 103.277344 C 131.023438 94.109375 143.015625 91.699219 151.214844 98.308594 C 156.242188 102.359375 158.753906 107.890625 159.085938 114.226562 C 159.425781 120.746094 153.503906 125.558594 145.582031 125.605469 "/><path transform="translate(73.639285 128.786858)" d="M 13.8125 -7.875 L 13.8125 -24.328125 L 19.921875 -24.328125 L 19.921875 -28.390625 L 13.8125 -28.390625 L 13.9375 -36.625 L 7.9375 -36.625 L 4.9375 -28.390625 L 0.640625 -27.859375 L 0.640625 -24.328125 L 4.40625 -24.328125 L 4.40625 -13.171875 C 4.40625 -10.875 4.34375 -9.28125 4.34375 -7.234375 C 4.34375 -1.46875 7.46875 0.9375 12.8125 0.9375 C 17.109375 0.9375 19.875 -0.765625 21.390625 -3.765625 L 19.984375 -5.171875 C 18.8125 -4.34375 17.875 -3.875 16.75 -3.875 C 15.046875 -3.875 13.8125 -5.109375 13.8125 -7.875 Z M 13.8125 -7.875 "/><path transform="translate(94.683372 128.786858)" d="M 1.59375 0 L 18.984375 0 L 18.984375 -2.703125 L 14.34375 -3.703125 L 14.21875 -12.34375 L 14.21875 -16.21875 C 14.875 -19.109375 16.453125 -21.6875 18.15625 -23.34375 L 18.515625 -22.859375 C 19.921875 -20.984375 21.34375 -20.15625 23.09375 -20.15625 C 25.453125 -20.15625 27.15625 -21.859375 27.28125 -24.921875 C 26.75 -27.859375 24.6875 -29.265625 22.15625 -29.265625 C 19.21875 -29.265625 15.8125 -26.75 14.21875 -21.625 L 13.703125 -28.625 L 12.703125 -29.265625 L 1.109375 -25.390625 L 1.109375 -23.046875 L 4.703125 -22.515625 C 4.8125 -20.15625 4.875 -18.984375 4.875 -15.75 L 4.875 -12.34375 L 4.765625 -3.40625 L 1.59375 -2.703125 Z M 1.59375 0 "/></g></svg></span></span><b class="ac-nm" dir="ltr" lang="en">tra.sana</b><span class="ac-sl">Breath, practice and writing, in two languages.</span><span class="ac-go">Visit the site <span aria-hidden="true">↗</span></span></a>
+    </div></div>
+    <button class="wnav next" type="button" id="aNext" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="wft"><span class="wct" id="act" aria-live="polite"><b>01</b> / 04</span><span class="wdots" id="adots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span></div>
+  </div>
 </section>
 
 <style>
@@ -534,7 +687,7 @@ form{display:grid;gap:20px}
   <div class="ft-top">
     <div class="ft-brand"><a href="#hero" class="ft-logo" aria-label="OOS"><img src="/logo-white.png" alt="OOS" width="96" height="26"></a>
       <p class="ft-name">Order of Systems<i>.</i></p><p class="ft-slg"><span dir="ltr" lang="en">engineering change.</span></p></div>
-    <nav class="ft-col" aria-label="Explore"><p class="ft-h">Explore</p><a href="#what">What we do</a><a href="#work">Work</a><a href="#start">Let’s talk</a></nav>
+    <nav class="ft-col" aria-label="Explore"><p class="ft-h">Explore</p><a href="#capabilities">Capabilities</a><a href="#portfolio">Portfolio</a><a href="#start">Let’s talk</a></nav>
     <div class="ft-col"><p class="ft-h">Studio</p><span>Amman, Jordan</span><a href="#start" class="ft-cta">Let’s talk <span aria-hidden="true">→</span></a><span class="ft-soc" data-socials></span><small class="ft-note">Every message is read by a person. Reply within two working days.</small></div>
   </div>
   <div class="ft-bot"><span>© <span id="yr" data-year>2026</span> OOS · Amman, Jordan</span><span class="ft-priv">No cookies. We only count visits, never who you are.</span><a href="#" class="ft-up" onclick="scrollTo({top:0,behavior:'smooth'});return false">Back to top <span aria-hidden="true">↑</span></a></div>
@@ -602,6 +755,12 @@ h2,h3{font-weight:500;letter-spacing:-.015em}
 .done h3{font-size:clamp(24px,2.5vw,34px)}
 .foot{font-size:13px}.foot b{font-size:12.5px}
 </style>
+<div class="fo" id="fo" role="dialog" aria-modal="true" aria-label="OOS film: why we started OOS">
+  <video id="fv" playsinline preload="none" data-wide="/assets/film/oos-film-en.mp4?v=13" data-tall="/assets/film/oos-film-en-tall.mp4?v=13" poster="/assets/film/oos-film-en.jpg?v=13"></video>
+  <button class="fx" type="button" id="fx" aria-label="Close the film">×</button>
+  <button class="fsnd" type="button" id="fsnd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Tap for sound</button>
+  <div class="fbar" aria-hidden="true"><i id="fbar"></i></div>
+</div>
 <script>
 {
 const D=document,$=s=>D.querySelector(s),$$=s=>[...D.querySelectorAll(s)],root=D.documentElement;
@@ -725,7 +884,7 @@ function portal(){const q=RM?1:HQ;
   w2s.forEach((w,i)=>w.style.setProperty('--a',ez(clamp((X-.22-i*.15)/.45))))}
 const bands=$$('.band');
 function depth(){if(RM)return;for(const b of bands){const r=b.getBoundingClientRect(),e=clamp((H-r.top)/(H*.8)),l=clamp((-r.top-Math.max(0,r.height-H))/H);b.style.setProperty('--e',e.toFixed(3));b.style.setProperty('--l',l.toFixed(3))}}
-function onScroll(){portal();depth();topEl.classList.toggle('clear',scrollY<heroS.offsetHeight-H*.5&&$('#mm').hidden);
+function onScroll(){portal();depth();topEl.classList.toggle('clear',scrollY<heroS.offsetHeight-H*.5&&!smOpen);
   $('#prog').style.transform=`scaleX(${clamp(scrollY/Math.max(1,D.documentElement.scrollHeight-H))})`;
 }
 let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;onScroll();if(RM)draw(0)})},{passive:true});
@@ -733,11 +892,13 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{layout
 function loop(t){draw(t);requestAnimationFrame(loop)}
 
 
-/* ---------- nav menus ---------- */
-const mb=$('#mb'),mm=$('#mm');
-const setM=o=>{mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');mm.hidden=!o;onScroll()};
-mb.onclick=()=>setM(mm.hidden);mm.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(!mm.hidden){setM(false);mb.focus()}}});
+/* ---------- staggered menu ---------- */
+const smt=$('#smt'),sm=$('#sm');let smOpen=false;
+{const C=window.OOS_CONFIG||{},soc=$('#smSoc');[['Instagram',C.INSTAGRAM],['LinkedIn',C.LINKEDIN],['WhatsApp',C.WHATSAPP_CHANNEL]].forEach(([n,u])=>{if(u){const a=mk('a','',n);a.href=u;a.target='_blank';a.rel='noopener';soc.append(a)}})}
+const setM=o=>{smOpen=o;root.classList.toggle('sm-on',o);sm.inert=!o;smt.setAttribute('aria-expanded',o);smt.setAttribute('aria-label',o?smt.dataset.close||'Close menu':smt.dataset.open||'Open menu');if(o)setTimeout(()=>sm.querySelector('.sm-list a')?.focus({preventScroll:true}),420);onScroll()};
+smt.onclick=()=>setM(!smOpen);$('#smDim').onclick=()=>setM(false);
+sm.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&smOpen){setM(false);smt.focus()}});
 if(RM){$('#hero').classList.add('freeze')}
 /* ---------- hero: opens as you scroll down, closes back to OOS at the top ---------- */
 let HG=0,hRaf=0,hLast=0;const OPEN_MS=2400,CLOSE_MS=1500;
@@ -758,32 +919,63 @@ if(RM){hShow(1)}else{
   const KD={ArrowDown:1,PageDown:1,' ':1,Spacebar:1,End:1,ArrowUp:-1,PageUp:-1,Home:-1};
   addEventListener('keydown',e=>{if(!KD[e.key]||e.target.closest('input,textarea,button,a'))return;intent(KD[e.key],e)});
   let lastY=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(y>2&&!HG)hGo(1);else if(y<=2&&lastY>2&&HG)hGo(0);lastY=y},{passive:true})}
-/* ---------- film: opens and plays by itself once per visitor; after that, the gold button plays it ---------- */
-{const film=$('#film'),v=$('#fv'),FK='oos_film_seen';let auto=false;
- const load=()=>{if(!v.src)v.src=v.dataset.src};
- const open=(withSound)=>{load();film.classList.add('open');v.muted=!withSound;film.classList.toggle('muted',v.muted);v.currentTime=0;const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;film.classList.add('muted');v.play().catch(()=>close())})};
- const close=()=>{v.pause();film.classList.remove('open','muted');auto=false;$('#fcap').textContent=$('#fcap').dataset.again||'Watch again · 20 seconds'};
- $('#fplay').onclick=()=>{auto=false;open(true)};
- $('#fx').onclick=close;
- $('#fsnd').onclick=()=>{v.muted=false;film.classList.remove('muted')};
- v.addEventListener('click',()=>{if(v.muted){v.muted=false;film.classList.remove('muted')}else if(v.paused)v.play();else v.pause()});
+/* ---------- film: full screen; opens by itself once per visitor, then the gold button plays it ---------- */
+{const fo=$('#fo'),v=$('#fv'),btn=$('#fplay'),bar=$('#fbar'),FK='oos_film_seen';let tall=null,fs=false;
+ const pick=()=>{const t=innerHeight>innerWidth*1.05;if(t!==tall){tall=t;const at=v.currentTime||0;v.src=t?v.dataset.tall:v.dataset.wide;v.poster=v.src.replace(/\.mp4.*/,'.jpg')+'?v=13';if(at)v.currentTime=at}
+   const va=tall?9/16:16/9,r=(innerWidth/innerHeight)/va;fo.classList.toggle('cover',r>.9&&r<1.12)};
+ const origin=()=>{const b=btn.getBoundingClientRect();fo.style.setProperty('--ox',(b.left+b.width/2)+'px');fo.style.setProperty('--oy',(b.top+b.height/2)+'px')};
+ const open=(gesture)=>{pick();origin();fo.classList.add('on');root.classList.add('fo-on');v.muted=!gesture;fo.classList.toggle('muted',v.muted);v.currentTime=0;
+   if(gesture&&fo.requestFullscreen&&matchMedia('(pointer:fine)').matches){fo.requestFullscreen().then(()=>fs=true).catch(()=>{})}
+   const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;fo.classList.add('muted');v.play().catch(()=>{})});setTimeout(()=>$('#fx').focus({preventScroll:true}),500)};
+ const close=()=>{v.pause();origin();fo.classList.remove('on','muted');root.classList.remove('fo-on');if(fs&&D.fullscreenElement){D.exitFullscreen().catch(()=>{})}fs=false;
+   const c=$('#fcap');c.textContent=c.dataset.again;btn.focus({preventScroll:true})};
+ btn.onclick=()=>open(true);$('#fx').onclick=close;
+ $('#fsnd').onclick=()=>{v.muted=false;fo.classList.remove('muted')};
+ v.addEventListener('click',()=>{if(v.muted){v.muted=false;fo.classList.remove('muted')}else if(v.paused)v.play();else v.pause()});
+ v.addEventListener('timeupdate',()=>{bar.style.width=(v.duration?v.currentTime/v.duration*100:0)+'%'});
  v.addEventListener('ended',close);
- addEventListener('keydown',e=>{if(e.key==='Escape'&&film.classList.contains('open'))close()});
+ D.addEventListener('fullscreenchange',()=>{if(!D.fullscreenElement&&fs){fs=false;if(fo.classList.contains('on'))close()}});
+ addEventListener('resize',()=>{if(fo.classList.contains('on'))pick()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&fo.classList.contains('on'))close()});
  let seen=false;try{seen=!!localStorage.getItem(FK)}catch(e){}
- new IntersectionObserver(es=>es.forEach(e=>{
-   if(e.isIntersecting&&e.intersectionRatio>=.6&&!seen&&!RM){seen=true;try{localStorage.setItem(FK,'1')}catch(_){}auto=true;open(false)}
-   else if(!e.isIntersecting&&film.classList.contains('open'))close()}),{threshold:[0,.6]}).observe($('.fbox'))}
+ const fio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.9&&!seen&&!RM&&!smOpen){seen=true;try{localStorage.setItem(FK,'1')}catch(_){}fio.disconnect();setTimeout(()=>open(false),350)}}),{threshold:[.9]});
+ fio.observe(btn)}
 
-/* ---------- work: one project at a time; the left button lights up once there is something to go back to ---------- */
-{const tr=$('#wtr'),cards=[...tr.children],prev=$('#wPrev'),next=$('#wNext'),ct=$('#wct b'),dots=[...$('#wdots').children],rtl=root.dir==='rtl';let i=0;
- const go=n=>{i=Math.max(0,Math.min(cards.length-1,n));tr.style.transform=`translateX(${(rtl?1:-1)*i*100}%)`;
-   prev.disabled=i===0;next.disabled=i===cards.length-1;prev.classList.toggle('lit',i>0);ct.textContent=two(i+1);
-   dots.forEach((d,k)=>d.classList.toggle('on',k===i));cards.forEach((c,k)=>{c.inert=k!==i;c.setAttribute('aria-hidden',k!==i)})};
- prev.onclick=()=>go(i-1);next.onclick=()=>go(i+1);
- $('#wsl').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(i+(rtl?-1:1))}if(e.key==='ArrowLeft'){e.preventDefault();go(i+(rtl?1:-1))}});
- let x0=null;tr.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
- tr.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)go(i+((dx<0)!==rtl?1:-1))},{passive:true});
- go(0)}
+/* ---------- how we work: four steps, Back and Continue; the last step leads to the form ---------- */
+{const view=$('#stpView'),panes=$$('#stpView .ss'),dots=$$('.si'),cons=$$('.sc'),back=$('#stpBack'),next=$('#stpNext');let i=0;
+ const fit=()=>{view.style.height=panes[i].offsetHeight+'px'};
+ const go=(n,dir)=>{if(n===i)return;panes[i].hidden=true;i=n;const p=panes[i];p.hidden=false;p.classList.remove('in','back');void p.offsetWidth;p.classList.add('in');if(dir<0)p.classList.add('back');
+   dots.forEach((d,k)=>{d.classList.toggle('on',k===i);d.classList.toggle('done',k<i);d.setAttribute('aria-current',k===i?'step':'false')});cons.forEach((c,k)=>c.classList.toggle('done',k<i));
+   back.hidden=i===0;const last=i===panes.length-1;next.textContent=last?next.dataset.done:next.dataset.next;next.classList.toggle('last',last);fit()};
+ next.onclick=()=>{if(i<panes.length-1)go(i+1,1);else $('#start').scrollIntoView({behavior:RM?'auto':'smooth'})};
+ back.onclick=()=>go(i-1,-1);dots.forEach((d,k)=>d.onclick=()=>go(k,k>i?1:-1));
+ fit();addEventListener('resize',fit);D.fonts?.ready.then(fit)}
+
+/* ---------- portfolio: an arc of cards; three in view on computers, one on phones ---------- */
+{const vp=$('#arcVp'),cards=$$('#arcTr .ac'),prev=$('#aPrev'),next=$('#aNext'),ct=$('#act b'),dots=$$('#adots i'),rtl=root.dir==='rtl',n=cards.length;
+ let wide=true,c=1,pos=1,cw=300,gap=24;
+ const lim=()=>wide?[1,n-2]:[0,n-1];
+ function size(){wide=vp.clientWidth>=700;gap=wide?26:16;cw=wide?Math.min(320,(vp.clientWidth-gap*2)/3*.94):Math.min(320,vp.clientWidth*.74);
+   vp.style.setProperty('--cw',cw+'px');const h=Math.max(...cards.map(k=>k.offsetHeight));vp.style.setProperty('--ah',(h+60)+'px');const[a,b]=lim();c=Math.max(a,Math.min(b,c));pos=c;place()}
+ function place(){cards.forEach((k,j)=>{const o=(j-pos)*(rtl?-1:1),ab=Math.abs(o);
+   const x=o*(cw+gap),y=ab*ab*(wide?18:26),r=o*(wide?3.2:5),sc=1-Math.min(ab,2)*.045;
+   k.style.transform=`translateX(${x}px) translateY(${y}px) rotate(${r}deg) scale(${sc})`;
+   const vis=wide?ab<1.6:ab<1.4;k.style.opacity=vis?(wide?1:(ab<.5?1:.55)):0;k.style.zIndex=10-Math.round(ab*2);
+   k.inert=!vis;k.classList.toggle('now',Math.round(pos)===j)})}
+ function go(t,anim=true){const[a,b]=lim();c=Math.max(a,Math.min(b,t));pos=c;cards.forEach(k=>k.classList.toggle('anim',anim));place();
+   prev.disabled=c===a;next.disabled=c===b;prev.classList.toggle('lit',c>a);
+   const first=wide?c-1:c;ct.textContent=two(first+1);dots.forEach((d,k)=>d.classList.toggle('on',wide?Math.abs(k-c)<=1:k===c))}
+ prev.onclick=()=>go(c-1);next.onclick=()=>go(c+1);
+ $('#arc').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(c+(rtl?-1:1))}if(e.key==='ArrowLeft'){e.preventDefault();go(c+(rtl?1:-1))}});
+ let x0=null,p0=0,moved=false;
+ vp.addEventListener('pointerdown',e=>{x0=e.clientX;p0=pos;moved=false;cards.forEach(k=>k.classList.remove('anim'))});
+ addEventListener('pointermove',e=>{if(x0==null)return;const dx=e.clientX-x0;if(Math.abs(dx)>6){moved=true;vp.classList.add('drag')}if(!moved)return;const[a,b]=lim();pos=Math.max(a-.3,Math.min(b+.3,p0-dx/(cw+gap)*(rtl?-1:1)));place()});
+ addEventListener('pointerup',()=>{if(x0==null)return;x0=null;vp.classList.remove('drag');if(moved)go(Math.round(pos));});
+ vp.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+ vp.addEventListener('dragstart',e=>e.preventDefault());
+ if(FINE&&!RM)cards.forEach(k=>{const pv=k.querySelector('.pv');k.addEventListener('pointermove',e=>{const r=pv.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;pv.style.setProperty('--ry',(dx*22).toFixed(1)+'deg');pv.style.setProperty('--rx',(-dy*22).toFixed(1)+'deg');pv.style.setProperty('--lift','8px')});
+   k.addEventListener('pointerleave',()=>{pv.style.setProperty('--ry','0deg');pv.style.setProperty('--rx','0deg');pv.style.setProperty('--lift','0px')})});
+ size();go(lim()[0],false);addEventListener('resize',()=>{size();go(c,false)});D.fonts?.ready.then(()=>{size();go(c,false)})}
 sizeTails();D.fonts?.ready.then(()=>{sizeTails();portal()});addEventListener('resize',sizeTails);
 
 

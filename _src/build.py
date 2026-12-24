@@ -46,14 +46,14 @@ def href(lang, path):
     return (L[lang]['pre'] + path) if path != '/' else (L[lang]['pre'] + '/' if lang == 'ar' else '/')
 
 
-ANCH = {'en': {'talk': '/#start', 'what': '/#what', 'port': '/#work', 'join': '/library/#join'},
-        'ar': {'talk': '/ar/#talk', 'what': '/ar/#offerings', 'port': '/ar/#portfolio', 'join': '/ar/#join'}}
+ANCH = {'en': {'talk': '/#start', 'what': '/#capabilities', 'port': '/#portfolio', 'join': '/library/#join'},
+        'ar': {'talk': '/ar/#start', 'what': '/ar/#capabilities', 'port': '/ar/#portfolio', 'join': '/ar/#join'}}
 def A(lang, k): return ANCH[lang][k]
 NM = {'en': {'lib': 'Library', 'all': 'All notes', 'chk': 'Systems check', 'join': 'Join', 'note': 'The note', 'read': 'Read', 'tools': 'Tools',
-             'week': "This week's note", 'stats': [('30', 'notes'), ('6', 'series'), ('2', 'languages'), ('0 JOD', 'to read')], 'port': 'Work', 'brand': 'Order of Systems',
+             'week': "This week's note", 'stats': [('30', 'notes'), ('6', 'series'), ('2', 'languages'), ('0 JOD', 'to read')], 'port': 'Portfolio', 'brand': 'Order of Systems',
              'how': 'How it works', 'how3': [('Read', 'Three minutes, one idea, in plain words.'), ('Use', 'Tick the checklist. It remembers where you stopped.'), ('Share', 'Copy it, print it or send it to your team.')]},
       'ar': {'lib': 'المكتبة', 'all': 'كل الملاحظات', 'chk': 'فحص الأنظمة', 'join': 'انضموا', 'note': 'الملاحظة', 'read': 'اقرأوا', 'tools': 'أدوات',
-             'week': 'ملاحظة هالأسبوع', 'stats': [('30', 'ملاحظة'), ('6', 'سلاسل'), ('2', 'لغتين'), ('ببلاش', 'للقراءة')], 'port': 'شغلنا', 'brand': 'ترتيب الأنظمة',
+             'week': 'ملاحظة هالأسبوع', 'stats': [('30', 'ملاحظة'), ('6', 'سلاسل'), ('2', 'لغتين'), ('ببلاش', 'للقراءة')], 'port': 'أعمالنا', 'brand': 'ترتيب الأنظمة',
              'how': 'كيف بتشتغل', 'how3': [('اقرأوا', 'ثلاث دقايق، فكرة وحدة، بكلام بسيط.'), ('استعملوا', 'علّموا على القائمة. بتتذكر وين وقفتوا.'), ('شاركوا', 'انسخوها، اطبعوها أو ابعثوها لفريقكم.')]}}
 
 def head(lang, title, desc, path, extra=''):
@@ -104,9 +104,9 @@ def header(lang, active, path, dark=False):
 
 def foot_html(lang, home=False):
     T = L[lang]; ar = lang == 'ar'
-    h = (lambda k: {'talk': '#start', 'what': '#what', 'port': '#work'}[k]) if home else (lambda k: A(lang, k))
-    X = {'en': ('Explore', 'What we do', 'Work', 'Let’s talk', 'Studio', 'Amman, Jordan', 'Every message is read by a person. Reply within two working days.', 'Back to top', 'Order of Systems'),
-         'ar': ('تصفّحوا', 'شو منعمل', 'شغلنا', 'خلّينا نحكي', 'الاستوديو', 'عمّان، الأردن', 'كل رسالة بيقراها إنسان. منرد خلال يومين عمل.', 'لفوق', 'ترتيب الأنظمة')}[lang]
+    h = (lambda k: {'talk': '#start', 'what': '#capabilities', 'port': '#portfolio'}[k]) if home else (lambda k: A(lang, k))
+    X = {'en': ('Explore', 'Capabilities', 'Portfolio', 'Let’s talk', 'Studio', 'Amman, Jordan', 'Every message is read by a person. Reply within two working days.', 'Back to top', 'Order of Systems'),
+         'ar': ('تصفّحوا', 'قدراتنا', 'أعمالنا', 'خلّينا نحكي', 'الاستوديو', 'عمّان، الأردن', 'كل رسالة بيقراها إنسان. منرد خلال يومين عمل.', 'لفوق', 'ترتيب الأنظمة')}[lang]
     yr = 'id="yr" ' if home else ''
     return f'''<footer class="foot ft" data-name="OOS"><div class="ft-in">
   <div class="ft-top">
@@ -589,7 +589,7 @@ def notfound():
     return head('en', 'Page not found', T['nf_p'], '/404.html') + header('en', '', '/') + f'''
 <section class="sec t-ink" data-name="404"><div class="wrap" style="display:grid;gap:18px;justify-items:start">
   <p class="kick">404</p><h1 style="font-size:clamp(34px,6vw,70px)">{dot(T['nf_h'])}</h1><p class="mut">{T['nf_p']}</p>
-  <div class="btns"><a class="btn" href="/">{T['home']}</a><a class="btn line" href="/#work">Work</a></div>
+  <div class="btns"><a class="btn" href="/">{T['home']}</a><a class="btn line" href="/#portfolio">Portfolio</a></div>
   <p lang="ar" dir="rtl" class="mut">{L['ar']['nf_p']} <a href="/ar/">{L['ar']['home']}</a></p>
 </div></section>
 ''' + footer('en')
