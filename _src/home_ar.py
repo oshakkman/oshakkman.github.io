@@ -128,6 +128,7 @@ BODY = [
  ('<label for="fm">Message</label>', '<label for="fm">الرسالة</label>'),
  ('>A few lines is enough.<', '>كم سطر بكفّوا.<'),
  ('type="submit">Send</button>', 'type="submit">ابعتوا</button>'),
+ ('>We reply within two working days.<', '>منرد عليكم خلال يومين عمل.<'),
  ("'Please add your name.'", "'ضيفوا اسمكم لو سمحتوا.'"),
  ("'That email looks incomplete. Try name@company.com.'", "'الإيميل مش كامل. جرّبوا name@company.com.'"),
  ("'Please add your email so we can reply.'", "'ضيفوا إيميلكم عشان نرد عليكم.'"),
