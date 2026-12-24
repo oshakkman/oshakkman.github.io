@@ -590,7 +590,7 @@ def notfound():
 <section class="sec t-ink" data-name="404"><div class="wrap" style="display:grid;gap:18px;justify-items:start">
   <p class="kick">404</p><h1 style="font-size:clamp(34px,6vw,70px)">{dot(T['nf_h'])}</h1><p class="mut">{T['nf_p']}</p>
   <div class="btns"><a class="btn" href="/">{T['home']}</a><a class="btn line" href="/#portfolio">Portfolio</a></div>
-  <p lang="ar" dir="rtl" class="mut">{L['ar']['nf_p']} <a href="/ar/">{L['ar']['home']}</a></p>
+  <p lang="ar" dir="rtl" class="mut">{L['ar']['nf_p']} <a href="/">{L['ar']['home']}</a></p>
 </div></section>
 ''' + footer('en')
 
@@ -599,13 +599,21 @@ def redirect(to, pid):
     base, _, frag = to.partition('#'); frag = ('#' + frag) if frag else ''
     return f'<!doctype html><meta charset="utf-8"><title>OOS</title><meta name="robots" content="noindex"><link rel="canonical" href="{base}"><script>location.replace("{base}"+(location.search||"?utm_source=social&utm_medium=shortlink&utm_campaign=community&utm_content={pid}")+(location.hash||"{frag}"))</script><meta http-equiv="refresh" content="0;url={to}"><a href="{to}">{to}</a>'
 
+def moved(to):
+    """Redirect for an old Arabic address. `to` may carry its own ?query and #section."""
+    base, _, frag = to.partition('#')
+    q = "'&'+location.search.slice(1)" if '?' in base else 'location.search'
+    return (f'<!doctype html><meta charset="utf-8"><title>OOS</title><meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{base.split("?")[0]}">'
+            f'<script>location.replace("{base}"+(location.search?{q}:"")+(location.hash||"{"#" + frag if frag else ""}"))</script>'
+            f'<meta http-equiv="refresh" content="0;url={to}"><a href="{to}">OOS</a>')
+
 def main():
     for lang in ('en', 'ar'):
         pre = L[lang]['pre']
         # English home is the approved hand-made design (index.html); keep it.
-        # The Arabic home is built from the English one (_src/home_ar.py), so both share one design.
+        # The site is one bilingual site: old /ar/ links are redirected at the end of main().
         if lang != 'en':
-            import home_ar; home_ar.build()
+            pass
         _lib = library(lang); R = RT[lang]
         _lib = _lib.replace('</main>', f'<section class="sec t-soft" data-name="{R["k"]}"><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px"><div><p class="kick">{R["k"]}</p><h2 style="font-size:clamp(24px,2.6vw,34px)">{dot(R["lib"])}</h2><p class="mut" style="max-width:56ch">{R["lib_p"]}</p></div><a class="btn" href="{href(lang, "/research/")}">{R["cta"]}</a></div></section></main>', 1)
         write(pre + '/library/', _lib)
@@ -620,7 +628,7 @@ def main():
         # SPACE: the approved barbershop design with the guided loyalty tour (_src/space_stars.html).
         # The older OOS-styled demo (space_page.py) is kept in the repo but no longer published.
         _sp = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'space_stars.html'), encoding='utf-8').read()
-        _sp = _sp.replace('<head>', "<head><script>try{localStorage.setItem('space_stars_proto_v1_l','" + lang + "')}catch(e){}</script>", 1)
+        _sp = _sp.replace('<head>', "<head><script>try{const k='space_stars_proto_v1_l',q=new URLSearchParams(location.search).get('lang');if(q==='ar'||q==='en')localStorage.setItem(k,q);else if(!localStorage.getItem(k))localStorage.setItem(k,'en')}catch(e){}</script>", 1)
         write(pre + '/space/', _sp)
         for p in POSTS:
             write(pre + f"/notes/{p['slug']}/", note(p, lang))
@@ -646,10 +654,21 @@ def main():
             base = os.path.join(ROOT, d)
             if os.path.isdir(base):
                 for sub in os.listdir(base): write(f'/{d}/{sub}/', go(home_of(pre)))
-    write('/404.html', notfound())
+    # One bilingual site: every old Arabic address leads to the matching page, keeping #section and tracking tags.
+    for pth in ['/', '/portfolio/']: write('/ar' + pth, moved('/' if pth == '/' else '/#portfolio'))
+    write('/ar/space/', moved('/space/?lang=ar'))
+    if not RESOURCES:
+        for pth in ['/library/', '/kit/', '/tools/', '/tools/systems-check/', '/tools/risk-list/', '/research/', '/start/'] + [f"/notes/{p['slug']}/" for p in POSTS]:
+            write('/ar' + pth, moved('/'))
+        for d in ('a', 'ra', 'ta'):
+            base = os.path.join(ROOT, d)
+            if os.path.isdir(base):
+                for sub in os.listdir(base): write(f'/{d}/{sub}/', moved('/'))
+    _nf = re.sub(r'<link rel="alternate" hreflang[^>]*>', '', notfound())
+    write('/404.html', re.sub(r'<a class="hw" [^>]*data-lang="ar">[^<]*</a>', '', _nf))   # no language switch: one bilingual site
     # sitemap
     urls = []
-    for lang in ('en', 'ar'):
+    for lang in ('en',):
         pre = L[lang]['pre']
         urls += [pre + '/', pre + '/space/'] + ([pre + '/library/', pre + '/tools/', pre + '/kit/', pre + '/research/'] + [pre + f"/notes/{p['slug']}/" for p in POSTS] if RESOURCES else [])
     write('/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls) + '</urlset>\n')
