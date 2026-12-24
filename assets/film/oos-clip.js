@@ -74,7 +74,7 @@ const p=(t,a,d)=>cl((t-a)/d),out=x=>1-Math.pow(1-x,4),io=x=>x<.5?8*x**4:1-Math.p
  sp=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(9.5*x);           /* a spring: lands a little past, then settles */
 const S=(e,o)=>{for(const k in o)e.style[k]=o[k]},vis=(e,o)=>S(e,{opacity:o,visibility:o<=.002?'hidden':'visible'});
 /* headlines */
-const HS=[[0,2,'','Your business<br>grew.','شغلكم كبر.'],[2,4,'','So did<br>the mess.','والفوضى كبرت معه.'],[6,10,'1/3','Find<br>the risk.','منلاقي الخطر.'],[10,14,'2/3','Build<br>the system.','منبني النظام.'],[14,18,'3/3','Your team<br>runs it.','وفريقكم بيمشّيه.']]
+const HS=[[0,2,'','Your business<br>grew.','شغلكم كبر.'],[2,4,'','So did the<br>complexity.','والتعقيد كبر معه.'],[6,10,'1/3','Find<br>the risk.','منلاقي الخطر.'],[10,14,'2/3','Build<br>the system.','منبني النظام.'],[14,18,'3/3','Your team<br>runs it.','وفريقكم بيمشّيه.']]
  .map(([a,b,n,en,ar])=>{const h=document.createElement('div');h.className='h';h.innerHTML=(n?`<em>${n}</em>`:'')+'<b>'+en.split('<br>').map(l=>l.split(' ').map(w=>`<span class="w"><span>${w}</span></span>`).join(' ')).join('<br>')+`</b><span lang="ar">${ar}</span>`;$('#s').append(h);return{a,b,h,w:[...h.querySelectorAll('.w>span')],ar:h.lastChild,n:n&&h.firstChild}});
 /* loose messages: [text, class, wide x,y, tall x,y, turn] */
 const FL=[['Who has the password?','',820,90,40,560,-7],['وين الملف؟','o',1640,190,770,610,8],['Urgent!!','g',1010,330,60,860,-10],['Final_v8.xlsx','',1590,430,700,880,6],['مشّيها هالمرة.','o',860,800,30,1190,7],['Did we pay this?','',1500,690,640,1180,-6],['Copy of copy (2)','',1010,930,40,1500,-5],['بكرا بنشوف.','g',1580,900,650,1470,9],['Who approved it?','',120,120,330,1690,4],['من وين هالرقم؟','',250,880,560,700,-8]]
