@@ -55,14 +55,14 @@ BODY = [
  ('See our work <svg', 'شوفوا شغلنا <svg'),
  # our story (full-screen film)
  ('<p class="kk rv">Our story</p>', '<p class="kk rv">قصّتنا</p>'),
- ('>Why we started OOS, in 25 seconds<', '>ليش بلّشنا <span class="lat">OOS</span>، بخمسة وعشرين ثانية<'),
+ ('>Why we started OOS, in 20 seconds<', '>ليش بلّشنا <span class="lat">OOS</span>، بعشرين ثانية<'),
  ('/assets/film/oos-film-en', '/assets/film/oos-film-ar', 3),
  ('aria-label="OOS film: why we started OOS"', 'aria-label="فيلم OOS: ليش بلّشنا"'),
  ('aria-label="Close the film"', 'aria-label="سكّروا الفيلم"'),
  ('</svg>Tap for sound</button>', '</svg>اضغطوا للصوت</button>'),
- ('aria-label="Play the 25-second film, full screen"', 'aria-label="شغّلوا الفيلم على كامل الشاشة، 25 ثانية"'),
- ('>Play the film · 25 seconds<', '>شغّلوا الفيلم · 25 ثانية<'),
- ('data-again="Watch again · 25 seconds"', 'data-again="شوفوه كمان مرة · 25 ثانية"'),
+ ('aria-label="Play the 20-second film, full screen"', 'aria-label="شغّلوا الفيلم على كامل الشاشة، 20 ثانية"'),
+ ('>Play the film · 20 seconds<', '>شغّلوا الفيلم · 20 ثانية<'),
+ ('data-again="Watch again · 20 seconds"', 'data-again="شوفوه كمان مرة · 20 ثانية"'),
  # about: who we are + how we work
  ('<p class="kk">About · Who we are</p>', '<p class="kk">عنّا · مين إحنا</p>'),
  ('>A systems studio in Amman<', '>استوديو أنظمة بعمّان<'),

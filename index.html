@@ -324,9 +324,9 @@ html.fo-on{overflow:hidden}
 <section class="film" id="story" data-tone="ink" data-f="1" data-name="Our story" aria-labelledby="filmT">
   <div class="fst">
     <p class="kk rv">Our story</p>
-    <h2 id="filmT" class="rv">Why we started OOS, in 25 seconds<i class="d">.</i></h2>
-    <button class="fplay rv" type="button" id="fplay" aria-label="Play the 25-second film, full screen"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
-    <p class="fcap rv" id="fcap" data-again="Watch again · 25 seconds">Play the film · 25 seconds</p>
+    <h2 id="filmT" class="rv">Why we started OOS, in 20 seconds<i class="d">.</i></h2>
+    <button class="fplay rv" type="button" id="fplay" aria-label="Play the 20-second film, full screen"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
+    <p class="fcap rv" id="fcap" data-again="Watch again · 20 seconds">Play the film · 20 seconds</p>
   </div>
 </section>
 
@@ -756,7 +756,7 @@ h2,h3{font-weight:500;letter-spacing:-.015em}
 .foot{font-size:13px}.foot b{font-size:12.5px}
 </style>
 <div class="fo" id="fo" role="dialog" aria-modal="true" aria-label="OOS film: why we started OOS">
-  <video id="fv" playsinline preload="none" data-wide="/assets/film/oos-film-en.mp4?v=13" data-tall="/assets/film/oos-film-en-tall.mp4?v=13" poster="/assets/film/oos-film-en.jpg?v=13"></video>
+  <video id="fv" playsinline preload="none" data-wide="/assets/film/oos-film-en.mp4?v=14" data-tall="/assets/film/oos-film-en.mp4?v=14" poster="/assets/film/oos-film-en.jpg?v=14"></video>
   <button class="fx" type="button" id="fx" aria-label="Close the film">×</button>
   <button class="fsnd" type="button" id="fsnd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Tap for sound</button>
   <div class="fbar" aria-hidden="true"><i id="fbar"></i></div>
@@ -921,7 +921,7 @@ if(RM){hShow(1)}else{
   let lastY=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(y>2&&!HG)hGo(1);else if(y<=2&&lastY>2&&HG)hGo(0);lastY=y},{passive:true})}
 /* ---------- film: full screen; opens by itself once per visitor, then the gold button plays it ---------- */
 {const fo=$('#fo'),v=$('#fv'),btn=$('#fplay'),bar=$('#fbar'),FK='oos_film_seen';let tall=null,fs=false;
- const pick=()=>{const t=innerHeight>innerWidth*1.05;if(t!==tall){tall=t;const at=v.currentTime||0;v.src=t?v.dataset.tall:v.dataset.wide;v.poster=v.src.replace(/\.mp4.*/,'.jpg')+'?v=13';if(at)v.currentTime=at}
+ const pick=()=>{const t=innerHeight>innerWidth*1.05;if(t!==tall){tall=t;const at=v.currentTime||0;v.src=t?v.dataset.tall:v.dataset.wide;v.poster=v.src.replace(/\.mp4.*/,'.jpg')+'?v=14';if(at)v.currentTime=at}
    const va=tall?9/16:16/9,r=(innerWidth/innerHeight)/va;fo.classList.toggle('cover',r>.9&&r<1.12)};
  const origin=()=>{const b=btn.getBoundingClientRect();fo.style.setProperty('--ox',(b.left+b.width/2)+'px');fo.style.setProperty('--oy',(b.top+b.height/2)+'px')};
  const open=(gesture)=>{pick();origin();fo.classList.add('on');root.classList.add('fo-on');v.muted=!gesture;fo.classList.toggle('muted',v.muted);v.currentTime=0;

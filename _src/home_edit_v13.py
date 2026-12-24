@@ -389,3 +389,4 @@ print('ok', len(s))
 # - section class .cap renamed .caps and .stamp renamed .cstamp (both clashed with existing styles)
 # - card class .cur renamed .now (clashed with the section counter); the stamp gets explicit left/right
 # - the film's close button gets pointer-events:auto (an older .fx rule switched them off)
+# - v14: the original 20-second film is back (the v2 film replaced it without being asked); phones get the same wide film; full-screen opening kept
