@@ -29,7 +29,6 @@ BODY = [
  ('aria-label="Open menu"', 'aria-label="افتحوا القائمة"'),
  ("smt.dataset.close||'Close menu':smt.dataset.open||'Open menu'", "'سكّروا القائمة':'افتحوا القائمة'"),
  ('aria-label="Menu"', 'aria-label="القائمة"'),
- ('aria-label="Page sections"', 'aria-label="أقسام الصفحة"'),
  ('<span class="sm-lb">Definition</span>', '<span class="sm-lb">التعريف</span>'),
  ('<span class="sm-lb">Our story</span>', '<span class="sm-lb">قصّتنا</span>'),
  ('<span class="sm-lb">About</span>', '<span class="sm-lb">عنّا</span>'),
@@ -48,7 +47,8 @@ BODY = [
  # hero
  ('aria-label="OOS: Order of Systems"', 'aria-label="OOS: ترتيب الأنظمة"'),
  ('<p class="meta tl1">Amman · Jordan</p>', '<p class="meta tl1">عمّان · الأردن</p>'),
- ('<em>noun</em>', '<em>اسم</em>'),
+ ('<del class="was">noun<', '<del class="was">اسم<'),
+ ('<ins class="now2">verb</ins>', '<ins class="now2">فعل</ins>'),
  ('>Structure brought to scattered work.<', '>ترتيب للشغل المبعثر.<'),
  ('>The right foundations, in the right sequence.<', '>الأساس الصح، بالترتيب الصح.<'),
  ('>Every part connected, with engineering precision.<', '>وكل جزء مربوط بالثاني، بدقة هندسية.<'),
